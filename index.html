@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>سامانهٔ نمایش و تحلیل KMZ و زیرساخت | OpenInfraMap</title>
+  <title>سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v2 - قابلیت ویرایش عوارض)</title>
 
   <!-- MapLibre GL JS stylesheet -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.css">
@@ -31,7 +31,7 @@
       --warning: #b45309;
       --warning-bg: #fffbeb;
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
-      --sidebar-width: 390px;
+      --sidebar-width: 405px;
     }
 
     * { box-sizing: border-box; }
@@ -44,9 +44,9 @@
       font-size: 13px;
     }
 
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
-    button:focus-visible, input:focus-visible, select:focus-visible, label:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, label:focus-visible {
       outline: 2.5px solid rgba(21, 101, 192, 0.35);
       outline-offset: 2px;
     }
@@ -72,7 +72,7 @@
       background: var(--surface);
       border-left: 1px solid var(--line);
       box-shadow: var(--shadow);
-      z-index: 10;
+      z-index: 12;
       transition: margin-right 0.25s ease, transform 0.25s ease;
     }
 
@@ -84,7 +84,7 @@
       position: absolute;
       top: 14px;
       right: calc(var(--sidebar-width) + 10px);
-      z-index: 11;
+      z-index: 13;
       width: 34px;
       height: 34px;
       border: 1px solid #cbd5e1;
@@ -104,47 +104,49 @@
     }
 
     .sidebar-header {
-      padding: 16px 18px 14px;
+      padding: 14px 16px 12px;
       color: #fff;
-      background: linear-gradient(135deg, #0f294a 0%, #1565c0 65%, #0284c7 100%);
+      background: linear-gradient(135deg, #0c2340 0%, #1565c0 64%, #0284c7 100%);
     }
 
-    .brand-row { display: flex; align-items: center; gap: 11px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
       display: grid;
       place-items: center;
       border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 11px;
+      border-radius: 10px;
       background: rgba(255,255,255,0.14);
-      font-size: 20px;
+      font-size: 19px;
     }
-    .brand-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.5; }
-    .brand-subtitle { margin: 2px 0 0; color: rgba(255,255,255,0.82); font-size: 10.5px; }
+    .brand-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+    .brand-subtitle { margin: 2px 0 0; color: rgba(255,255,255,0.82); font-size: 10px; }
 
-    /* Navigation Tabs */
+    /* Navigation Tabs (5 tabs) */
     .sidebar-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       background: #f8fafc;
       border-bottom: 1px solid var(--line);
-      padding: 5px 8px 0;
-      gap: 4px;
+      padding: 5px 5px 0;
+      gap: 2px;
     }
 
     .tab-btn {
-      padding: 8px 4px 9px;
+      padding: 7px 2px 8px;
       border: 0;
       border-bottom: 2.5px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      border-radius: 8px 8px 0 0;
+      border-radius: 7px 7px 0 0;
       transition: all 0.15s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab-btn:hover { color: var(--text); background: rgba(21, 101, 192, 0.05); }
     .tab-btn.active {
@@ -157,7 +159,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 14px 16px;
+      padding: 13px 14px;
       scrollbar-width: thin;
       scrollbar-color: #cbd5e1 transparent;
     }
@@ -165,13 +167,13 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .section { margin-bottom: 16px; }
+    .section { margin-bottom: 15px; }
     .section-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin: 0 0 9px;
+      margin: 0 0 8px;
       color: #1e293b;
       font-size: 11.5px;
       font-weight: 800;
@@ -181,7 +183,7 @@
     /* Drop Zone */
     .drop-zone {
       display: block;
-      padding: 15px 12px 13px;
+      padding: 14px 11px 12px;
       border: 1.5px dashed #93b4d4;
       border-radius: 12px;
       background: #f8fbff;
@@ -197,25 +199,25 @@
     .drop-icon {
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
-      margin: 0 auto 7px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 6px;
+      border-radius: 10px;
       background: #e1effd;
       color: var(--primary);
-      font-size: 19px;
+      font-size: 18px;
     }
     .drop-title { display: block; color: #1e3a5f; font-size: 11.5px; font-weight: 800; }
-    .drop-subtitle { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .drop-subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.65; }
     .drop-zone input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
     .status-box {
       display: none;
-      margin-top: 9px;
-      padding: 9px 11px;
+      margin-top: 8px;
+      padding: 8px 10px;
       border-radius: 9px;
       font-size: 10.5px;
-      line-height: 1.75;
+      line-height: 1.7;
       overflow-wrap: anywhere;
     }
     .status-box.show { display: block; }
@@ -243,50 +245,50 @@
     }
     @keyframes progress { from { transform: translateX(155%); } to { transform: translateX(-155%); } }
 
-    /* Layer Cards */
-    .kmz-files-container { display: grid; gap: 10px; margin-top: 10px; }
-    .kmz-empty-state {
-      padding: 14px 10px;
+    /* Cards */
+    .kmz-files-container, .drawn-list-container { display: grid; gap: 9px; margin-top: 9px; }
+    .empty-state {
+      padding: 13px 10px;
       border: 1px dashed #cbd5e1;
       border-radius: 10px;
       color: var(--muted);
       background: var(--surface-soft);
       text-align: center;
       font-size: 10.5px;
-      line-height: 1.8;
+      line-height: 1.75;
     }
-    .kmz-global-actions { margin-top: 10px; display: flex; gap: 6px; }
+    .kmz-global-actions { margin-top: 9px; display: flex; gap: 6px; }
     .kmz-global-actions[hidden] { display: none; }
 
     .file-card {
-      padding: 11px;
+      padding: 10px;
       border: 1px solid var(--line);
       border-radius: 11px;
       background: var(--surface);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
-    .kmz-card-top { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .kmz-card-top { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
     .file-badge {
-      padding: 5px 6px;
+      padding: 4px 6px;
       min-width: 38px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
       color: var(--primary);
       background: var(--primary-soft);
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 9.5px;
       font-weight: 800;
     }
     .file-meta { flex: 1; min-width: 0; }
     .kmz-slot-name { color: var(--muted); font-size: 9.5px; margin-bottom: 2px; }
     .file-name { color: #1e293b; font-size: 11px; font-weight: 800; overflow-wrap: anywhere; }
-    .file-size { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .file-size { margin-top: 2px; color: var(--muted); font-size: 10px; }
 
     .kmz-visibility-label {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       color: var(--text-secondary);
       font-size: 10px;
       white-space: nowrap;
@@ -297,9 +299,9 @@
     .layer-style-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      padding: 7px 9px;
+      gap: 9px;
+      margin-top: 7px;
+      padding: 6px 8px;
       border-radius: 8px;
       background: var(--surface-soft);
       border: 1px solid #edf2f7;
@@ -333,35 +335,208 @@
       cursor: pointer;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-    .stat-box { padding: 6px 4px; border-radius: 8px; background: var(--surface-soft); text-align: center; }
-    .stat-value { display: block; color: #0f172a; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+    .stat-box { padding: 5px 4px; border-radius: 7px; background: var(--surface-soft); text-align: center; }
+    .stat-value { display: block; color: #0f172a; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .stat-label { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
 
-    .file-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-    .file-actions .btn { flex: 1 1 auto; padding: 6px 8px; font-size: 9.5px; min-height: 30px; }
+    .file-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .file-actions .btn { flex: 1 1 auto; padding: 5px 7px; font-size: 9.5px; min-height: 29px; }
 
     /* Form Controls & Boxes */
     .box-card {
       display: grid;
       gap: 8px;
-      padding: 10px 11px;
+      padding: 10px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--surface-soft);
     }
-    .form-select, .form-input {
+    .form-select, .form-input, .form-textarea {
       width: 100%;
-      min-height: 35px;
-      padding: 6px 10px;
+      min-height: 34px;
+      padding: 6px 9px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #fff;
       color: var(--text);
       font-size: 11px;
     }
+    .form-textarea { min-height: 52px; resize: vertical; }
     .form-input[dir="ltr"] { text-align: left; font-family: Consolas, Monaco, monospace; }
-    .help-text { color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .help-text { color: var(--muted); font-size: 10px; line-height: 1.75; }
+
+    /* Draw Tool Styles */
+    .draw-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .draw-meta-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+    .drawn-item-card {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      display: grid;
+      gap: 6px;
+    }
+    .drawn-item-header { display: flex; align-items: center; gap: 7px; }
+    .drawn-color-swatch { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 12px; border: 1px solid rgba(0,0,0,0.18); }
+    .drawn-item-name { flex: 1; font-size: 11px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+    .drawn-item-meta { font-size: 9.5px; color: var(--muted); }
+    .drawn-item-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .drawn-item-actions .btn { flex: 1 1 auto; min-height: 27px; padding: 4px 6px; font-size: 9.5px; }
+
+    /* Edit Mode, Vertex Handles & Measurement Dragging */
+    .edit-banner {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 10.5px;
+      font-weight: 800;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .edit-banner.show { display: flex; }
+    .edit-banner-sub { font-size: 9.5px; font-weight: 500; color: #b45309; }
+
+    .edit-coords-box {
+      display: none;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+    .edit-coords-box.show { display: grid; }
+
+    .edit-coords-header {
+      display: grid;
+      grid-template-columns: 22px 1fr 1fr 24px;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 2px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .vertex-row {
+      display: grid;
+      grid-template-columns: 22px 1fr 1fr 24px;
+      gap: 4px;
+      align-items: center;
+    }
+    .vertex-index {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #b45309;
+      text-align: center;
+    }
+    .vertex-input {
+      width: 100%;
+      min-height: 26px;
+      padding: 2px 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 10px;
+      direction: ltr;
+      text-align: left;
+      background: #f8fafc;
+    }
+    .vertex-input:focus {
+      outline: none;
+      border-color: #d97706;
+      background: #ffffff;
+    }
+    .vertex-del-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--danger);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .vertex-del-btn:hover:not(:disabled) { background: #fef2f2; }
+    .vertex-del-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .drawn-item-card.editing {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16);
+    }
+
+    .edit-vertex-marker {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #d97706;
+      color: #92400e;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.38);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .edit-vertex-marker:hover { transform: scale(1.12); border-color: #b45309; }
+    .edit-vertex-marker:active { cursor: grabbing; transform: scale(1.16); }
+
+    .edit-midpoint-marker {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.9);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      user-select: none;
+    }
+    .edit-midpoint-marker:hover { background: #0369a1; transform: scale(1.15); }
+
+    .measure-vertex-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #e11d48;
+      color: #9f1239;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+      cursor: grab;
+      user-select: none;
+    }
+    .measure-vertex-marker:active { cursor: grabbing; }
+
+    .btn-warning {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+    .btn-warning:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
 
     /* Infrastructure Layers */
     .layer-list { display: flex; flex-direction: column; gap: 6px; }
@@ -369,8 +544,8 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      min-height: 38px;
-      padding: 7px 10px;
+      min-height: 36px;
+      padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 9px;
       background: #fff;
@@ -396,18 +571,13 @@
       padding: 8px 10px;
       font-size: 10px;
     }
-    .legend-details summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--text-secondary);
-      user-select: none;
-    }
+    .legend-details summary { cursor: pointer; font-weight: 800; color: var(--text-secondary); user-select: none; }
     .legend-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px 10px;
-      margin-top: 9px;
-      padding-top: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid var(--line);
     }
     .legend-item { display: flex; align-items: center; gap: 6px; color: var(--muted); }
@@ -416,12 +586,12 @@
     /* Buttons */
     .button-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn {
-      min-height: 33px;
+      min-height: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border: 1px solid transparent;
       border-radius: 8px;
       font-size: 10.5px;
@@ -430,21 +600,23 @@
     }
     .btn-primary { color: #fff; background: var(--primary); }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { color: #fff; background: var(--success); }
+    .btn-success:hover { background: #166534; }
     .btn-light { color: var(--text-secondary); border-color: #cbd5e1; background: #fff; }
     .btn-light:hover { background: #f1f5f9; }
     .btn-danger { color: var(--danger); border-color: #fecaca; background: #fff; }
     .btn-danger:hover { background: var(--danger-bg); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
     .btn-block { width: 100%; }
     .btn.active { color: #fff; border-color: var(--primary-dark); background: var(--primary-dark); }
 
     /* Search Results */
     .search-results {
-      max-height: 230px;
+      max-height: 220px;
       overflow-y: auto;
       display: grid;
       gap: 5px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .search-item {
       padding: 7px 9px;
@@ -463,11 +635,10 @@
     .measure-modes .btn { flex: 1 1 120px; }
     .measure-actions .btn { flex: 1 1 80px; }
     .measure-readout {
-      padding: 10px;
+      padding: 9px 10px;
       border: 1px solid #bae6fd;
       border-radius: 9px;
       background: #f0f9ff;
-      position: relative;
     }
     .measure-readout-header { display: flex; justify-content: space-between; align-items: center; }
     .measure-readout-title { color: #0369a1; font-size: 10px; font-weight: 700; }
@@ -475,45 +646,37 @@
       display: block;
       margin-top: 4px;
       color: #0c4a6e;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       overflow-wrap: anywhere;
     }
-    .measure-readout-meta { margin-top: 4px; color: #475569; font-size: 10px; line-height: 1.75; }
-    .map-measuring .maplibregl-canvas { cursor: crosshair !important; }
+    .measure-readout-meta { margin-top: 4px; color: #475569; font-size: 10px; line-height: 1.7; }
+    .map-crosshair .maplibregl-canvas { cursor: crosshair !important; }
 
-    /* Coordinate Converter Tabs */
-    .coord-type-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
-    .utm-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
+    /* Coordinate Converter */
+    .coord-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .utm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .info-note {
-      padding: 9px 11px;
+      padding: 9px 10px;
       border: 1px solid var(--line);
       border-radius: 9px;
       background: #f8fafc;
       color: var(--muted);
       font-size: 10px;
-      line-height: 1.85;
+      line-height: 1.8;
     }
     .info-note strong { color: var(--text-secondary); }
 
     .sidebar-footer {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-top: 1px solid var(--line);
       color: #64748b;
       background: #f8fafc;
       text-align: center;
-      font-size: 9.5px;
-      line-height: 1.7;
+      font-size: 9px;
+      line-height: 1.65;
     }
     .sidebar-footer a { color: var(--primary); text-decoration: none; }
     .sidebar-footer a:hover { text-decoration: underline; }
@@ -527,7 +690,7 @@
       z-index: 3;
       top: 13px;
       left: 13px;
-      max-width: min(380px, calc(100% - 70px));
+      max-width: min(390px, calc(100% - 75px));
       padding: 7px 11px;
       border: 1px solid rgba(203, 213, 225, 0.9);
       border-radius: 9px;
@@ -549,7 +712,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       padding: 6px 11px;
       border: 1px solid rgba(203, 213, 225, 0.95);
       border-radius: 9px;
@@ -559,15 +722,11 @@
       font-size: 10.5px;
       cursor: pointer;
       user-select: none;
-      transition: background 0.15s ease;
+      transition: bottom 0.2s ease, background 0.15s ease;
     }
     .map-coord-bar:hover { background: #fff; border-color: var(--primary); }
-    .coord-mono {
-      font-family: Consolas, Monaco, monospace;
-      direction: ltr;
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .map-wrap.elevation-open .map-coord-bar { bottom: 266px; }
+    .coord-mono { font-family: Consolas, Monaco, monospace; direction: ltr; font-weight: 700; color: #0f172a; }
     .coord-badge {
       padding: 2px 6px;
       border-radius: 5px;
@@ -577,11 +736,96 @@
       font-size: 9.5px;
     }
 
+    /* Elevation Profile Floating Drawer */
+    .elevation-panel {
+      position: absolute;
+      z-index: 9;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 242px;
+      display: none;
+      flex-direction: column;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+    .elevation-panel.show { display: flex; }
+
+    .elevation-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+    .elevation-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .elevation-title { font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .elevation-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+    .elev-stat-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .elevation-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      padding: 6px 10px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .elevation-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      user-select: none;
+    }
+    .elevation-tooltip {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-size: 10px;
+      line-height: 1.65;
+      pointer-events: none;
+      display: none;
+      direction: rtl;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .elevation-tooltip.show { display: block; }
+    .elevation-loading {
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
     .maplibregl-ctrl-top-left { left: 10px; top: 58px; }
     .maplibregl-ctrl-attrib { direction: ltr; text-align: left; }
 
     /* Popups */
-    .popup-card { min-width: 210px; max-width: 320px; direction: rtl; color: #1e293b; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+    .popup-card { min-width: 215px; max-width: 325px; direction: rtl; color: #1e293b; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
     .popup-badge {
       display: inline-block;
       margin-bottom: 5px;
@@ -592,17 +836,18 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
-    .popup-title { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
-    .popup-row { display: grid; grid-template-columns: minmax(78px, auto) 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #f1f5f9; font-size: 10px; line-height: 1.65; }
+    .popup-title { margin: 0 0 7px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
+    .popup-row { display: grid; grid-template-columns: minmax(76px, auto) 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #f1f5f9; font-size: 10px; line-height: 1.65; }
     .popup-row:last-child { border-bottom: 0; }
     .popup-key { color: #64748b; font-weight: 700; }
-    .popup-value { color: #1e293b; overflow-wrap: anywhere; max-height: 150px; overflow: auto; }
+    .popup-value { color: #1e293b; overflow-wrap: anywhere; max-height: 145px; overflow: auto; }
     .popup-value table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 3px; }
     .popup-value td, .popup-value th { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: right; }
     .popup-value th { background: #f1f5f9; }
     .popup-empty { color: #94a3b8; font-size: 10px; }
+    .popup-footer-actions { margin-top: 8px; padding-top: 7px; border-top: 1px solid #e2e8f0; display: flex; gap: 6px; }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .app-shell { flex-direction: column; }
       .map-wrap { order: 1; flex: 1 1 auto; min-height: 50vh; }
       .sidebar {
@@ -615,14 +860,17 @@
         margin-right: 0 !important;
       }
       .sidebar-toggle { display: none; }
-      .sidebar-header { padding: 10px 14px; }
+      .sidebar-header { padding: 9px 13px; }
       .brand-mark { width: 32px; height: 32px; flex-basis: 32px; font-size: 16px; }
       .brand-title { font-size: 13px; }
-      .sidebar-content { padding: 10px 12px; }
-      .sidebar-footer { padding: 6px 10px; }
+      .sidebar-content { padding: 10px 11px; }
+      .sidebar-footer { padding: 5px 8px; }
       .map-top-note { top: 8px; left: 8px; font-size: 9.5px; }
-      .maplibregl-ctrl-top-left { top: 50px; left: 8px; }
+      .maplibregl-ctrl-top-left { top: 48px; left: 8px; }
       .map-coord-bar { bottom: 26px; right: 8px; left: 8px; justify-content: center; font-size: 9.5px; }
+      .elevation-panel { height: 215px; left: 8px; right: 8px; bottom: 8px; }
+      .map-wrap.elevation-open .map-coord-bar { display: none; }
+      .elevation-stats-strip { display: none; }
     }
   </style>
 </head>
@@ -635,17 +883,18 @@
         <div class="brand-row">
           <div class="brand-mark" aria-hidden="true">⌖</div>
           <div>
-            <h1 class="brand-title">سامانهٔ نقشه KMZ و زیرساخت</h1>
-            <p class="brand-subtitle">توسعه‌یافته برای تیم مهندسی کارگاه بصره</p>
+            <h1 class="brand-title">سامانهٔ مهندسی نقشه KMZ و زیرساخت</h1>
+            <p class="brand-subtitle">تیم مهندسی کارگاه بصره · تحلیل مسیر، ترسیم و پروفیل ارتفاعی</p>
           </div>
         </div>
       </header>
 
       <nav class="sidebar-tabs" role="tablist" aria-label="بخش‌های سامانه">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-layers" type="button">۱. لایه‌ها</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-infra" type="button">۲. زیرساخت</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-search" type="button">۳. مختصات و جستجو</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tools" type="button">۴. ابزار مهندسی</button>
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-layers" type="button">لایه‌ها</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-draw" type="button">ترسیم/KMZ</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-infra" type="button">زیرساخت</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-search" type="button">مختصات</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tools" type="button">مهندسی</button>
       </nav>
 
       <div class="sidebar-content">
@@ -654,12 +903,12 @@
           <section class="section">
             <h2 class="section-heading">
               <span>بارگذاری فایل‌های مکانی</span>
-              <span class="hint">پردازش آفلاین در مرورگر</span>
+              <span class="hint">پردازش محلی در مرورگر</span>
             </h2>
             <label class="drop-zone" id="dropZone" for="kmzFile">
               <span class="drop-icon" aria-hidden="true">⇧</span>
               <span class="drop-title">فایل‌ها را اینجا رها کنید یا انتخاب نمایید</span>
-              <span class="drop-subtitle">پشتیبانی از KMZ, KML, GeoJSON · حداکثر ۵ لایه هم‌زمان · تا ۸۰ مگابایت</span>
+              <span class="drop-subtitle">KMZ, KML, GeoJSON · حداکثر ۵ لایه هم‌زمان · تا ۸۰ مگابایت</span>
               <input id="kmzFile" type="file" accept=".kmz,.kml,.geojson,.json,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/geo+json,application/zip" multiple aria-label="انتخاب فایل‌های مکانی">
             </label>
             <div class="progress-track" id="progressTrack" aria-hidden="true"><div class="progress-bar"></div></div>
@@ -671,16 +920,73 @@
             </div>
 
             <div class="kmz-files-container" id="kmzFilesContainer" aria-live="polite">
-              <div class="kmz-empty-state">هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.</div>
+              <div class="empty-state">هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.</div>
             </div>
           </section>
 
           <div class="info-note">
-            <strong>امنیت و حریم خصوصی:</strong> تمامی فایل‌ها صرفاً در حافظهٔ مرورگر شما پردازش می‌شوند و به هیچ سروری ارسال نمی‌گردند. استایل‌ها و رنگ‌های داخلی KML به‌صورت خودکار شناسایی می‌شوند.
+            <strong>نکتهٔ کاربردی:</strong> با کلیک روی هر <strong>مسیر خطی (LineString)</strong> داخل فایل‌های KMZ/KML، می‌توانید مستقیماً از داخل پنجرهٔ مشخصات، <strong>پروفیل ارتفاعی</strong> آن مسیر را محاسبه کنید.
           </div>
         </div>
 
-        <!-- TAB 2: BASEMAP & INFRASTRUCTURE -->
+        <!-- TAB 2: DRAWING & KMZ/KML EXPORT -->
+        <div class="tab-panel" id="tab-draw" role="tabpanel">
+          <section class="section">
+            <h2 class="section-heading">
+              <span>ترسیم عارضهٔ جدید روی نقشه</span>
+              <span class="hint">قابل تبدیل به KMZ/KML</span>
+            </h2>
+            <div class="box-card">
+              <div class="edit-banner" id="editFeatureBanner">
+                <span id="editBannerLabel">در حال ویرایش عارضه</span>
+                <span class="edit-banner-sub">نقاط را بکشید یا مختصات را ویرایش کنید</span>
+              </div>
+
+              <div class="draw-mode-grid">
+                <button class="btn btn-light" id="drawPointBtn" type="button" aria-pressed="false">📍 نقطه</button>
+                <button class="btn btn-light" id="drawLineBtn" type="button" aria-pressed="false">〰 مسیر</button>
+                <button class="btn btn-light" id="drawPolygonBtn" type="button" aria-pressed="false">▱ محدوده</button>
+              </div>
+
+              <div class="draw-meta-row">
+                <input class="form-input" id="drawFeatureName" type="text" placeholder="نام عارضه (مثلاً: ایستگاه پمپاژ ۱، خط لوله جدید)">
+                <label class="color-picker-wrap" title="رنگ عارضه">
+                  <input type="color" id="drawFeatureColor" value="#e11d48">
+                </label>
+              </div>
+              <textarea class="form-textarea" id="drawFeatureDesc" placeholder="توضیحات فنی یا یادداشت میدانی (اختیاری)..."></textarea>
+
+              <div class="edit-coords-box" id="editCoordsBox"></div>
+
+              <div class="button-row">
+                <button class="btn btn-success" style="flex:1" id="finishDrawBtn" type="button" disabled>✓ ثبت عارضه</button>
+                <button class="btn btn-light" id="undoDrawBtn" type="button" disabled>بازگشت نقطه</button>
+                <button class="btn btn-danger" id="cancelDrawBtn" type="button" disabled>لغو</button>
+              </div>
+              <div class="help-text" id="drawStatusHelp">نوع عارضه را انتخاب کنید، سپس روی نقشه کلیک کنید. برای مسیر حداقل ۲ نقطه و برای محدوده حداقل ۳ رأس ثبت کرده و «ثبت عارضه» را بزنید.</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-heading">
+              <span>عوارض ترسیم‌شده و خروجی</span>
+              <span class="hint" id="drawnCountHint">۰ عارضه</span>
+            </h2>
+
+            <div class="button-row" style="margin-bottom:8px;">
+              <button class="btn btn-primary" style="flex:1" id="exportDrawnKmzBtn" type="button" disabled>⬇ خروجی KMZ</button>
+              <button class="btn btn-light" style="flex:1" id="exportDrawnKmlBtn" type="button" disabled>⬇ خروجی KML</button>
+              <button class="btn btn-light" id="exportDrawnGeoJsonBtn" type="button" disabled>GeoJSON</button>
+              <button class="btn btn-danger" id="clearAllDrawnBtn" type="button" disabled>پاک‌کردن همه</button>
+            </div>
+
+            <div class="drawn-list-container" id="drawnFeaturesList">
+              <div class="empty-state">هنوز عارضه‌ای ترسیم نشده است.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: BASEMAP & INFRASTRUCTURE -->
         <div class="tab-panel" id="tab-infra" role="tabpanel">
           <section class="section">
             <h2 class="section-heading">
@@ -694,7 +1000,7 @@
                 <option value="esri-topo">نقشهٔ توپوگرافی و عوارض (Esri Topographic)</option>
               </select>
               <div class="help-text" id="baseMapHelp">
-                تصویر ماهواره‌ای جهانی Esri فعال است. برای دید بهتر روی عوارض KMZ می‌توانید شفافیت لایه‌ها را در تب اول تنظیم کنید.
+                تصویر ماهواره‌ای جهانی Esri فعال است. مناسب برای بررسی عوارض میدانی و تطبیق مسیرها.
               </div>
             </div>
           </section>
@@ -730,7 +1036,7 @@
           </section>
         </div>
 
-        <!-- TAB 3: SEARCH & COORDINATES -->
+        <!-- TAB 4: SEARCH & COORDINATES -->
         <div class="tab-panel" id="tab-search" role="tabpanel">
           <section class="section">
             <h2 class="section-heading">
@@ -763,29 +1069,29 @@
                 <button class="btn btn-primary" style="flex:1" id="goToCoordButton" type="button">⌖ حرکت به مختصات</button>
                 <button class="btn btn-light" id="clearPinButton" type="button" disabled>حذف پین</button>
               </div>
-              <div class="help-text" id="coordSearchHelp">مختصات را وارد کنید تا نقطه روی نقشه علامت‌گذاری شود. (منطقه بصره در زون 38R / 39R قرار دارد)</div>
+              <div class="help-text" id="coordSearchHelp">مختصات را وارد کنید تا نقطه روی نقشه علامت‌گذاری شود. (منطقه بصره در زون 38R / 39R است)</div>
             </div>
           </section>
 
           <section class="section">
             <h2 class="section-heading">
-              <span>جستجو در عوارض KMZ/KML</span>
+              <span>جستجو در عوارض نقشه</span>
               <span class="hint" id="searchCountHint">۰ عارضه</span>
             </h2>
             <div class="box-card">
               <input class="form-input" id="featureSearchInput" type="search" placeholder="جستجوی نام دکل، چاه، مسیر یا توضیحات...">
               <div class="search-results" id="featureSearchResults">
-                <div class="help-text">ابتدا یک فایل KMZ یا KML بارگذاری کنید تا امکان جستجو در عوارض آن فعال شود.</div>
+                <div class="help-text">عوارض فایل‌های KMZ/KML و عوارض ترسیم‌شده اینجا قابل جستجو هستند.</div>
               </div>
             </div>
           </section>
         </div>
 
-        <!-- TAB 4: ENGINEERING TOOLS & GPS -->
+        <!-- TAB 5: ENGINEERING TOOLS & GPS -->
         <div class="tab-panel" id="tab-tools" role="tabpanel">
           <section class="section">
             <h2 class="section-heading">
-              <span>ابزار اندازه‌گیری دقیق</span>
+              <span>اندازه‌گیری و پروفیل ارتفاعی</span>
               <span class="hint">ژئودتیک (WGS84)</span>
             </h2>
             <div class="box-card">
@@ -817,7 +1123,10 @@
                 <button class="btn btn-light" id="undoMeasureButton" type="button" disabled>بازگشت نقطه</button>
                 <button class="btn btn-danger" id="clearMeasureButton" type="button" disabled>پاک‌کردن</button>
               </div>
-              <div class="help-text" id="measureHelp">میانبرها: کلید <strong>Ctrl+Z</strong> برای حذف آخرین نقطه و کلید <strong>Esc</strong> برای پایان اندازه‌گیری.</div>
+
+              <button class="btn btn-success btn-block" id="measureElevationButton" type="button" disabled>📈 محاسبهٔ پروفیل ارتفاعی این مسیر</button>
+
+              <div class="help-text" id="measureHelp">میانبرها: کلید <strong>Ctrl+Z</strong> برای حذف آخرین نقطه و <strong>Esc</strong> برای اتمام حالت فعال.</div>
             </div>
           </section>
 
@@ -828,7 +1137,7 @@
             </h2>
             <div class="box-card">
               <div class="button-row">
-                <button class="btn btn-primary" style="flex:1" id="locateMeButton" type="button">◎ مکان‌یابی و نمایش روی نقشه</button>
+                <button class="btn btn-primary" style="flex:1" id="locateMeButton" type="button">◎ مکان‌یابی روی نقشه</button>
                 <button class="btn btn-light" id="copyUserLocationButton" type="button" disabled>کپی مختصات</button>
               </div>
               <div class="help-text" id="locationStatus" role="status" aria-live="polite">در حال بررسی مجوز موقعیت مکانی...</div>
@@ -839,7 +1148,7 @@
             <h2 class="section-heading"><span>نمای نقشه و خروجی تصویر</span></h2>
             <div class="button-row">
               <button class="btn btn-light" style="flex:1" id="worldButton" type="button">نمای کل جهان</button>
-              <button class="btn btn-light" style="flex:1" id="homeButton" type="button">نمای اولیه</button>
+              <button class="btn btn-light" style="flex:1" id="homeButton" type="button">نمای بصره</button>
               <button class="btn btn-primary btn-block" id="exportPngButton" type="button">📷 ذخیره تصویر از نمای فعلی نقشه (PNG)</button>
             </div>
           </section>
@@ -849,25 +1158,46 @@
       <footer class="sidebar-footer">
         داده‌ها: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> ·
         <a href="https://openinframap.org/" target="_blank" rel="noopener noreferrer">OpenInfraMap</a> ·
-        <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">© Esri</a>
+        <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">© Esri</a> ·
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo DEM</a>
       </footer>
     </aside>
 
-    <section class="map-wrap" aria-label="نقشه">
+    <section class="map-wrap" id="mapWrap" aria-label="نقشه">
       <div id="map" role="application" aria-label="نقشه تعاملی زیرساخت و فایل KMZ"></div>
-      <div class="map-top-note">برای مشاهدهٔ مشخصات فنی، روی عوارض KMZ یا خطوط و تأسیسات زیرساختی کلیک کنید.</div>
+      <div class="map-top-note" id="mapTopNote">برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.</div>
 
       <div class="map-coord-bar" id="mapCoordBar" title="برای کپی مختصات کلیک کنید">
         <span class="coord-badge">WGS84</span>
         <span class="coord-mono" id="cursorWGS84">30.500000, 47.780000</span>
         <span class="coord-badge">UTM</span>
         <span class="coord-mono" id="cursorUTM">38R 766680E 3377430N</span>
-        <span class="coord-badge" id="cursorZoom">Z: 2.0</span>
+        <span class="coord-badge" id="cursorZoom">Z: 6.0</span>
       </div>
+
+      <!-- Elevation Profile Drawer -->
+      <section class="elevation-panel" id="elevationPanel" aria-label="نمودار پروفیل ارتفاعی">
+        <div class="elevation-header">
+          <div class="elevation-title-wrap">
+            <span class="coord-badge">پروفیل ارتفاعی (DEM)</span>
+            <span class="elevation-title" id="elevationTitle">مسیر انتخابی</span>
+          </div>
+          <div class="elevation-stats-strip" id="elevationStatsStrip"></div>
+          <div class="button-row" style="gap:5px;">
+            <button class="btn btn-light" id="exportElevationCsvBtn" type="button" style="min-height:26px; padding:3px 8px; font-size:9.5px;" disabled>⬇ CSV</button>
+            <button class="btn btn-danger" id="closeElevationBtn" type="button" style="min-height:26px; padding:3px 8px; font-size:10px;">✕</button>
+          </div>
+        </div>
+        <div class="elevation-body" id="elevationBody">
+          <div class="elevation-loading" id="elevationLoading">در حال دریافت داده‌های ارتفاعی از مدل رقومی ارتفاع (DEM)...</div>
+          <svg class="elevation-svg" id="elevationSvg" hidden></svg>
+          <div class="elevation-tooltip" id="elevationTooltip"></div>
+        </div>
+      </section>
     </section>
   </main>
 
-  <!-- JSZip: unzip KMZ archives in the browser -->
+  <!-- JSZip: unzip KMZ & generate KMZ archives in the browser -->
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
 
   <script type="module">
@@ -879,6 +1209,8 @@
     const MAX_UNCOMPRESSED_BYTES = 300 * 1024 * 1024;
     const MAX_KML_CHARS = 50 * 1024 * 1024;
     const MAX_SLOTS = 5;
+    const EARTH_RADIUS_METERS = 6371008.8;
+    const MAX_MEASUREMENT_POINTS = 1000;
 
     const ESRI_ATTRIBUTION = 'Sources: <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Earthstar Geographics, and the GIS User Community';
     const OIM_ATTRIBUTION = '© <a href="https://openinframap.org/copyright" target="_blank" rel="noopener noreferrer">OpenInfraMap</a>';
@@ -900,7 +1232,7 @@
     ];
 
     const DEFAULT_SLOT_COLORS = ['#0ea5e9', '#ec4899', '#10b981', '#8b5cf6', '#f59e0b'];
-    const kmzLayers = new Map(); // slotId -> layerRecord
+    const kmzLayers = new Map();
     const kmzPopupHandlersInstalled = new Set();
     let kmzUploadInProgress = false;
     let mapReady = false;
@@ -910,17 +1242,29 @@
     let measurementActive = false;
     let measurementCoordinates = [];
     const MEASUREMENT_SOURCE_ID = 'user-measurement-source';
-    const EARTH_RADIUS_METERS = 6371008.8;
-    const MAX_MEASUREMENT_POINTS = 1000;
+
+    // Drawing state
+    let drawingMode = null; // 'Point' | 'LineString' | 'Polygon'
+    let drawingActive = false;
+    let drawingDraftCoords = [];
+    let drawnFeatures = []; // Array of GeoJSON Feature objects
+    let drawnIdCounter = 1;
+    const DRAWN_SOURCE_ID = 'user-drawn-source';
+    const DRAWING_DRAFT_SOURCE_ID = 'user-drawing-draft-source';
+
+    // Elevation profile state
+    const ELEVATION_HOVER_SOURCE_ID = 'elevation-hover-source';
+    let currentElevationProfile = null; // { title, samples: [{dist, elev, slope, lat, lon}], stats }
 
     // User location & search pin
     const USER_LOCATION_SOURCE_ID = 'user-current-location';
     const SEARCH_PIN_SOURCE_ID = 'search-pin-source';
     let lastUserPosition = null;
-    let lastCursorLatLng = { lat: 20, lng: 0 };
 
     const elements = {
       appShell: document.getElementById('appShell'),
+      mapWrap: document.getElementById('mapWrap'),
+      mapTopNote: document.getElementById('mapTopNote'),
       sidebarToggle: document.getElementById('sidebarToggle'),
       fileInput: document.getElementById('kmzFile'),
       dropZone: document.getElementById('dropZone'),
@@ -930,6 +1274,34 @@
       kmzGlobalActions: document.getElementById('kmzGlobalActions'),
       fitAllKmzButton: document.getElementById('fitAllKmzButton'),
       clearAllKmzButton: document.getElementById('clearAllKmzButton'),
+      // Drawing elements
+      drawPointBtn: document.getElementById('drawPointBtn'),
+      drawLineBtn: document.getElementById('drawLineBtn'),
+      drawPolygonBtn: document.getElementById('drawPolygonBtn'),
+      drawFeatureName: document.getElementById('drawFeatureName'),
+      drawFeatureColor: document.getElementById('drawFeatureColor'),
+      drawFeatureDesc: document.getElementById('drawFeatureDesc'),
+      finishDrawBtn: document.getElementById('finishDrawBtn'),
+      undoDrawBtn: document.getElementById('undoDrawBtn'),
+      cancelDrawBtn: document.getElementById('cancelDrawBtn'),
+      drawStatusHelp: document.getElementById('drawStatusHelp'),
+      drawnCountHint: document.getElementById('drawnCountHint'),
+      drawnFeaturesList: document.getElementById('drawnFeaturesList'),
+      exportDrawnKmzBtn: document.getElementById('exportDrawnKmzBtn'),
+      exportDrawnKmlBtn: document.getElementById('exportDrawnKmlBtn'),
+      exportDrawnGeoJsonBtn: document.getElementById('exportDrawnGeoJsonBtn'),
+      clearAllDrawnBtn: document.getElementById('clearAllDrawnBtn'),
+      // Elevation elements
+      elevationPanel: document.getElementById('elevationPanel'),
+      elevationTitle: document.getElementById('elevationTitle'),
+      elevationStatsStrip: document.getElementById('elevationStatsStrip'),
+      elevationBody: document.getElementById('elevationBody'),
+      elevationLoading: document.getElementById('elevationLoading'),
+      elevationSvg: document.getElementById('elevationSvg'),
+      elevationTooltip: document.getElementById('elevationTooltip'),
+      exportElevationCsvBtn: document.getElementById('exportElevationCsvBtn'),
+      closeElevationBtn: document.getElementById('closeElevationBtn'),
+      // Basemap & Tools
       worldButton: document.getElementById('worldButton'),
       homeButton: document.getElementById('homeButton'),
       exportPngButton: document.getElementById('exportPngButton'),
@@ -945,10 +1317,12 @@
       finishMeasureButton: document.getElementById('finishMeasureButton'),
       undoMeasureButton: document.getElementById('undoMeasureButton'),
       clearMeasureButton: document.getElementById('clearMeasureButton'),
+      measureElevationButton: document.getElementById('measureElevationButton'),
       measureResultTitle: document.getElementById('measureResultTitle'),
       measureResultValue: document.getElementById('measureResultValue'),
       measureResultMeta: document.getElementById('measureResultMeta'),
       measureHelp: document.getElementById('measureHelp'),
+      // Coordinates & Search
       mapCoordBar: document.getElementById('mapCoordBar'),
       cursorWGS84: document.getElementById('cursorWGS84'),
       cursorUTM: document.getElementById('cursorUTM'),
@@ -1019,13 +1393,27 @@
       return String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
     }
 
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function hexToKmlColor(hexColor, alphaHex = 'ff') {
+      const clean = String(hexColor || '#e11d48').replace(/^#/, '');
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return `${alphaHex}481de1`;
+      const rr = clean.slice(0, 2);
+      const gg = clean.slice(2, 4);
+      const bb = clean.slice(4, 6);
+      return `${alphaHex}${bb}${gg}${rr}`.toLowerCase();
+    }
+
     async function copyTextToClipboard(text, feedbackElement, originalText) {
       try {
         await navigator.clipboard.writeText(text);
-        if (feedbackElement) {
-          feedbackElement.textContent = '✓ کپی شد';
-          setTimeout(() => { feedbackElement.textContent = originalText; }, 1600);
-        }
       } catch {
         const area = document.createElement('textarea');
         area.value = text;
@@ -1033,10 +1421,24 @@
         area.select();
         document.execCommand('copy');
         area.remove();
-        if (feedbackElement) {
-          feedbackElement.textContent = '✓ کپی شد';
-          setTimeout(() => { feedbackElement.textContent = originalText; }, 1600);
-        }
+      }
+      if (feedbackElement) {
+        feedbackElement.textContent = '✓ کپی شد';
+        setTimeout(() => { feedbackElement.textContent = originalText; }, 1600);
+      }
+    }
+
+    function isInteractiveModeActive() {
+      return measurementActive || drawingActive || Boolean(editingFeatureId);
+    }
+
+    function updateMapCursorMode() {
+      const active = isInteractiveModeActive();
+      elements.mapWrap.classList.toggle('map-crosshair', active);
+      if (mapReady) {
+        map.getCanvas().style.cursor = active ? 'crosshair' : '';
+        if (active) map.doubleClickZoom.disable();
+        else map.doubleClickZoom.enable();
       }
     }
 
@@ -1145,7 +1547,6 @@
       const cleaned = String(input || '').trim();
       if (!cleaned) return null;
 
-      // Try simple decimal pair: "30.5085, 47.7804" or "30.5085 47.7804"
       const simpleMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*[,;\s]\s*([+-]?\d+(?:\.\d+)?)$/);
       if (simpleMatch) {
         const lat = Number(simpleMatch[1]);
@@ -1153,7 +1554,6 @@
         if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return { lat, lon };
       }
 
-      // Try DMS format: 30°30'30.5"N 47°46'49.2"E
       const dmsRegex = /(\d+(?:\.\d+)?)[°\s]+(\d+(?:\.\d+)?)['′\s]+(\d+(?:\.\d+)?)["″\s]*([NSEW])/gi;
       const matches = [...cleaned.matchAll(dmsRegex)];
       if (matches.length === 2) {
@@ -1319,7 +1719,6 @@
     map.addControl(new maplibregl.FullscreenControl(), 'top-left');
 
     function updateCursorCoordinateBar(lng, lat) {
-      lastCursorLatLng = { lat, lng };
       elements.cursorWGS84.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
       const utm = latLonToUtm(lat, lng);
       elements.cursorUTM.textContent = utm
@@ -1331,7 +1730,6 @@
     map.on('mousemove', e => {
       if (e?.lngLat) updateCursorCoordinateBar(e.lngLat.lng, e.lngLat.lat);
     });
-
     map.on('zoomend', () => {
       elements.cursorZoom.textContent = `Z: ${map.getZoom().toFixed(1)}`;
     });
@@ -1343,11 +1741,15 @@
 
     map.on('load', () => {
       mapReady = true;
+      initializeDrawnLayers();
       initializeMeasurementLayer();
       initializeUserLocationLayer();
       initializeSearchPinLayer();
+      initializeElevationHoverLayer();
       installInfrastructurePopupHandlers();
+      loadDrawnFromStorage();
       refreshMeasurementControls();
+      refreshDrawingControls();
       updateCursorCoordinateBar(47.78, 30.50);
 
       document.querySelectorAll('[data-group]').forEach(input => {
@@ -1359,7 +1761,11 @@
     });
 
     map.on('click', event => {
-      if (measurementActive) {
+      if (editingFeatureId) {
+        handleEditingMapClick(event);
+      } else if (drawingActive) {
+        handleDrawingMapClick(event);
+      } else if (measurementActive) {
         handleMeasurementMapClick(event);
       }
     });
@@ -1371,7 +1777,1200 @@
       }
     });
 
-    // --- OpenInfraMap Feature Inspection ---
+    // =========================================================================
+    // FEATURE DRAWING & KMZ / KML / GeoJSON EXPORT ENGINE
+    // =========================================================================
+    function initializeDrawnLayers() {
+      if (!map.getSource(DRAWN_SOURCE_ID)) {
+        map.addSource(DRAWN_SOURCE_ID, {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: [] }
+        });
+        map.addLayer({
+          id: 'user-drawn-polygons', type: 'fill', source: DRAWN_SOURCE_ID,
+          filter: ['==', '$type', 'Polygon'],
+          paint: { 'fill-color': ['coalesce', ['get', 'color'], '#e11d48'], 'fill-opacity': 0.28 }
+        });
+        map.addLayer({
+          id: 'user-drawn-polygon-outline', type: 'line', source: DRAWN_SOURCE_ID,
+          filter: ['==', '$type', 'Polygon'],
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#e11d48'], 'line-width': 2.5 }
+        });
+        map.addLayer({
+          id: 'user-drawn-lines', type: 'line', source: DRAWN_SOURCE_ID,
+          filter: ['==', '$type', 'LineString'],
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#e11d48'], 'line-width': 3.4 }
+        });
+        map.addLayer({
+          id: 'user-drawn-points', type: 'circle', source: DRAWN_SOURCE_ID,
+          filter: ['==', '$type', 'Point'],
+          paint: {
+            'circle-radius': 7,
+            'circle-color': ['coalesce', ['get', 'color'], '#e11d48'],
+            'circle-stroke-color': '#ffffff',
+            'circle-stroke-width': 2
+          }
+        });
+        map.addLayer({
+          id: 'user-drawn-labels', type: 'symbol', source: DRAWN_SOURCE_ID,
+          filter: ['has', 'name'],
+          layout: {
+            'text-field': ['get', 'name'],
+            'text-font': ['Noto Sans Regular'],
+            'text-size': 11,
+            'text-offset': [0, 1.3],
+            'text-anchor': 'top',
+            'text-allow-overlap': false
+          },
+          paint: { 'text-color': '#0f172a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 }
+        });
+
+        // Popup handlers for drawn features
+        ['user-drawn-polygons', 'user-drawn-lines', 'user-drawn-points'].forEach(layerId => {
+          map.on('click', layerId, event => {
+            if (isInteractiveModeActive()) return;
+            const clicked = event.features?.[0];
+            if (!clicked) return;
+            const stored = drawnFeatures.find(f => String(f.id) === String(clicked.properties?._drawId));
+            const geom = stored ? stored.geometry : clicked.geometry;
+            const props = stored ? stored.properties : (clicked.properties || {});
+            const popup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
+              .setLngLat(event.lngLat);
+            popup.setDOMContent(createPopupContent(props, 'عارضهٔ ترسیم‌شده', geom, { isDrawn: true, popup }));
+            popup.addTo(map);
+          });
+          map.on('mouseenter', layerId, () => { if (!isInteractiveModeActive()) map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', layerId, () => { map.getCanvas().style.cursor = isInteractiveModeActive() ? 'crosshair' : ''; });
+        });
+      }
+
+      if (!map.getSource(DRAWING_DRAFT_SOURCE_ID)) {
+        map.addSource(DRAWING_DRAFT_SOURCE_ID, {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: [] }
+        });
+        map.addLayer({
+          id: 'user-draft-polygon', type: 'fill', source: DRAWING_DRAFT_SOURCE_ID,
+          filter: ['==', '$type', 'Polygon'],
+          paint: { 'fill-color': ['coalesce', ['get', 'color'], '#0ea5e9'], 'fill-opacity': 0.24 }
+        });
+        map.addLayer({
+          id: 'user-draft-polygon-outline', type: 'line', source: DRAWING_DRAFT_SOURCE_ID,
+          filter: ['==', '$type', 'Polygon'],
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#d97706'], 'line-width': 2.8, 'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'user-draft-line', type: 'line', source: DRAWING_DRAFT_SOURCE_ID,
+          filter: ['==', '$type', 'LineString'],
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#0284c7'], 'line-width': 3.2, 'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'user-draft-points', type: 'circle', source: DRAWING_DRAFT_SOURCE_ID,
+          filter: ['==', '$type', 'Point'],
+          paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': ['coalesce', ['get', 'color'], '#0284c7'], 'circle-stroke-width': 2.5 }
+        });
+      }
+    }
+
+    function refreshDrawnSource() {
+      const src = map.getSource(DRAWN_SOURCE_ID);
+      if (src) src.setData({ type: 'FeatureCollection', features: drawnFeatures });
+    }
+
+    function refreshDrawingDraftSource() {
+      const src = map.getSource(DRAWING_DRAFT_SOURCE_ID);
+      if (!src) return;
+      const features = [];
+      if (drawingDraftCoords.length >= 2) {
+        features.push({
+          type: 'Feature', properties: {},
+          geometry: { type: 'LineString', coordinates: drawingDraftCoords.map(p => [...p]) }
+        });
+      }
+      if (drawingMode === 'Polygon' && drawingDraftCoords.length >= 3) {
+        const ring = drawingDraftCoords.map(p => [...p]);
+        ring.push([...drawingDraftCoords[0]]);
+        features.push({
+          type: 'Feature', properties: {},
+          geometry: { type: 'Polygon', coordinates: [ring] }
+        });
+      }
+      drawingDraftCoords.forEach(c => {
+        features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [...c] } });
+      });
+      src.setData({ type: 'FeatureCollection', features });
+    }
+
+    const STORAGE_DRAWN_KEY = 'basra_inframap_drawn_v2';
+    let editingFeatureId = null;
+    let editDraftType = null;      // 'Point' | 'LineString' | 'Polygon'
+    let editDraftCoords = [];      // [[lng, lat], ...]
+    let editUndoStack = [];
+    let editMarkers = [];
+
+    const editFeatureBanner = document.getElementById('editFeatureBanner');
+    const editBannerLabel = document.getElementById('editBannerLabel');
+    const editCoordsBox = document.getElementById('editCoordsBox');
+
+    function saveDrawnToStorage() {
+      try {
+        localStorage.setItem(STORAGE_DRAWN_KEY, JSON.stringify({
+          counter: drawnIdCounter,
+          features: drawnFeatures
+        }));
+      } catch (e) { /* ignore storage quota errors */ }
+    }
+
+    function loadDrawnFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAWN_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.features) && parsed.features.length) {
+          drawnFeatures = parsed.features.filter(f => f && f.geometry && f.properties);
+          drawnIdCounter = Math.max(Number(parsed.counter) || 1, drawnFeatures.length + 1);
+          refreshDrawnSource();
+          renderDrawnFeaturesList();
+          refreshFeatureSearchList();
+        }
+      } catch (e) { /* ignore corrupt storage */ }
+    }
+
+    function clearEditMarkers() {
+      for (const m of editMarkers) m.remove();
+      editMarkers = [];
+    }
+
+    function pushEditUndo() {
+      editUndoStack.push(editDraftCoords.map(c => [...c]));
+      if (editUndoStack.length > 50) editUndoStack.shift();
+    }
+
+    function getEditLiveMetricText() {
+      if (editDraftType === 'Point' && editDraftCoords.length === 1) {
+        const [lng, lat] = editDraftCoords[0];
+        return `مختصات جدید: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+      }
+      if (editDraftType === 'LineString' && editDraftCoords.length >= 2) {
+        return `${toPersianDigits(editDraftCoords.length)} رأس · طول جدید: ${formatMeasuredDistance(calculatePathLength(editDraftCoords))}`;
+      }
+      if (editDraftType === 'Polygon' && editDraftCoords.length >= 3) {
+        return `${toPersianDigits(editDraftCoords.length)} رأس · مساحت جدید: ${formatMeasuredArea(calculateSphericalArea(editDraftCoords))}`;
+      }
+      return '';
+    }
+
+    function refreshEditPreviewOnMap() {
+      const src = map.getSource(DRAWING_DRAFT_SOURCE_ID);
+      if (!src) return;
+      const color = elements.drawFeatureColor.value || '#d97706';
+      const features = [];
+      if (editDraftType === 'Point' && editDraftCoords.length === 1) {
+        features.push({
+          type: 'Feature',
+          properties: { color },
+          geometry: { type: 'Point', coordinates: [...editDraftCoords[0]] }
+        });
+      } else if (editDraftType === 'LineString' && editDraftCoords.length >= 2) {
+        features.push({
+          type: 'Feature',
+          properties: { color },
+          geometry: { type: 'LineString', coordinates: editDraftCoords.map(c => [...c]) }
+        });
+      } else if (editDraftType === 'Polygon' && editDraftCoords.length >= 3) {
+        const ring = editDraftCoords.map(c => [...c]);
+        ring.push([...editDraftCoords[0]]);
+        features.push({
+          type: 'Feature',
+          properties: { color },
+          geometry: { type: 'Polygon', coordinates: [ring] }
+        });
+      }
+      src.setData({ type: 'FeatureCollection', features });
+      const liveText = getEditLiveMetricText();
+      if (liveText) {
+        elements.mapTopNote.textContent = `در حال ویرایش عارضه · ${liveText}`;
+      }
+    }
+
+    function renderEditCoordsEditor() {
+      editCoordsBox.replaceChildren();
+      if (!editingFeatureId) {
+        editCoordsBox.classList.remove('show');
+        return;
+      }
+      editCoordsBox.classList.add('show');
+
+      const header = document.createElement('div');
+      header.className = 'edit-coords-header';
+      header.innerHTML = '<span>#</span><span>عرض (Lat)</span><span>طول (Lon)</span><span></span>';
+      editCoordsBox.appendChild(header);
+
+      const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
+
+      editDraftCoords.forEach((coord, idx) => {
+        const row = document.createElement('div');
+        row.className = 'vertex-row';
+
+        const label = document.createElement('span');
+        label.className = 'vertex-index';
+        label.textContent = toPersianDigits(idx + 1);
+
+        const latInput = document.createElement('input');
+        latInput.type = 'number';
+        latInput.step = 'any';
+        latInput.className = 'vertex-input';
+        latInput.title = 'عرض جغرافیایی (Latitude)';
+        latInput.value = coord[1].toFixed(6);
+
+        const lonInput = document.createElement('input');
+        lonInput.type = 'number';
+        lonInput.step = 'any';
+        lonInput.className = 'vertex-input';
+        lonInput.title = 'طول جغرافیایی (Longitude)';
+        lonInput.value = coord[0].toFixed(6);
+
+        const applyNumericChange = () => {
+          const lat = Number(latInput.value);
+          const lon = Number(lonInput.value);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+          pushEditUndo();
+          editDraftCoords[idx] = [lon, lat];
+          rebuildEditMarkers();
+          refreshEditPreviewOnMap();
+          refreshDrawingControls();
+        };
+        latInput.addEventListener('change', applyNumericChange);
+        lonInput.addEventListener('change', applyNumericChange);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'vertex-del-btn';
+        delBtn.textContent = '✕';
+        delBtn.title = 'حذف این نقطه';
+        delBtn.disabled = editDraftCoords.length <= minPts;
+        delBtn.addEventListener('click', () => {
+          if (editDraftCoords.length <= minPts) return;
+          pushEditUndo();
+          editDraftCoords.splice(idx, 1);
+          rebuildEditMarkers();
+          renderEditCoordsEditor();
+          refreshEditPreviewOnMap();
+          refreshDrawingControls();
+        });
+
+        row.append(label, latInput, lonInput, delBtn);
+        editCoordsBox.appendChild(row);
+      });
+    }
+
+    function rebuildEditMarkers() {
+      clearEditMarkers();
+      if (!editingFeatureId || !mapReady) return;
+      const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
+
+      editDraftCoords.forEach((coord, idx) => {
+        const el = document.createElement('div');
+        el.className = 'edit-vertex-marker';
+        el.textContent = editDraftType === 'Point' ? '⌖' : toPersianDigits(idx + 1);
+        el.title = editDraftType === 'Point'
+          ? 'برای جابه‌جایی نقطه روی نقشه بکشید'
+          : 'برای جابه‌جایی بکشید | راست‌کلیک برای حذف این رأس';
+
+        el.addEventListener('click', e => e.stopPropagation());
+        el.addEventListener('contextmenu', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (editDraftCoords.length <= minPts) return;
+          pushEditUndo();
+          editDraftCoords.splice(idx, 1);
+          rebuildEditMarkers();
+          renderEditCoordsEditor();
+          refreshEditPreviewOnMap();
+          refreshDrawingControls();
+        });
+
+        const marker = new maplibregl.Marker({ element: el, draggable: true })
+          .setLngLat([coord[0], coord[1]])
+          .addTo(map);
+
+        marker.on('dragstart', () => pushEditUndo());
+        marker.on('drag', () => {
+          const p = marker.getLngLat();
+          editDraftCoords[idx] = [p.lng, p.lat];
+          refreshEditPreviewOnMap();
+        });
+        marker.on('dragend', () => {
+          const p = marker.getLngLat();
+          editDraftCoords[idx] = [p.lng, p.lat];
+          rebuildEditMarkers();
+          renderEditCoordsEditor();
+          refreshEditPreviewOnMap();
+          refreshDrawingControls();
+        });
+
+        editMarkers.push(marker);
+      });
+
+      if (editDraftType === 'LineString' || editDraftType === 'Polygon') {
+        const segCount = editDraftType === 'Polygon' ? editDraftCoords.length : editDraftCoords.length - 1;
+        for (let i = 0; i < segCount; i++) {
+          const a = editDraftCoords[i];
+          const b = editDraftCoords[(i + 1) % editDraftCoords.length];
+          const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+          const midEl = document.createElement('div');
+          midEl.className = 'edit-midpoint-marker';
+          midEl.textContent = '+';
+          midEl.title = 'افزودن نقطهٔ جدید در وسط این ضلع';
+          midEl.addEventListener('click', e => {
+            e.stopPropagation();
+            pushEditUndo();
+            editDraftCoords.splice(i + 1, 0, mid);
+            rebuildEditMarkers();
+            renderEditCoordsEditor();
+            refreshEditPreviewOnMap();
+            refreshDrawingControls();
+          });
+
+          const midMarker = new maplibregl.Marker({ element: midEl }).setLngLat(mid).addTo(map);
+          editMarkers.push(midMarker);
+        }
+      }
+    }
+
+    function openDrawTabAndSidebar() {
+      const drawTabBtn = document.querySelector('[data-tab="tab-draw"]');
+      if (drawTabBtn) drawTabBtn.click();
+      if (window.innerWidth <= 900 && elements.sidebar && !elements.sidebar.classList.contains('open')) {
+        elements.sidebar.classList.add('open');
+      }
+    }
+
+    function startEditingFeature(featureId) {
+      const target = drawnFeatures.find(f => String(f.id) === String(featureId));
+      if (!target || !mapReady) return;
+
+      if (drawingActive) cancelDrawingMode();
+      if (measurementActive) finishMeasurement();
+      if (editingFeatureId) cancelEditingFeature(true);
+
+      openDrawTabAndSidebar();
+
+      editingFeatureId = String(target.id);
+      editDraftType = target.geometry.type;
+      editUndoStack = [];
+
+      if (editDraftType === 'Point') {
+        editDraftCoords = [[...target.geometry.coordinates]];
+      } else if (editDraftType === 'LineString') {
+        editDraftCoords = target.geometry.coordinates.map(c => [...c]);
+      } else if (editDraftType === 'Polygon') {
+        const ring = target.geometry.coordinates[0] || [];
+        const trimmed = (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1])
+          ? ring.slice(0, -1)
+          : ring;
+        editDraftCoords = trimmed.map(c => [...c]);
+      } else {
+        editingFeatureId = null;
+        return;
+      }
+
+      elements.drawFeatureName.value = target.properties?.name || '';
+      elements.drawFeatureDesc.value = target.properties?.description || '';
+      elements.drawFeatureColor.value = target.properties?.color || '#e11d48';
+
+      editFeatureBanner.classList.add('show');
+      editBannerLabel.textContent = `✎ ویرایش: ${target.properties?.name || 'عارضه'}`;
+      elements.finishDrawBtn.textContent = '✓ ذخیره تغییرات';
+
+      elements.drawStatusHelp.textContent = editDraftType === 'Point'
+        ? 'نشانگر نارنجی را روی نقشه بکشید، روی مکان جدید کلیک کنید یا مختصات عددی را تغییر دهید، سپس «ذخیره تغییرات» را بزنید.'
+        : 'رئوس شماره‌دار را بکشید، با کلیک روی «+» یا نقشه رأس جدید اضافه کنید و با راست‌کلیک یا دکمه «✕» رأس را حذف نمایید.';
+
+      const src = map.getSource(DRAWN_SOURCE_ID);
+      if (src) {
+        src.setData({
+          type: 'FeatureCollection',
+          features: drawnFeatures.filter(f => String(f.id) !== editingFeatureId)
+        });
+      }
+
+      rebuildEditMarkers();
+      renderEditCoordsEditor();
+      refreshEditPreviewOnMap();
+      renderDrawnFeaturesList();
+      refreshDrawingControls();
+      updateMapCursorMode();
+
+      const bounds = collectBounds({ type: 'FeatureCollection', features: [target] });
+      if (bounds) fitBounds(bounds);
+    }
+
+    function handleEditingMapClick(event) {
+      if (!editingFeatureId || !event?.lngLat) return;
+      const coord = [Number(event.lngLat.lng), Number(event.lngLat.lat)];
+      if (!Number.isFinite(coord[0]) || !Number.isFinite(coord[1])) return;
+      pushEditUndo();
+      if (editDraftType === 'Point') {
+        editDraftCoords = [coord];
+      } else {
+        editDraftCoords.push(coord);
+      }
+      rebuildEditMarkers();
+      renderEditCoordsEditor();
+      refreshEditPreviewOnMap();
+      refreshDrawingControls();
+    }
+
+    function undoEditingChange() {
+      if (!editingFeatureId || !editUndoStack.length) return;
+      editDraftCoords = editUndoStack.pop();
+      rebuildEditMarkers();
+      renderEditCoordsEditor();
+      refreshEditPreviewOnMap();
+      refreshDrawingControls();
+    }
+
+    function saveEditingFeature() {
+      if (!editingFeatureId) return;
+      const idx = drawnFeatures.findIndex(f => String(f.id) === editingFeatureId);
+      if (idx === -1) return cancelEditingFeature();
+
+      const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
+      if (editDraftCoords.length < minPts) {
+        elements.drawStatusHelp.textContent = `حداقل ${toPersianDigits(minPts)} نقطه لازم است.`;
+        return;
+      }
+
+      let geometry;
+      if (editDraftType === 'Point') {
+        geometry = { type: 'Point', coordinates: [...editDraftCoords[0]] };
+      } else if (editDraftType === 'LineString') {
+        geometry = { type: 'LineString', coordinates: editDraftCoords.map(c => [...c]) };
+      } else {
+        const ring = editDraftCoords.map(c => [...c]);
+        ring.push([...editDraftCoords[0]]);
+        geometry = { type: 'Polygon', coordinates: [ring] };
+      }
+
+      const prev = drawnFeatures[idx];
+      const updatedName = elements.drawFeatureName.value.trim() || prev.properties.name;
+      const updatedDesc = elements.drawFeatureDesc.value.trim();
+      const updatedColor = elements.drawFeatureColor.value || prev.properties.color || '#e11d48';
+
+      const newProps = {
+        ...prev.properties,
+        name: updatedName,
+        color: updatedColor,
+        updatedAt: new Date().toLocaleString('fa-IR')
+      };
+      if (updatedDesc) newProps.description = updatedDesc;
+      else delete newProps.description;
+
+      drawnFeatures[idx] = {
+        ...prev,
+        properties: newProps,
+        geometry
+      };
+
+      cancelEditingFeature(true);
+      saveDrawnToStorage();
+      elements.drawStatusHelp.textContent = `تغییرات عارضهٔ «${updatedName}» با موفقیت ذخیره شد.`;
+      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی، ویرایش یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+    }
+
+    function cancelEditingFeature(silent = false) {
+      editingFeatureId = null;
+      editDraftType = null;
+      editDraftCoords = [];
+      editUndoStack = [];
+      clearEditMarkers();
+
+      const draftSrc = map.getSource(DRAWING_DRAFT_SOURCE_ID);
+      if (draftSrc) draftSrc.setData({ type: 'FeatureCollection', features: [] });
+
+      editFeatureBanner.classList.remove('show');
+      editCoordsBox.classList.remove('show');
+      editCoordsBox.replaceChildren();
+      elements.drawFeatureName.value = '';
+      elements.drawFeatureDesc.value = '';
+      elements.finishDrawBtn.textContent = '✓ ثبت عارضه';
+
+      refreshDrawnSource();
+      renderDrawnFeaturesList();
+      refreshFeatureSearchList();
+      refreshDrawingControls();
+      updateMapCursorMode();
+
+      if (!silent) {
+        elements.drawStatusHelp.textContent = 'ویرایش لغو شد و عارضه بدون تغییر باقی ماند.';
+        elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+      }
+    }
+
+    function importFeatureForEditing(properties, geometry, defaultColor = '#e11d48') {
+      if (!geometry || !['Point', 'LineString', 'Polygon'].includes(geometry.type)) {
+        setStatus('این نوع هندسه برای ویرایش مستقیم پشتیبانی نمی‌شود.', 'error');
+        return;
+      }
+      const id = drawnIdCounter++;
+      const cleanProps = { ...(properties || {}) };
+      delete cleanProps._fid;
+      const detectedColor = cleanProps.color || cleanProps._kmlPointColor || cleanProps._kmlLineColor || cleanProps._kmlPolyColor || defaultColor;
+      const imported = {
+        type: 'Feature',
+        id: String(id),
+        properties: {
+          ...cleanProps,
+          _drawId: String(id),
+          name: cleanProps.name || `عارضهٔ واردشده ${toPersianDigits(id)}`,
+          color: /^#[0-9a-f]{6}$/i.test(detectedColor) ? detectedColor : defaultColor,
+          createdAt: cleanProps.createdAt || new Date().toLocaleString('fa-IR')
+        },
+        geometry: JSON.parse(JSON.stringify(geometry))
+      };
+      drawnFeatures.push(imported);
+      saveDrawnToStorage();
+      refreshDrawnSource();
+      renderDrawnFeaturesList();
+      refreshFeatureSearchList();
+      startEditingFeature(imported.id);
+    }
+
+    function startDrawingMode(mode) {
+      if (!mapReady) return;
+      if (editingFeatureId) cancelEditingFeature(true);
+      if (measurementActive) finishMeasurement();
+      drawingMode = mode;
+      drawingActive = true;
+      drawingDraftCoords = [];
+      refreshDrawingDraftSource();
+      refreshDrawingControls();
+      updateMapCursorMode();
+
+      const modeLabel = mode === 'Point' ? 'نقطه (با یک کلیک ثبت می‌شود)'
+        : mode === 'LineString' ? 'مسیر خطی (حداقل ۲ نقطه کلیک کنید و «ثبت عارضه» را بزنید)'
+        : 'محدوده / پلیگون (حداقل ۳ رأس کلیک کنید و «ثبت عارضه» را بزنید)';
+      elements.drawStatusHelp.textContent = `حالت ترسیم ${modeLabel} فعال است.`;
+      elements.mapTopNote.textContent = `حالت ترسیم ${modeLabel} فعال است.`;
+    }
+
+    function handleDrawingMapClick(event) {
+      if (!drawingActive || !event?.lngLat) return;
+      const coord = [Number(event.lngLat.lng), Number(event.lngLat.lat)];
+      if (drawingMode === 'Point') {
+        drawingDraftCoords = [coord];
+        finalizeDrawnFeature();
+        return;
+      }
+      drawingDraftCoords.push(coord);
+      refreshDrawingDraftSource();
+      refreshDrawingControls();
+    }
+
+    function finalizeDrawnFeature() {
+      if (!drawingActive || !drawingMode) return;
+      const minPts = drawingMode === 'Point' ? 1 : drawingMode === 'LineString' ? 2 : 3;
+      if (drawingDraftCoords.length < minPts) {
+        elements.drawStatusHelp.textContent = `برای ثبت این نوع عارضه حداقل ${toPersianDigits(minPts)} نقطه لازم است.`;
+        return;
+      }
+
+      const id = drawnIdCounter++;
+      const defaultTitles = { Point: 'نقطه', LineString: 'مسیر', Polygon: 'محدوده' };
+      const name = elements.drawFeatureName.value.trim() || `${defaultTitles[drawingMode]} ${toPersianDigits(id)}`;
+      const description = elements.drawFeatureDesc.value.trim();
+      const color = elements.drawFeatureColor.value || '#e11d48';
+
+      let geometry;
+      if (drawingMode === 'Point') {
+        geometry = { type: 'Point', coordinates: [...drawingDraftCoords[0]] };
+      } else if (drawingMode === 'LineString') {
+        geometry = { type: 'LineString', coordinates: drawingDraftCoords.map(p => [...p]) };
+      } else {
+        const ring = drawingDraftCoords.map(p => [...p]);
+        ring.push([...drawingDraftCoords[0]]);
+        geometry = { type: 'Polygon', coordinates: [ring] };
+      }
+
+      const feature = {
+        type: 'Feature',
+        id: String(id),
+        properties: {
+          _drawId: String(id),
+          name,
+          ...(description ? { description } : {}),
+          color,
+          createdAt: new Date().toLocaleString('fa-IR')
+        },
+        geometry
+      };
+
+      drawnFeatures.push(feature);
+      saveDrawnToStorage();
+      elements.drawFeatureName.value = '';
+      elements.drawFeatureDesc.value = '';
+
+      drawingActive = false;
+      drawingMode = null;
+      drawingDraftCoords = [];
+      refreshDrawingDraftSource();
+      refreshDrawnSource();
+      renderDrawnFeaturesList();
+      refreshFeatureSearchList();
+      refreshDrawingControls();
+      updateMapCursorMode();
+      elements.drawStatusHelp.textContent = `عارضهٔ «${name}» با موفقیت ثبت شد. می‌توانید عارضهٔ بعدی را ترسیم کنید یا خروجی KMZ بگیرید.`;
+      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+    }
+
+    function undoDrawingPoint() {
+      if (!drawingActive || !drawingDraftCoords.length) return;
+      drawingDraftCoords.pop();
+      refreshDrawingDraftSource();
+      refreshDrawingControls();
+    }
+
+    function cancelDrawingMode() {
+      drawingActive = false;
+      drawingMode = null;
+      drawingDraftCoords = [];
+      refreshDrawingDraftSource();
+      refreshDrawingControls();
+      updateMapCursorMode();
+      elements.drawStatusHelp.textContent = 'ترسیم لغو شد.';
+      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+    }
+
+    function refreshDrawingControls() {
+      elements.drawPointBtn.classList.toggle('active', drawingActive && drawingMode === 'Point');
+      elements.drawLineBtn.classList.toggle('active', drawingActive && drawingMode === 'LineString');
+      elements.drawPolygonBtn.classList.toggle('active', drawingActive && drawingMode === 'Polygon');
+      elements.drawPointBtn.setAttribute('aria-pressed', String(drawingActive && drawingMode === 'Point'));
+      elements.drawLineBtn.setAttribute('aria-pressed', String(drawingActive && drawingMode === 'LineString'));
+      elements.drawPolygonBtn.setAttribute('aria-pressed', String(drawingActive && drawingMode === 'Polygon'));
+
+      if (editingFeatureId) {
+        const minEditPts = editDraftType === 'LineString' ? 2 : editDraftType === 'Polygon' ? 3 : 1;
+        elements.finishDrawBtn.textContent = '✓ ذخیره تغییرات';
+        elements.finishDrawBtn.disabled = editDraftCoords.length < minEditPts;
+        elements.undoDrawBtn.disabled = editUndoStack.length === 0;
+        elements.cancelDrawBtn.disabled = false;
+      } else {
+        const minPts = drawingMode === 'LineString' ? 2 : drawingMode === 'Polygon' ? 3 : 1;
+        elements.finishDrawBtn.textContent = '✓ ثبت عارضه';
+        elements.finishDrawBtn.disabled = !drawingActive || drawingDraftCoords.length < minPts;
+        elements.undoDrawBtn.disabled = !drawingActive || drawingDraftCoords.length === 0;
+        elements.cancelDrawBtn.disabled = !drawingActive;
+      }
+
+      const hasDrawn = drawnFeatures.length > 0;
+      elements.exportDrawnKmzBtn.disabled = !hasDrawn;
+      elements.exportDrawnKmlBtn.disabled = !hasDrawn;
+      elements.exportDrawnGeoJsonBtn.disabled = !hasDrawn;
+      elements.clearAllDrawnBtn.disabled = !hasDrawn;
+      elements.drawnCountHint.textContent = `${toPersianDigits(drawnFeatures.length)} عارضه`;
+    }
+
+    function renderDrawnFeaturesList() {
+      elements.drawnFeaturesList.replaceChildren();
+      if (!drawnFeatures.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'هنوز عارضه‌ای ترسیم نشده است.';
+        elements.drawnFeaturesList.appendChild(empty);
+        refreshDrawingControls();
+        return;
+      }
+
+      for (const f of drawnFeatures) {
+        const card = document.createElement('div');
+        card.className = 'drawn-item-card' + (String(f.id) === String(editingFeatureId) ? ' editing' : '');
+
+        const header = document.createElement('div');
+        header.className = 'drawn-item-header';
+        const swatch = document.createElement('span');
+        swatch.className = 'drawn-color-swatch';
+        swatch.style.background = f.properties.color || '#e11d48';
+        const title = document.createElement('div');
+        title.className = 'drawn-item-name';
+        title.textContent = f.properties.name;
+        header.append(swatch, title);
+
+        const meta = document.createElement('div');
+        meta.className = 'drawn-item-meta';
+        if (f.geometry.type === 'Point') {
+          const [lng, lat] = f.geometry.coordinates;
+          meta.textContent = `نقطه · ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        } else if (f.geometry.type === 'LineString') {
+          const len = calculatePathLength(f.geometry.coordinates);
+          meta.textContent = `مسیر خطی · طول: ${formatMeasuredDistance(len)}`;
+        } else {
+          const ring = f.geometry.coordinates[0];
+          const area = calculateSphericalArea(ring.slice(0, -1));
+          meta.textContent = `محدوده · مساحت: ${formatMeasuredArea(area)}`;
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'drawn-item-actions';
+
+        const zoomBtn = document.createElement('button');
+        zoomBtn.type = 'button';
+        zoomBtn.className = 'btn btn-light';
+        zoomBtn.textContent = '⌖ نمایش';
+        zoomBtn.addEventListener('click', () => {
+          const b = collectBounds({ type: 'FeatureCollection', features: [f] });
+          if (b) fitBounds(b);
+        });
+        actions.appendChild(zoomBtn);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-warning';
+        editBtn.textContent = String(f.id) === String(editingFeatureId) ? '✎ در حال ویرایش' : '✎ ویرایش';
+        editBtn.addEventListener('click', () => startEditingFeature(f.id));
+        actions.appendChild(editBtn);
+
+        if (f.geometry.type === 'LineString') {
+          const elevBtn = document.createElement('button');
+          elevBtn.type = 'button';
+          elevBtn.className = 'btn btn-success';
+          elevBtn.textContent = '📈 پروفیل ارتفاعی';
+          elevBtn.addEventListener('click', () => openElevationProfileForLine(f.geometry.coordinates, f.properties.name));
+          actions.appendChild(elevBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger';
+        delBtn.textContent = 'حذف';
+        delBtn.addEventListener('click', () => {
+          if (String(f.id) === String(editingFeatureId)) cancelEditingFeature(true);
+          drawnFeatures = drawnFeatures.filter(item => item.id !== f.id);
+          saveDrawnToStorage();
+          refreshDrawnSource();
+          renderDrawnFeaturesList();
+          refreshFeatureSearchList();
+        });
+        actions.appendChild(delBtn);
+
+        card.append(header, meta, actions);
+        elements.drawnFeaturesList.appendChild(card);
+      }
+      refreshDrawingControls();
+    }
+
+    function buildKmlFromFeatures(features, documentName = 'Basra Engineering Export') {
+      const styleBlocks = [];
+      const placemarks = [];
+
+      features.forEach((f, idx) => {
+        const styleId = `style_${idx + 1}`;
+        const hex = f.properties?.color || '#e11d48';
+        const lineCol = hexToKmlColor(hex, 'ff');
+        const polyCol = hexToKmlColor(hex, '55');
+
+        styleBlocks.push(`
+    <Style id="${styleId}">
+      <IconStyle><color>${lineCol}</color><scale>1.1</scale></IconStyle>
+      <LineStyle><color>${lineCol}</color><width>3</width></LineStyle>
+      <PolyStyle><color>${polyCol}</color><outline>1</outline></PolyStyle>
+    </Style>`);
+
+        let geomXml = '';
+        if (f.geometry.type === 'Point') {
+          const [lng, lat, alt = 0] = f.geometry.coordinates;
+          geomXml = `<Point><coordinates>${lng},${lat},${alt}</coordinates></Point>`;
+        } else if (f.geometry.type === 'LineString') {
+          const coords = f.geometry.coordinates.map(c => `${c[0]},${c[1]},${c[2] ?? 0}`).join(' ');
+          geomXml = `<LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString>`;
+        } else if (f.geometry.type === 'Polygon') {
+          const outer = f.geometry.coordinates[0].map(c => `${c[0]},${c[1]},${c[2] ?? 0}`).join(' ');
+          geomXml = `<Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>${outer}</coordinates></LinearRing></outerBoundaryIs></Polygon>`;
+        }
+
+        const descTag = f.properties?.description
+          ? `<description>${escapeXml(f.properties.description)}</description>`
+          : '';
+
+        placemarks.push(`
+    <Placemark>
+      <name>${escapeXml(f.properties?.name || `Feature ${idx + 1}`)}</name>
+      ${descTag}
+      <styleUrl>#${styleId}</styleUrl>
+      ${geomXml}
+    </Placemark>`);
+      });
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${escapeXml(documentName)}</name>${styleBlocks.join('')}${placemarks.join('')}
+  </Document>
+</kml>`;
+    }
+
+    async function exportDrawnAsKmz() {
+      if (!drawnFeatures.length) return;
+      if (!window.JSZip) {
+        alert('کتابخانه JSZip در دسترس نیست. می‌توانید از خروجی KML استفاده کنید.');
+        return;
+      }
+      const kmlString = buildKmlFromFeatures(drawnFeatures, 'Traced Features - Basra Engineering');
+      const zip = new window.JSZip();
+      zip.file('doc.kml', kmlString);
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Basra-Engineering-${new Date().toISOString().slice(0, 10)}.kmz`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportDrawnAsKml() {
+      if (!drawnFeatures.length) return;
+      const kmlString = buildKmlFromFeatures(drawnFeatures, 'Traced Features - Basra Engineering');
+      downloadBlob(kmlString, `Basra-Engineering-${new Date().toISOString().slice(0, 10)}.kml`, 'application/vnd.google-earth.kml+xml;charset=utf-8');
+    }
+
+    function exportDrawnAsGeoJson() {
+      if (!drawnFeatures.length) return;
+      const clean = drawnFeatures.map(f => {
+        const props = { ...f.properties };
+        delete props._drawId;
+        return { type: 'Feature', properties: props, geometry: f.geometry };
+      });
+      downloadBlob(JSON.stringify({ type: 'FeatureCollection', features: clean }, null, 2), `Basra-Engineering-${new Date().toISOString().slice(0, 10)}.geojson`, 'application/geo+json;charset=utf-8');
+    }
+
+    elements.drawPointBtn.addEventListener('click', () => startDrawingMode('Point'));
+    elements.drawLineBtn.addEventListener('click', () => startDrawingMode('LineString'));
+    elements.drawPolygonBtn.addEventListener('click', () => startDrawingMode('Polygon'));
+    elements.finishDrawBtn.addEventListener('click', () => {
+      if (editingFeatureId) saveEditingFeature();
+      else finalizeDrawnFeature();
+    });
+    elements.undoDrawBtn.addEventListener('click', () => {
+      if (editingFeatureId) undoEditingChange();
+      else undoDrawingPoint();
+    });
+    elements.cancelDrawBtn.addEventListener('click', () => {
+      if (editingFeatureId) cancelEditingFeature();
+      else cancelDrawingMode();
+    });
+    elements.drawFeatureColor.addEventListener('input', () => {
+      if (editingFeatureId) refreshEditPreviewOnMap();
+    });
+    elements.exportDrawnKmzBtn.addEventListener('click', exportDrawnAsKmz);
+    elements.exportDrawnKmlBtn.addEventListener('click', exportDrawnAsKml);
+    elements.exportDrawnGeoJsonBtn.addEventListener('click', exportDrawnAsGeoJson);
+    elements.clearAllDrawnBtn.addEventListener('click', () => {
+      if (editingFeatureId) cancelEditingFeature(true);
+      drawnFeatures = [];
+      saveDrawnToStorage();
+      refreshDrawnSource();
+      renderDrawnFeaturesList();
+      refreshFeatureSearchList();
+    });
+
+    // =========================================================================
+    // ELEVATION PROFILE ENGINE (DEM API + INTERACTIVE SVG CHART + MAP SYNC)
+    // =========================================================================
+    function initializeElevationHoverLayer() {
+      if (map.getSource(ELEVATION_HOVER_SOURCE_ID)) return;
+      map.addSource(ELEVATION_HOVER_SOURCE_ID, {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] }
+      });
+      map.addLayer({
+        id: 'elevation-hover-halo', type: 'circle', source: ELEVATION_HOVER_SOURCE_ID,
+        paint: { 'circle-radius': 13, 'circle-color': '#0284c7', 'circle-opacity': 0.28 }
+      });
+      map.addLayer({
+        id: 'elevation-hover-dot', type: 'circle', source: ELEVATION_HOVER_SOURCE_ID,
+        paint: { 'circle-radius': 6, 'circle-color': '#0284c7', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 }
+      });
+    }
+
+    function setElevationHoverPoint(lon, lat) {
+      const src = map.getSource(ELEVATION_HOVER_SOURCE_ID);
+      if (!src) return;
+      if (lon === null || lat === null) {
+        src.setData({ type: 'FeatureCollection', features: [] });
+      } else {
+        src.setData({
+          type: 'FeatureCollection',
+          features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } }]
+        });
+      }
+    }
+
+    function sampleCoordinatesAlongLine(coords, maxSamples = 75) {
+      if (!coords || coords.length < 2) return [];
+      const cumDist = [0];
+      for (let i = 1; i < coords.length; i++) {
+        cumDist.push(cumDist[i - 1] + calculateSegmentDistance(coords[i - 1], coords[i]));
+      }
+      const totalLength = cumDist[cumDist.length - 1];
+      if (totalLength <= 0) {
+        return [{ lon: coords[0][0], lat: coords[0][1], dist: 0 }];
+      }
+
+      const numSamples = Math.min(maxSamples, Math.max(12, Math.ceil(totalLength / 40)));
+      const samples = [];
+      let segIdx = 0;
+
+      for (let s = 0; s <= numSamples; s++) {
+        const targetDist = (totalLength * s) / numSamples;
+        while (segIdx < cumDist.length - 2 && cumDist[segIdx + 1] < targetDist) {
+          segIdx++;
+        }
+        const segStart = cumDist[segIdx];
+        const segEnd = cumDist[segIdx + 1];
+        const ratio = segEnd > segStart ? (targetDist - segStart) / (segEnd - segStart) : 0;
+        const p1 = coords[segIdx];
+        const p2 = coords[segIdx + 1];
+        const lon = p1[0] + (p2[0] - p1[0]) * ratio;
+        const lat = p1[1] + (p2[1] - p1[1]) * ratio;
+        samples.push({ lon, lat, dist: targetDist });
+      }
+      return samples;
+    }
+
+    async function fetchElevationsForSamples(samples) {
+      const lats = samples.map(s => s.lat.toFixed(6)).join(',');
+      const lons = samples.map(s => s.lon.toFixed(6)).join(',');
+
+      // Primary: Open-Meteo Elevation API (90m/30m Copernicus DEM, fast, CORS-enabled)
+      try {
+        const resp = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data?.elevation) && data.elevation.length === samples.length) {
+            return data.elevation.map(v => Number(v));
+          }
+        }
+      } catch (e) {
+        console.warn('Open-Meteo elevation fallback triggered:', e);
+      }
+
+      // Fallback: Open-Elevation API
+      const resp2 = await fetch('https://api.open-elevation.com/api/v1/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locations: samples.map(s => ({ latitude: s.lat, longitude: s.lon })) })
+      });
+      if (!resp2.ok) throw new Error('سرویس دریافت ارتفاع در دسترس نیست.');
+      const data2 = await resp2.json();
+      if (!Array.isArray(data2?.results)) throw new Error('پاسخ نامعتبر از سرویس ارتفاع.');
+      return data2.results.map(r => Number(r.elevation));
+    }
+
+    async function openElevationProfileForLine(coords, title = 'مسیر انتخابی') {
+      if (!coords || coords.length < 2) return;
+
+      elements.elevationPanel.classList.add('show');
+      elements.mapWrap.classList.add('elevation-open');
+      elements.elevationTitle.textContent = title;
+      elements.elevationStatsStrip.replaceChildren();
+      elements.elevationSvg.hidden = true;
+      elements.elevationLoading.hidden = false;
+      elements.elevationLoading.textContent = 'در حال نمونه‌برداری و دریافت داده‌های ارتفاعی (DEM)...';
+      elements.exportElevationCsvBtn.disabled = true;
+      currentElevationProfile = null;
+      setElevationHoverPoint(null, null);
+
+      try {
+        const samples = sampleCoordinatesAlongLine(coords, 80);
+        const elevations = await fetchElevationsForSamples(samples);
+
+        let minElev = Infinity, maxElev = -Infinity;
+        let ascent = 0, descent = 0, maxSlope = 0;
+
+        const enriched = samples.map((s, idx) => {
+          const elev = Number.isFinite(elevations[idx]) ? elevations[idx] : 0;
+          if (elev < minElev) minElev = elev;
+          if (elev > maxElev) maxElev = elev;
+
+          let slope = 0;
+          if (idx > 0) {
+            const dElev = elev - elevations[idx - 1];
+            const dDist = s.dist - samples[idx - 1].dist;
+            if (dElev > 0) ascent += dElev;
+            else descent += Math.abs(dElev);
+            if (dDist > 1) {
+              slope = (dElev / dDist) * 100;
+              if (Math.abs(slope) > maxSlope) maxSlope = Math.abs(slope);
+            }
+          }
+          return { ...s, elev, slope };
+        });
+
+        const totalDist = enriched[enriched.length - 1].dist;
+        const stats = { totalDist, minElev, maxElev, ascent, descent, maxSlope };
+        currentElevationProfile = { title, samples: enriched, stats };
+
+        renderElevationStats(stats);
+        renderElevationChart(enriched, stats);
+        elements.elevationLoading.hidden = true;
+        elements.elevationSvg.hidden = false;
+        elements.exportElevationCsvBtn.disabled = false;
+      } catch (err) {
+        console.error('Elevation error:', err);
+        elements.elevationLoading.textContent = 'خطا در ارتباط با سرویس ارتفاعی (DEM). اتصال اینترنت را بررسی کنید.';
+      }
+    }
+
+    function renderElevationStats(stats) {
+      elements.elevationStatsStrip.replaceChildren();
+      const pills = [
+        `طول: ${formatMeasuredDistance(stats.totalDist)}`,
+        `حداقل: ${toPersianDigits(stats.minElev.toFixed(1))}m`,
+        `حداکثر: ${toPersianDigits(stats.maxElev.toFixed(1))}m`,
+        `صعود: +${toPersianDigits(stats.ascent.toFixed(1))}m`,
+        `نزول: -${toPersianDigits(stats.descent.toFixed(1))}m`,
+        `حداکثر شیب: ${toPersianDigits(stats.maxSlope.toFixed(1))}٪`
+      ];
+      for (const text of pills) {
+        const span = document.createElement('span');
+        span.className = 'elev-stat-pill';
+        span.textContent = text;
+        elements.elevationStatsStrip.appendChild(span);
+      }
+    }
+
+    function renderElevationChart(samples, stats) {
+      const svg = elements.elevationSvg;
+      const W = 900, H = 175;
+      const pad = { top: 14, right: 20, bottom: 26, left: 48 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const totalDist = Math.max(1, stats.totalDist);
+      const elevRange = Math.max(4, stats.maxElev - stats.minElev);
+      const yMin = stats.minElev - elevRange * 0.12;
+      const yMax = stats.maxElev + elevRange * 0.12;
+
+      const xScale = d => pad.left + (d / totalDist) * plotW;
+      const yScale = e => pad.top + plotH - ((e - yMin) / (yMax - yMin)) * plotH;
+
+      const pts = samples.map(s => [xScale(s.dist), yScale(s.elev)]);
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${(pad.top + plotH).toFixed(1)} L${pts[0][0].toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`;
+
+      // Grid lines
+      let gridHtml = '';
+      const yTicks = 4;
+      for (let i = 0; i <= yTicks; i++) {
+        const val = yMin + ((yMax - yMin) * i) / yTicks;
+        const y = yScale(val);
+        gridHtml += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        gridHtml += `<text x="${pad.left - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${val.toFixed(0)}m</text>`;
+      }
+
+      const xTicks = 5;
+      for (let i = 0; i <= xTicks; i++) {
+        const d = (totalDist * i) / xTicks;
+        const x = xScale(d);
+        const label = totalDist >= 1000 ? `${(d / 1000).toFixed(2)} km` : `${d.toFixed(0)} m`;
+        gridHtml += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#64748b" font-size="10">${label}</text>`;
+      }
+
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="elevAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.03"/>
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        <path d="${areaPath}" fill="url(#elevAreaGrad)" />
+        <path d="${linePath}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round" />
+        <line id="elevHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" visibility="hidden" />
+        <circle id="elevHoverCircle" cx="0" cy="0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="2" visibility="hidden" />
+      `;
+
+      const hoverLine = svg.querySelector('#elevHoverLine');
+      const hoverCircle = svg.querySelector('#elevHoverCircle');
+
+      svg.onmousemove = evt => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((evt.clientX - rect.left) / rect.width) * W;
+        const clampedX = Math.min(W - pad.right, Math.max(pad.left, relX));
+        const targetDist = ((clampedX - pad.left) / plotW) * totalDist;
+
+        // Find nearest sample
+        let nearest = samples[0];
+        let minDiff = Infinity;
+        for (const s of samples) {
+          const diff = Math.abs(s.dist - targetDist);
+          if (diff < minDiff) { minDiff = diff; nearest = s; }
+        }
+
+        const cx = xScale(nearest.dist);
+        const cy = yScale(nearest.elev);
+        hoverLine.setAttribute('x1', cx);
+        hoverLine.setAttribute('x2', cx);
+        hoverLine.setAttribute('visibility', 'visible');
+        hoverCircle.setAttribute('cx', cx);
+        hoverCircle.setAttribute('cy', cy);
+        hoverCircle.setAttribute('visibility', 'visible');
+
+        elements.elevationTooltip.innerHTML = `
+          <div><strong>ارتفاع:</strong> ${toPersianDigits(nearest.elev.toFixed(1))} متر</div>
+          <div><strong>مسافت از مبدأ:</strong> ${formatMeasuredDistance(nearest.dist)}</div>
+          <div><strong>شیب مقطعی:</strong> ${toPersianDigits(nearest.slope.toFixed(1))}٪</div>
+          <div style="font-family:Consolas,monospace; direction:ltr; font-size:9.5px; opacity:.85;">${nearest.lat.toFixed(5)}, ${nearest.lon.toFixed(5)}</div>
+        `;
+        elements.elevationTooltip.classList.add('show');
+        setElevationHoverPoint(nearest.lon, nearest.lat);
+      };
+
+      svg.onmouseleave = () => {
+        hoverLine.setAttribute('visibility', 'hidden');
+        hoverCircle.setAttribute('visibility', 'hidden');
+        elements.elevationTooltip.classList.remove('show');
+        setElevationHoverPoint(null, null);
+      };
+    }
+
+    elements.closeElevationBtn.addEventListener('click', () => {
+      elements.elevationPanel.classList.remove('show');
+      elements.mapWrap.classList.remove('elevation-open');
+      elements.elevationTooltip.classList.remove('show');
+      setElevationHoverPoint(null, null);
+    });
+
+    elements.exportElevationCsvBtn.addEventListener('click', () => {
+      if (!currentElevationProfile) return;
+      const rows = ['index,distance_m,elevation_m,slope_percent,latitude,longitude,utm_zone,utm_easting,utm_northing'];
+      currentElevationProfile.samples.forEach((s, idx) => {
+        const utm = latLonToUtm(s.lat, s.lon);
+        rows.push([
+          idx + 1,
+          s.dist.toFixed(2),
+          s.elev.toFixed(2),
+          s.slope.toFixed(2),
+          s.lat.toFixed(6),
+          s.lon.toFixed(6),
+          utm ? `${utm.zone}${utm.band}` : '',
+          utm ? utm.easting : '',
+          utm ? utm.northing : ''
+        ].join(','));
+      });
+      const safeName = currentElevationProfile.title.replace(/[^\w\u0600-\u06FF-]+/g, '_');
+      downloadBlob('\uFEFF' + rows.join('\r\n'), `ElevationProfile_${safeName}.csv`, 'text/csv;charset=utf-8');
+    });
+
+    // =========================================================================
+    // OPENINFRAMAP FEATURE INSPECTION
+    // =========================================================================
     const OIM_KEY_TRANSLATIONS = {
       name: 'نام',
       'name:en': 'نام انگلیسی',
@@ -1414,16 +3013,17 @@
     function installInfrastructurePopupHandlers() {
       for (const layerId of ALL_OIM_CLICKABLE_LAYERS) {
         map.on('click', layerId, event => {
-          if (measurementActive) return;
+          if (isInteractiveModeActive()) return;
 
-          // Prioritize KMZ features if present at the same click point
-          const activeKmzLayers = [];
+          // Prioritize KMZ and Drawn features if present at the same click point
+          const priorityLayers = ['user-drawn-polygons', 'user-drawn-lines', 'user-drawn-points'];
           for (const slotId of kmzLayers.keys()) {
-            activeKmzLayers.push(...getKmzLayerIds(slotId).slice(0, 4).filter(id => map.getLayer(id)));
+            priorityLayers.push(...getKmzLayerIds(slotId).slice(0, 4));
           }
-          if (activeKmzLayers.length) {
-            const kmzHits = map.queryRenderedFeatures(event.point, { layers: activeKmzLayers });
-            if (kmzHits.length > 0) return;
+          const existingPriority = priorityLayers.filter(id => map.getLayer(id));
+          if (existingPriority.length) {
+            const hits = map.queryRenderedFeatures(event.point, { layers: existingPriority });
+            if (hits.length > 0) return;
           }
 
           const feature = event.features?.[0];
@@ -1446,21 +3046,20 @@
         });
 
         map.on('mouseenter', layerId, () => {
-          if (!measurementActive) map.getCanvas().style.cursor = 'pointer';
+          if (!isInteractiveModeActive()) map.getCanvas().style.cursor = 'pointer';
         });
         map.on('mouseleave', layerId, () => {
-          map.getCanvas().style.cursor = measurementActive ? 'crosshair' : '';
+          map.getCanvas().style.cursor = isInteractiveModeActive() ? 'crosshair' : '';
         });
       }
     }
 
-    // --- User Location & Search Pin ---
+    // =========================================================================
+    // USER LOCATION & SEARCH PIN
+    // =========================================================================
     function initializeUserLocationLayer() {
       if (map.getSource(USER_LOCATION_SOURCE_ID)) return;
-      map.addSource(USER_LOCATION_SOURCE_ID, {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] }
-      });
+      map.addSource(USER_LOCATION_SOURCE_ID, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({
         id: 'user-location-accuracy', type: 'fill', source: USER_LOCATION_SOURCE_ID,
         filter: ['==', ['get', 'kind'], 'accuracy'],
@@ -1474,32 +3073,20 @@
       map.addLayer({
         id: 'user-location-point', type: 'circle', source: USER_LOCATION_SOURCE_ID,
         filter: ['==', ['get', 'kind'], 'position'],
-        paint: {
-          'circle-radius': 8, 'circle-color': '#2563eb',
-          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 3
-        }
+        paint: { 'circle-radius': 8, 'circle-color': '#2563eb', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 3 }
       });
     }
 
     function initializeSearchPinLayer() {
       if (map.getSource(SEARCH_PIN_SOURCE_ID)) return;
-      map.addSource(SEARCH_PIN_SOURCE_ID, {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] }
-      });
+      map.addSource(SEARCH_PIN_SOURCE_ID, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({
         id: 'search-pin-ring', type: 'circle', source: SEARCH_PIN_SOURCE_ID,
-        paint: {
-          'circle-radius': 14, 'circle-color': '#dc2626', 'circle-opacity': 0.18,
-          'circle-stroke-color': '#dc2626', 'circle-stroke-width': 1.5
-        }
+        paint: { 'circle-radius': 14, 'circle-color': '#dc2626', 'circle-opacity': 0.18, 'circle-stroke-color': '#dc2626', 'circle-stroke-width': 1.5 }
       });
       map.addLayer({
         id: 'search-pin-center', type: 'circle', source: SEARCH_PIN_SOURCE_ID,
-        paint: {
-          'circle-radius': 6, 'circle-color': '#dc2626',
-          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2
-        }
+        paint: { 'circle-radius': 6, 'circle-color': '#dc2626', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 }
       });
     }
 
@@ -1510,14 +3097,8 @@
       const ring = [];
       for (let i = 0; i <= steps; i++) {
         const bearing = 2 * Math.PI * i / steps;
-        const lat2 = Math.asin(
-          Math.sin(lat1) * Math.cos(angularDistance) +
-          Math.cos(lat1) * Math.sin(angularDistance) * Math.cos(bearing)
-        );
-        const lon2 = lon1 + Math.atan2(
-          Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(lat1),
-          Math.cos(angularDistance) - Math.sin(lat1) * Math.sin(lat2)
-        );
+        const lat2 = Math.asin(Math.sin(lat1) * Math.cos(angularDistance) + Math.cos(lat1) * Math.sin(angularDistance) * Math.cos(bearing));
+        const lon2 = lon1 + Math.atan2(Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(lat1), Math.cos(angularDistance) - Math.sin(lat1) * Math.sin(lat2));
         ring.push([lon2 * 180 / Math.PI, lat2 * 180 / Math.PI]);
       }
       return ring;
@@ -1545,25 +3126,19 @@
         elements.copyUserLocationButton.disabled = false;
 
         const features = [{
-          type: 'Feature',
-          properties: { kind: 'position' },
+          type: 'Feature', properties: { kind: 'position' },
           geometry: { type: 'Point', coordinates: [longitude, latitude] }
         }];
         if (accuracy > 0) {
           features.push({
-            type: 'Feature',
-            properties: { kind: 'accuracy' },
+            type: 'Feature', properties: { kind: 'accuracy' },
             geometry: { type: 'Polygon', coordinates: [createAccuracyCircle(longitude, latitude, accuracy)] }
           });
         }
         const source = map.getSource(USER_LOCATION_SOURCE_ID);
         if (source) source.setData({ type: 'FeatureCollection', features });
 
-        map.flyTo({
-          center: [longitude, latitude],
-          zoom: Math.max(map.getZoom(), 15),
-          duration: 1000
-        });
+        map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 15), duration: 1000 });
         const utmText = utm ? ` | UTM: ${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` : '';
         elements.locationStatus.textContent = `دقت تقریبی: ${Math.round(accuracy).toLocaleString('fa-IR')} متر · WGS84: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}${utmText}`;
       }, error => {
@@ -1578,11 +3153,7 @@
           3: 'زمان دریافت موقعیت به پایان رسید. دوباره تلاش کنید.'
         };
         elements.locationStatus.textContent = messages[error.code] || 'دریافت موقعیت با خطا مواجه شد.';
-      }, {
-        enableHighAccuracy: true,
-        timeout: 15000,
-        maximumAge: 10000
-      });
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
     }
 
     elements.locateMeButton.addEventListener('click', () => locateCurrentUser(false));
@@ -1638,11 +3209,7 @@
       if (pinSource) {
         pinSource.setData({
           type: 'FeatureCollection',
-          features: [{
-            type: 'Feature',
-            properties: {},
-            geometry: { type: 'Point', coordinates: [target.lon, target.lat] }
-          }]
+          features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [target.lon, target.lat] } }]
         });
       }
       elements.clearPinButton.disabled = false;
@@ -1658,7 +3225,7 @@
       elements.coordSearchHelp.textContent = 'پین موقت از روی نقشه حذف شد.';
     });
 
-    // --- Feature Search inside Loaded Layers ---
+    // --- Feature Search across Loaded & Drawn Features ---
     function refreshFeatureSearchList() {
       const query = elements.featureSearchInput.value.trim().toLowerCase();
       const allMatches = [];
@@ -1673,8 +3240,18 @@
           const desc = String(props.description || '').replace(/<[^>]*>/g, ' ');
           const haystack = `${name} ${folder} ${desc} ${Object.values(props).join(' ')}`.toLowerCase();
           if (!query || haystack.includes(query)) {
-            allMatches.push({ record, feature, name, folder });
+            allMatches.push({ sourceName: record.fileName, feature, name, folder });
           }
+        }
+      }
+
+      for (const feature of drawnFeatures) {
+        totalFeatures++;
+        const props = feature.properties || {};
+        const name = String(props.name || 'عارضه ترسیم‌شده');
+        const haystack = `${name} ${props.description || ''}`.toLowerCase();
+        if (!query || haystack.includes(query)) {
+          allMatches.push({ sourceName: 'ترسیم‌شده', feature, name, folder: '' });
         }
       }
 
@@ -1684,7 +3261,7 @@
       if (totalFeatures === 0) {
         const msg = document.createElement('div');
         msg.className = 'help-text';
-        msg.textContent = 'ابتدا یک فایل KMZ، KML یا GeoJSON بارگذاری کنید.';
+        msg.textContent = 'عوارض فایل‌های KMZ/KML و عوارض ترسیم‌شده اینجا قابل جستجو هستند.';
         elements.featureSearchResults.appendChild(msg);
         return;
       }
@@ -1697,8 +3274,7 @@
         return;
       }
 
-      const slice = allMatches.slice(0, 40);
-      for (const item of slice) {
+      for (const item of allMatches.slice(0, 40)) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'search-item';
@@ -1710,7 +3286,7 @@
         const meta = document.createElement('div');
         meta.className = 'search-item-meta';
         const geomTypeFa = item.feature.geometry.type === 'Point' ? 'نقطه' : item.feature.geometry.type === 'LineString' ? 'خط' : 'پلیگون';
-        meta.textContent = `${item.record.fileName} · ${geomTypeFa}${item.folder ? ` · پوشه: ${item.folder}` : ''}`;
+        meta.textContent = `${item.sourceName} · ${geomTypeFa}${item.folder ? ` · پوشه: ${item.folder}` : ''}`;
 
         btn.append(title, meta);
         btn.addEventListener('click', () => {
@@ -1719,9 +3295,9 @@
           if (bounds) fitBounds(bounds);
           const center = bounds ? bounds.getCenter() : null;
           if (center) {
-            new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '320px' })
+            new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
               .setLngLat(center)
-              .setDOMContent(createPopupContent(item.feature.properties || {}, item.record.fileName))
+              .setDOMContent(createPopupContent(item.feature.properties || {}, item.sourceName, item.feature.geometry))
               .addTo(map);
           }
         });
@@ -1731,64 +3307,34 @@
 
     elements.featureSearchInput.addEventListener('input', refreshFeatureSearchList);
 
-    // --- Measurement Tools (Distance, Area, Bearing, Shortcuts) ---
+    // =========================================================================
+    // MEASUREMENT TOOLS
+    // =========================================================================
     function initializeMeasurementLayer() {
       if (map.getSource(MEASUREMENT_SOURCE_ID)) return;
-      map.addSource(MEASUREMENT_SOURCE_ID, {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] }
+      map.addSource(MEASUREMENT_SOURCE_ID, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({
+        id: 'user-measurement-area', type: 'fill', source: MEASUREMENT_SOURCE_ID,
+        filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.22 }
       });
       map.addLayer({
-        id: 'user-measurement-area',
-        type: 'fill',
-        source: MEASUREMENT_SOURCE_ID,
-        filter: ['==', '$type', 'Polygon'],
-        paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.22 }
+        id: 'user-measurement-area-outline', type: 'line', source: MEASUREMENT_SOURCE_ID,
+        filter: ['==', '$type', 'Polygon'], paint: { 'line-color': '#d97706', 'line-width': 2.5, 'line-dasharray': [2, 1] }
       });
       map.addLayer({
-        id: 'user-measurement-area-outline',
-        type: 'line',
-        source: MEASUREMENT_SOURCE_ID,
-        filter: ['==', '$type', 'Polygon'],
-        paint: { 'line-color': '#d97706', 'line-width': 2.5, 'line-dasharray': [2, 1] }
+        id: 'user-measurement-line', type: 'line', source: MEASUREMENT_SOURCE_ID,
+        filter: ['==', '$type', 'LineString'], paint: { 'line-color': '#f97316', 'line-width': 3.5, 'line-opacity': 0.98 }
       });
       map.addLayer({
-        id: 'user-measurement-line',
-        type: 'line',
-        source: MEASUREMENT_SOURCE_ID,
-        filter: ['==', '$type', 'LineString'],
-        paint: { 'line-color': '#f97316', 'line-width': 3.5, 'line-opacity': 0.98 }
-      });
-      map.addLayer({
-        id: 'user-measurement-points',
-        type: 'circle',
-        source: MEASUREMENT_SOURCE_ID,
+        id: 'user-measurement-points', type: 'circle', source: MEASUREMENT_SOURCE_ID,
         filter: ['==', '$type', 'Point'],
-        paint: {
-          'circle-radius': 6,
-          'circle-color': '#ffffff',
-          'circle-stroke-color': '#ea580c',
-          'circle-stroke-width': 2.5
-        }
+        paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': '#ea580c', 'circle-stroke-width': 2.5 }
       });
       map.addLayer({
-        id: 'user-measurement-labels',
-        type: 'symbol',
-        source: MEASUREMENT_SOURCE_ID,
+        id: 'user-measurement-labels', type: 'symbol', source: MEASUREMENT_SOURCE_ID,
         filter: ['==', '$type', 'Point'],
-        layout: {
-          'text-field': ['get', 'label'],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': 11,
-          'text-offset': [0, 1.2],
-          'text-anchor': 'top',
-          'text-allow-overlap': true
-        },
-        paint: {
-          'text-color': '#7c2d12',
-          'text-halo-color': '#ffffff',
-          'text-halo-width': 1.5
-        }
+        layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': true },
+        paint: { 'text-color': '#7c2d12', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 }
       });
     }
 
@@ -1796,84 +3342,109 @@
       const features = [];
       const coordinates = measurementCoordinates;
       if (coordinates.length >= 2) {
-        features.push({
-          type: 'Feature',
-          properties: { kind: 'path' },
-          geometry: { type: 'LineString', coordinates: coordinates.map(point => [...point]) }
-        });
+        features.push({ type: 'Feature', properties: { kind: 'path' }, geometry: { type: 'LineString', coordinates: coordinates.map(p => [...p]) } });
       }
       if (measurementMode === 'area' && coordinates.length >= 3) {
-        const ring = coordinates.map(point => [...point]);
+        const ring = coordinates.map(p => [...p]);
         ring.push([...coordinates[0]]);
-        features.push({
-          type: 'Feature',
-          properties: { kind: 'area' },
-          geometry: { type: 'Polygon', coordinates: [ring] }
-        });
+        features.push({ type: 'Feature', properties: { kind: 'area' }, geometry: { type: 'Polygon', coordinates: [ring] } });
       }
-      coordinates.forEach((coordinate, index) => {
-        features.push({
-          type: 'Feature',
-          properties: { kind: 'vertex', label: toPersianDigits(index + 1) },
-          geometry: { type: 'Point', coordinates: [...coordinate] }
-        });
+      coordinates.forEach((c, idx) => {
+        features.push({ type: 'Feature', properties: { kind: 'vertex', label: toPersianDigits(idx + 1) }, geometry: { type: 'Point', coordinates: [...c] } });
       });
       return { type: 'FeatureCollection', features };
+    }
+
+    let measurementDragMarkers = [];
+
+    function clearMeasurementDragMarkers() {
+      for (const m of measurementDragMarkers) m.remove();
+      measurementDragMarkers = [];
+    }
+
+    function rebuildMeasurementDragMarkers() {
+      clearMeasurementDragMarkers();
+      if (!mapReady || !measurementCoordinates.length) return;
+      measurementCoordinates.forEach((coord, idx) => {
+        const el = document.createElement('div');
+        el.className = 'measure-vertex-marker';
+        el.textContent = toPersianDigits(idx + 1);
+        el.title = 'برای تنظیم دقیق، این نقطه را بکشید | راست‌کلیک برای حذف';
+        el.addEventListener('click', e => e.stopPropagation());
+        el.addEventListener('contextmenu', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          measurementCoordinates.splice(idx, 1);
+          refreshMeasurementMap();
+          updateMeasurementReadout(!measurementActive);
+          refreshMeasurementControls();
+        });
+
+        const marker = new maplibregl.Marker({ element: el, draggable: true })
+          .setLngLat([coord[0], coord[1]])
+          .addTo(map);
+
+        marker.on('drag', () => {
+          const p = marker.getLngLat();
+          measurementCoordinates[idx] = [p.lng, p.lat];
+          const source = map.getSource(MEASUREMENT_SOURCE_ID);
+          if (source) source.setData(buildMeasurementFeatureCollection());
+          updateMeasurementReadout(!measurementActive);
+        });
+        marker.on('dragend', () => {
+          const p = marker.getLngLat();
+          measurementCoordinates[idx] = [p.lng, p.lat];
+          const source = map.getSource(MEASUREMENT_SOURCE_ID);
+          if (source) source.setData(buildMeasurementFeatureCollection());
+          updateMeasurementReadout(!measurementActive);
+          refreshMeasurementControls();
+        });
+
+        measurementDragMarkers.push(marker);
+      });
     }
 
     function refreshMeasurementMap() {
       const source = map.getSource(MEASUREMENT_SOURCE_ID);
       if (source) source.setData(buildMeasurementFeatureCollection());
+      rebuildMeasurementDragMarkers();
     }
 
     function calculateSegmentDistance(a, b) {
-      const toRadians = value => value * Math.PI / 180;
-      const lat1 = toRadians(a[1]);
-      const lat2 = toRadians(b[1]);
-      const deltaLat = lat2 - lat1;
-      const deltaLon = toRadians(b[0] - a[0]);
-      const sinLat = Math.sin(deltaLat / 2);
-      const sinLon = Math.sin(deltaLon / 2);
-      const haversine = sinLat * sinLat + Math.cos(lat1) * Math.cos(lat2) * sinLon * sinLon;
-      const bounded = Math.min(1, Math.max(0, haversine));
-      return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(bounded));
+      const toRadians = v => v * Math.PI / 180;
+      const lat1 = toRadians(a[1]), lat2 = toRadians(b[1]);
+      const dLat = lat2 - lat1, dLon = toRadians(b[0] - a[0]);
+      const sinLat = Math.sin(dLat / 2), sinLon = Math.sin(dLon / 2);
+      const h = sinLat * sinLat + Math.cos(lat1) * Math.cos(lat2) * sinLon * sinLon;
+      return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(Math.min(1, Math.max(0, h))));
     }
 
     function calculateBearing(a, b) {
       const toRad = v => v * Math.PI / 180;
-      const lat1 = toRad(a[1]);
-      const lat2 = toRad(b[1]);
-      const dLon = toRad(b[0] - a[0]);
+      const lat1 = toRad(a[1]), lat2 = toRad(b[1]), dLon = toRad(b[0] - a[0]);
       const y = Math.sin(dLon) * Math.cos(lat2);
       const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
-      const brng = Math.atan2(y, x) * 180 / Math.PI;
-      return (brng + 360) % 360;
+      return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
     }
 
     function calculatePathLength(coordinates, closeRing = false) {
       if (coordinates.length < 2) return 0;
       let total = 0;
-      for (let index = 1; index < coordinates.length; index++) {
-        total += calculateSegmentDistance(coordinates[index - 1], coordinates[index]);
-      }
-      if (closeRing && coordinates.length >= 3) {
-        total += calculateSegmentDistance(coordinates[coordinates.length - 1], coordinates[0]);
-      }
+      for (let i = 1; i < coordinates.length; i++) total += calculateSegmentDistance(coordinates[i - 1], coordinates[i]);
+      if (closeRing && coordinates.length >= 3) total += calculateSegmentDistance(coordinates[coordinates.length - 1], coordinates[0]);
       return total;
     }
 
     function calculateSphericalArea(coordinates) {
       if (coordinates.length < 3) return 0;
       let sum = 0;
-      for (let index = 0; index < coordinates.length; index++) {
-        const current = coordinates[index];
-        const next = coordinates[(index + 1) % coordinates.length];
-        const latitude1 = current[1] * Math.PI / 180;
-        const latitude2 = next[1] * Math.PI / 180;
-        let deltaLongitude = (next[0] - current[0]) * Math.PI / 180;
-        if (deltaLongitude > Math.PI) deltaLongitude -= 2 * Math.PI;
-        if (deltaLongitude < -Math.PI) deltaLongitude += 2 * Math.PI;
-        sum += deltaLongitude * (2 + Math.sin(latitude1) + Math.sin(latitude2));
+      for (let i = 0; i < coordinates.length; i++) {
+        const curr = coordinates[i], next = coordinates[(i + 1) % coordinates.length];
+        const lat1 = curr[1] * Math.PI / 180, lat2 = next[1] * Math.PI / 180;
+        let dLon = (next[0] - curr[0]) * Math.PI / 180;
+        if (dLon > Math.PI) dLon -= 2 * Math.PI;
+        if (dLon < -Math.PI) dLon += 2 * Math.PI;
+        sum += dLon * (2 + Math.sin(lat1) + Math.sin(lat2));
       }
       return Math.abs(sum * EARTH_RADIUS_METERS * EARTH_RADIUS_METERS / 2);
     }
@@ -1911,7 +3482,7 @@
         if (count < 2) {
           elements.measureResultTitle.textContent = 'نقطهٔ شروع ثبت شد';
           elements.measureResultValue.textContent = '—';
-          elements.measureResultMeta.textContent = 'برای محاسبهٔ فاصله و آزیموت، نقطهٔ دوم را روی نقشه انتخاب کنید.';
+          elements.measureResultMeta.textContent = 'برای محاسبهٔ فاصله، آزیموت و پروفیل ارتفاعی، نقطهٔ دوم را ثبت کنید.';
           elements.copyMeasureButton.disabled = true;
         } else {
           const distance = calculatePathLength(measurementCoordinates);
@@ -1948,28 +3519,28 @@
       elements.finishMeasureButton.disabled = !measurementActive;
       elements.undoMeasureButton.disabled = !hasPoints;
       elements.clearMeasureButton.disabled = !hasPoints && !measurementActive;
+      elements.measureElevationButton.disabled = !(measurementMode === 'distance' && measurementCoordinates.length >= 2);
     }
 
     function setMeasurementMode(mode) {
       if (!mapReady || (mode !== 'distance' && mode !== 'area')) return;
+      if (editingFeatureId) cancelEditingFeature(true);
+      if (drawingActive) cancelDrawingMode();
       measurementMode = mode;
       measurementActive = true;
       measurementCoordinates = [];
       refreshMeasurementMap();
       updateMeasurementReadout(false);
       refreshMeasurementControls();
-      map.doubleClickZoom.disable();
-      map.getCanvas().style.cursor = 'crosshair';
-      document.querySelector('.map-wrap').classList.add('map-measuring');
+      updateMapCursorMode();
     }
 
     function handleMeasurementMapClick(event) {
       if (!measurementActive || !event?.lngLat) return;
       if (measurementCoordinates.length >= MAX_MEASUREMENT_POINTS) return;
-      const longitude = Number(event.lngLat.lng);
-      const latitude = Number(event.lngLat.lat);
-      if (!Number.isFinite(longitude) || !Number.isFinite(latitude) || Math.abs(longitude) > 180 || Math.abs(latitude) > 90) return;
-      measurementCoordinates.push([longitude, latitude]);
+      const lon = Number(event.lngLat.lng), lat = Number(event.lngLat.lat);
+      if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) return;
+      measurementCoordinates.push([lon, lat]);
       refreshMeasurementMap();
       updateMeasurementReadout(false);
       refreshMeasurementControls();
@@ -1977,42 +3548,32 @@
 
     function finishMeasurement() {
       if (!measurementActive) return;
-      const minimumPoints = measurementMode === 'distance' ? 2 : 3;
-      if (measurementCoordinates.length < minimumPoints) return;
+      const minPts = measurementMode === 'distance' ? 2 : 3;
+      if (measurementCoordinates.length < minPts) return;
       measurementActive = false;
-      map.doubleClickZoom.enable();
-      map.getCanvas().style.cursor = '';
-      document.querySelector('.map-wrap').classList.remove('map-measuring');
       updateMeasurementReadout(true);
       refreshMeasurementControls();
+      updateMapCursorMode();
     }
 
     function undoMeasurementPoint() {
       if (!measurementCoordinates.length) return;
-      if (!measurementActive) {
-        measurementActive = true;
-        map.doubleClickZoom.disable();
-        map.getCanvas().style.cursor = 'crosshair';
-        document.querySelector('.map-wrap').classList.add('map-measuring');
-      }
+      if (!measurementActive) measurementActive = true;
       measurementCoordinates.pop();
       refreshMeasurementMap();
       updateMeasurementReadout(false);
       refreshMeasurementControls();
+      updateMapCursorMode();
     }
 
     function clearMeasurement() {
       measurementActive = false;
       measurementMode = null;
       measurementCoordinates = [];
-      if (mapReady) {
-        refreshMeasurementMap();
-        map.doubleClickZoom.enable();
-        map.getCanvas().style.cursor = '';
-      }
-      document.querySelector('.map-wrap').classList.remove('map-measuring');
+      if (mapReady) refreshMeasurementMap();
       updateMeasurementReadout(false);
       refreshMeasurementControls();
+      updateMapCursorMode();
     }
 
     elements.measureDistanceButton.addEventListener('click', () => setMeasurementMode('distance'));
@@ -2021,45 +3582,64 @@
     elements.finishMeasureButton.addEventListener('click', finishMeasurement);
     elements.undoMeasureButton.addEventListener('click', undoMeasurementPoint);
     elements.clearMeasureButton.addEventListener('click', clearMeasurement);
+    elements.measureElevationButton.addEventListener('click', () => {
+      if (measurementCoordinates.length >= 2) {
+        openElevationProfileForLine(measurementCoordinates, 'مسیر اندازه‌گیری‌شده');
+      }
+    });
     elements.copyMeasureButton.addEventListener('click', () => {
       const text = `${elements.measureResultTitle.textContent}: ${elements.measureResultValue.textContent} (${elements.measureResultMeta.textContent})`;
       copyTextToClipboard(text, elements.copyMeasureButton, 'کپی');
     });
 
-    // Keyboard shortcuts for measurement
+    // Global keyboard shortcuts
     window.addEventListener('keydown', e => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && measurementCoordinates.length > 0) {
-        e.preventDefault();
-        undoMeasurementPoint();
-      } else if (e.key === 'Escape' && measurementActive) {
-        e.preventDefault();
-        finishMeasurement();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if (editingFeatureId && editUndoStack.length > 0) {
+          e.preventDefault();
+          undoEditingChange();
+        } else if (drawingActive && drawingDraftCoords.length > 0) {
+          e.preventDefault();
+          undoDrawingPoint();
+        } else if (measurementCoordinates.length > 0) {
+          e.preventDefault();
+          undoMeasurementPoint();
+        }
+      } else if (e.key === 'Escape') {
+        if (editingFeatureId) {
+          e.preventDefault();
+          cancelEditingFeature();
+        } else if (drawingActive) {
+          e.preventDefault();
+          cancelDrawingMode();
+        } else if (measurementActive) {
+          e.preventDefault();
+          finishMeasurement();
+        }
       }
     });
 
-    // --- Base Map Switcher ---
+    // =========================================================================
+    // BASEMAP & INFRASTRUCTURE TOGGLES
+    // =========================================================================
     function setBaseMap(baseMapKey) {
       if (!mapReady) return;
-
       const baseMaps = {
         'esri-satellite': {
-          sourceId: 'esriSatellite',
-          layerId: 'esri-satellite-layer',
+          sourceId: 'esriSatellite', layerId: 'esri-satellite-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
           attrib: ESRI_ATTRIBUTION,
           help: 'تصویر ماهواره‌ای جهانی Esri فعال است. مناسب برای بررسی عوارض میدانی و تطبیق مسیرها.'
         },
         'esri-street': {
-          sourceId: 'esriStreet',
-          layerId: 'esri-street-layer',
+          sourceId: 'esriStreet', layerId: 'esri-street-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
           attrib: '© Esri, HERE, Garmin, OSM contributors',
           help: 'نقشهٔ خیابانی و راه‌های ارتباطی Esri فعال شد.'
         },
         'esri-topo': {
-          sourceId: 'esriTopo',
-          layerId: 'esri-topo-layer',
+          sourceId: 'esriTopo', layerId: 'esri-topo-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
           attrib: '© Esri, NASA, NGA, USGS',
           help: 'نقشهٔ توپوگرافی و عوارض طبیعی Esri فعال شد.'
@@ -2072,28 +3652,20 @@
       try {
         if (!map.getSource(selectedMap.sourceId)) {
           map.addSource(selectedMap.sourceId, {
-            type: 'raster',
-            tiles: [selectedMap.url],
-            tileSize: 256,
-            maxzoom: 19,
-            attribution: selectedMap.attrib
+            type: 'raster', tiles: [selectedMap.url], tileSize: 256, maxzoom: 19, attribution: selectedMap.attrib
           });
           map.addLayer({
-            id: selectedMap.layerId,
-            type: 'raster',
-            source: selectedMap.sourceId,
+            id: selectedMap.layerId, type: 'raster', source: selectedMap.sourceId,
             paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 }
           }, 'oim-power-lines');
         }
-
         Object.values(baseMaps).forEach(bm => {
           if (map.getLayer(bm.layerId)) map.setLayoutProperty(bm.layerId, 'visibility', 'none');
         });
-
         map.setLayoutProperty(selectedMap.layerId, 'visibility', 'visible');
         elements.baseMapHelp.textContent = selectedMap.help;
       } catch (error) {
-        console.error('خطا در تغییر نقشه زمینه:', error);
+        console.error('BaseMap error:', error);
         setStatus('خطا در بارگذاری نقشهٔ انتخابی.', 'warning');
       }
     }
@@ -2106,39 +3678,21 @@
       }
     }
 
-    // --- KML / KMZ / GeoJSON Parsing & Style Extraction ---
-    function getLocalName(node) {
-      return (node?.localName || node?.nodeName || '').split(':').pop();
-    }
-
-    function directChildrenByName(node, name) {
-      return Array.from(node?.children || []).filter(child => getLocalName(child) === name);
-    }
-
-    function firstDirectChild(node, name) {
-      return directChildrenByName(node, name)[0] || null;
-    }
-
-    function descendantsByName(node, name) {
-      return Array.from(node?.getElementsByTagName('*') || []).filter(child => getLocalName(child) === name);
-    }
-
-    function firstDescendant(node, name) {
-      return descendantsByName(node, name)[0] || null;
-    }
-
-    function textOf(node) {
-      return node ? String(node.textContent || '').trim() : '';
-    }
+    // =========================================================================
+    // KML / KMZ / GEOJSON PARSING, STYLING & EXPORT
+    // =========================================================================
+    function getLocalName(node) { return (node?.localName || node?.nodeName || '').split(':').pop(); }
+    function directChildrenByName(node, name) { return Array.from(node?.children || []).filter(child => getLocalName(child) === name); }
+    function firstDirectChild(node, name) { return directChildrenByName(node, name)[0] || null; }
+    function descendantsByName(node, name) { return Array.from(node?.getElementsByTagName('*') || []).filter(child => getLocalName(child) === name); }
+    function firstDescendant(node, name) { return descendantsByName(node, name)[0] || null; }
+    function textOf(node) { return node ? String(node.textContent || '').trim() : ''; }
 
     function parseKmlColor(kmlColorHex) {
-      // KML color is aabbggrr
       const hex = String(kmlColorHex || '').trim().replace(/^#/, '');
       if (!/^[0-9a-fA-F]{8}$/.test(hex)) return null;
       const aa = parseInt(hex.slice(0, 2), 16) / 255;
-      const bb = hex.slice(2, 4);
-      const gg = hex.slice(4, 6);
-      const rr = hex.slice(6, 8);
+      const bb = hex.slice(2, 4), gg = hex.slice(4, 6), rr = hex.slice(6, 8);
       return { color: `#${rr}${gg}${bb}`.toLowerCase(), opacity: Number(aa.toFixed(2)) };
     }
 
@@ -2156,10 +3710,7 @@
         const polyStyle = firstDescendant(styleNode, 'PolyStyle');
         if (polyStyle) {
           const c = parseKmlColor(textOf(firstDescendant(polyStyle, 'color')));
-          if (c) {
-            parsed.polyColor = c.color;
-            parsed.polyOpacity = c.opacity;
-          }
+          if (c) { parsed.polyColor = c.color; parsed.polyOpacity = c.opacity; }
         }
         const iconStyle = firstDescendant(styleNode, 'IconStyle');
         if (iconStyle) {
@@ -2168,7 +3719,6 @@
         }
         styleMap.set(`#${id}`, parsed);
       }
-
       for (const smNode of descendantsByName(xml, 'StyleMap')) {
         const id = smNode.getAttribute('id');
         if (!id) continue;
@@ -2202,12 +3752,10 @@
       for (const token of tokens) {
         const parts = commaSeparated ? token.split(',') : token.split(/\s+/);
         if (parts.length < 2) continue;
-        const longitude = Number(parts[0]);
-        const latitude = Number(parts[1]);
-        const altitude = parts.length > 2 ? Number(parts[2]) : NaN;
-        if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) continue;
-        if (longitude < -180 || longitude > 180 || latitude < -90 || latitude > 90) continue;
-        positions.push(Number.isFinite(altitude) ? [longitude, latitude, altitude] : [longitude, latitude]);
+        const lon = Number(parts[0]), lat = Number(parts[1]), alt = parts.length > 2 ? Number(parts[2]) : NaN;
+        if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+        if (lon < -180 || lon > 180 || lat < -90 || lat > 90) continue;
+        positions.push(Number.isFinite(alt) ? [lon, lat, alt] : [lon, lat]);
       }
       return positions;
     }
@@ -2215,58 +3763,45 @@
     function parseGeometryElement(element) {
       const kind = getLocalName(element);
       if (kind === 'Point') {
-        const coordinates = firstDescendant(element, 'coordinates');
-        const positions = parseKmlCoordinateText(textOf(coordinates));
+        const positions = parseKmlCoordinateText(textOf(firstDescendant(element, 'coordinates')));
         return positions.length ? [{ type: 'Point', coordinates: positions[0] }] : [];
       }
-
       if (kind === 'LineString' || kind === 'LinearRing') {
-        const coordinates = firstDescendant(element, 'coordinates');
-        const positions = parseKmlCoordinateText(textOf(coordinates));
+        const positions = parseKmlCoordinateText(textOf(firstDescendant(element, 'coordinates')));
         return positions.length >= 2 ? [{ type: 'LineString', coordinates: positions }] : [];
       }
-
       if (kind === 'Polygon') {
         const rings = [];
         for (const boundaryName of ['outerBoundaryIs', 'innerBoundaryIs']) {
           for (const boundary of descendantsByName(element, boundaryName)) {
             const ring = firstDescendant(boundary, 'LinearRing');
-            const coordinates = firstDescendant(ring || boundary, 'coordinates');
-            const positions = parseKmlCoordinateText(textOf(coordinates));
+            const positions = parseKmlCoordinateText(textOf(firstDescendant(ring || boundary, 'coordinates')));
             if (positions.length >= 3) {
-              const first = positions[0];
-              const last = positions[positions.length - 1];
+              const first = positions[0], last = positions[positions.length - 1];
               if (first[0] !== last[0] || first[1] !== last[1]) positions.push([...first]);
               if (positions.length >= 4) rings.push(positions);
             }
           }
         }
         if (!rings.length) {
-          const coordinates = firstDescendant(element, 'coordinates');
-          const positions = parseKmlCoordinateText(textOf(coordinates));
+          const positions = parseKmlCoordinateText(textOf(firstDescendant(element, 'coordinates')));
           if (positions.length >= 3) {
-            const first = positions[0];
-            const last = positions[positions.length - 1];
+            const first = positions[0], last = positions[positions.length - 1];
             if (first[0] !== last[0] || first[1] !== last[1]) positions.push([...first]);
             if (positions.length >= 4) rings.push(positions);
           }
         }
         return rings.length ? [{ type: 'Polygon', coordinates: rings }] : [];
       }
-
       if (kind === 'MultiGeometry' || kind === 'MultiTrack') {
         const geometries = [];
         for (const child of Array.from(element.children || [])) geometries.push(...parseGeometryElement(child));
         return geometries;
       }
-
       if (kind === 'Track') {
-        const positions = descendantsByName(element, 'coord')
-          .map(node => parseKmlCoordinateText(textOf(node), false)[0])
-          .filter(Boolean);
+        const positions = descendantsByName(element, 'coord').map(node => parseKmlCoordinateText(textOf(node), false)[0]).filter(Boolean);
         return positions.length >= 2 ? [{ type: 'LineString', coordinates: positions }] : [];
       }
-
       return [];
     }
 
@@ -2281,7 +3816,6 @@
       if (folder) properties._folder = folder;
       if (description) properties.description = description;
 
-      // Resolve style if available
       const resolvedStyle = styleUrl && styleMap.has(styleUrl) ? styleMap.get(styleUrl) : null;
       if (resolvedStyle) {
         if (resolvedStyle.lineColor) properties._kmlLineColor = resolvedStyle.lineColor;
@@ -2316,50 +3850,34 @@
       const styleMap = extractKmlStyles(xml);
       const placemarks = descendantsByName(xml, 'Placemark');
       const features = [];
-      let pointCount = 0;
-      let lineCount = 0;
-      let polygonCount = 0;
-      let placemarkIndex = 0;
+      let pointCount = 0, lineCount = 0, polygonCount = 0, placemarkIndex = 0;
 
       for (const placemark of placemarks) {
         placemarkIndex++;
         const properties = readPlacemarkProperties(placemark, styleMap);
-        const geometryContainers = Array.from(placemark.children || []).filter(child => {
-          return ['Point', 'LineString', 'LinearRing', 'Polygon', 'MultiGeometry', 'Track', 'MultiTrack'].includes(getLocalName(child));
-        });
+        const geometryContainers = Array.from(placemark.children || []).filter(child =>
+          ['Point', 'LineString', 'LinearRing', 'Polygon', 'MultiGeometry', 'Track', 'MultiTrack'].includes(getLocalName(child))
+        );
         let geometryIndex = 0;
         for (const container of geometryContainers) {
-          const geometries = parseGeometryElement(container);
-          for (const geometry of geometries) {
+          for (const geometry of parseGeometryElement(container)) {
             if (geometry.type === 'Point') pointCount++;
             else if (geometry.type === 'LineString') lineCount++;
             else if (geometry.type === 'Polygon') polygonCount++;
             geometryIndex++;
-            features.push({
-              type: 'Feature',
-              id: `placemark-${placemarkIndex}-${geometryIndex}`,
-              properties: { ...properties },
-              geometry
-            });
+            const fid = `placemark-${placemarkIndex}-${geometryIndex}`;
+            features.push({ type: 'Feature', id: fid, properties: { ...properties, _fid: fid }, geometry });
           }
         }
       }
 
       if (!features.length) throw new Error('هیچ عارضهٔ مکانی معتبر (Point، LineString یا Polygon) پیدا نشد.');
-      return {
-        geojson: { type: 'FeatureCollection', features },
-        counts: { points: pointCount, lines: lineCount, polygons: polygonCount }
-      };
+      return { geojson: { type: 'FeatureCollection', features }, counts: { points: pointCount, lines: lineCount, polygons: polygonCount } };
     }
 
     function parseGeoJsonDocument(jsonText) {
       const parsed = JSON.parse(jsonText);
-      const rawFeatures = parsed.type === 'FeatureCollection'
-        ? parsed.features
-        : parsed.type === 'Feature'
-          ? [parsed]
-          : [];
-
+      const rawFeatures = parsed.type === 'FeatureCollection' ? parsed.features : parsed.type === 'Feature' ? [parsed] : [];
       const features = [];
       let pointCount = 0, lineCount = 0, polygonCount = 0;
       rawFeatures.forEach((f, idx) => {
@@ -2369,54 +3887,36 @@
         else if (t === 'LineString' || t === 'MultiLineString') lineCount++;
         else if (t === 'Polygon' || t === 'MultiPolygon') polygonCount++;
         else return;
-
-        features.push({
-          type: 'Feature',
-          id: f.id ?? `geojson-${idx + 1}`,
-          properties: { ...(f.properties || {}) },
-          geometry: f.geometry
-        });
+        const fid = String(f.id ?? `geojson-${idx + 1}`);
+        features.push({ type: 'Feature', id: fid, properties: { ...(f.properties || {}), _fid: fid }, geometry: f.geometry });
       });
-
       if (!features.length) throw new Error('هیچ عارضهٔ مکانی معتبری در فایل GeoJSON یافت نشد.');
-      return {
-        geojson: { type: 'FeatureCollection', features },
-        counts: { points: pointCount, lines: lineCount, polygons: polygonCount }
-      };
+      return { geojson: { type: 'FeatureCollection', features }, counts: { points: pointCount, lines: lineCount, polygons: polygonCount } };
     }
 
     function collectBounds(featureCollection) {
       const bounds = new maplibregl.LngLatBounds();
-      let coordinateCount = 0;
+      let count = 0;
       function visit(value) {
         if (!Array.isArray(value)) return;
         if (value.length >= 2 && typeof value[0] === 'number' && typeof value[1] === 'number') {
-          const [longitude, latitude] = value;
-          if (Number.isFinite(longitude) && Number.isFinite(latitude) && longitude >= -180 && longitude <= 180 && latitude >= -90 && latitude <= 90) {
-            bounds.extend([longitude, latitude]);
-            coordinateCount++;
+          const [lon, lat] = value;
+          if (Number.isFinite(lon) && Number.isFinite(lat) && lon >= -180 && lon <= 180 && lat >= -90 && lat <= 90) {
+            bounds.extend([lon, lat]);
+            count++;
           }
           return;
         }
         for (const child of value) visit(child);
       }
       for (const feature of featureCollection.features) visit(feature.geometry.coordinates);
-      return coordinateCount > 0 ? bounds : null;
+      return count > 0 ? bounds : null;
     }
 
     function getKmzLayerIds(slotId) {
-      return [
-        `kmz-${slotId}-polygons`,
-        `kmz-${slotId}-polygon-outline`,
-        `kmz-${slotId}-lines`,
-        `kmz-${slotId}-points`,
-        `kmz-${slotId}-point-labels`
-      ];
+      return [`kmz-${slotId}-polygons`, `kmz-${slotId}-polygon-outline`, `kmz-${slotId}-lines`, `kmz-${slotId}-points`, `kmz-${slotId}-point-labels`];
     }
-
-    function getKmzSourceId(slotId) {
-      return `kmz-${slotId}-source`;
-    }
+    function getKmzSourceId(slotId) { return `kmz-${slotId}-source`; }
 
     function removeKmzFromMap(slotId) {
       if (!mapReady) return;
@@ -2432,114 +3932,63 @@
       const layerIds = getKmzLayerIds(slotId);
       const baseColor = record.color;
       const opacity = record.opacity;
+      const beforeId = map.getLayer('user-drawn-polygons') ? 'user-drawn-polygons' : undefined;
       removeKmzFromMap(slotId);
 
       map.addSource(sourceId, { type: 'geojson', data: record.geojson, promoteId: 'id' });
-
       map.addLayer({
         id: layerIds[0], type: 'fill', source: sourceId, filter: ['==', '$type', 'Polygon'],
         layout: { visibility: record.visible ? 'visible' : 'none' },
-        paint: {
-          'fill-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlPolyColor'], baseColor],
-          'fill-opacity': Math.max(0.05, opacity * 0.35)
-        }
-      });
+        paint: { 'fill-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlPolyColor'], baseColor], 'fill-opacity': Math.max(0.05, opacity * 0.35) }
+      }, beforeId);
       map.addLayer({
         id: layerIds[1], type: 'line', source: sourceId, filter: ['==', '$type', 'Polygon'],
         layout: { visibility: record.visible ? 'visible' : 'none' },
-        paint: {
-          'line-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlLineColor'], ['get', '_kmlPolyColor'], baseColor],
-          'line-width': 2.2,
-          'line-opacity': opacity
-        }
-      });
+        paint: { 'line-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlLineColor'], ['get', '_kmlPolyColor'], baseColor], 'line-width': 2.2, 'line-opacity': opacity }
+      }, beforeId);
       map.addLayer({
         id: layerIds[2], type: 'line', source: sourceId, filter: ['==', '$type', 'LineString'],
         layout: { visibility: record.visible ? 'visible' : 'none' },
-        paint: {
-          'line-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlLineColor'], baseColor],
-          'line-width': 3,
-          'line-opacity': opacity
-        }
-      });
+        paint: { 'line-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlLineColor'], baseColor], 'line-width': 3, 'line-opacity': opacity }
+      }, beforeId);
       map.addLayer({
         id: layerIds[3], type: 'circle', source: sourceId, filter: ['==', '$type', 'Point'],
         layout: { visibility: record.visible ? 'visible' : 'none' },
-        paint: {
-          'circle-radius': 6,
-          'circle-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlPointColor'], baseColor],
-          'circle-opacity': opacity,
-          'circle-stroke-color': '#ffffff',
-          'circle-stroke-width': 1.6
-        }
-      });
+        paint: { 'circle-radius': 6, 'circle-color': record.customColor ? baseColor : ['coalesce', ['get', '_kmlPointColor'], baseColor], 'circle-opacity': opacity, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.6 }
+      }, beforeId);
       map.addLayer({
         id: layerIds[4], type: 'symbol', source: sourceId, filter: ['all', ['==', '$type', 'Point'], ['has', 'name']],
-        layout: {
-          visibility: record.visible ? 'visible' : 'none',
-          'text-field': ['get', 'name'],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': 11,
-          'text-offset': [0, 1.2],
-          'text-anchor': 'top',
-          'text-allow-overlap': false
-        },
-        paint: {
-          'text-color': '#0f172a',
-          'text-halo-color': '#ffffff',
-          'text-halo-width': 1.5,
-          'text-opacity': opacity
-        }
-      });
+        layout: { visibility: record.visible ? 'visible' : 'none', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#0f172a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': opacity }
+      }, beforeId);
       installKmzPopupHandlers(slotId);
     }
 
     function updateKmzLayerStyling(record) {
       if (!mapReady) return;
       const layerIds = getKmzLayerIds(record.slotId);
-      const color = record.color;
-      const opacity = record.opacity;
-
-      if (map.getLayer(layerIds[0])) {
-        map.setPaintProperty(layerIds[0], 'fill-color', color);
-        map.setPaintProperty(layerIds[0], 'fill-opacity', Math.max(0.05, opacity * 0.35));
-      }
-      if (map.getLayer(layerIds[1])) {
-        map.setPaintProperty(layerIds[1], 'line-color', color);
-        map.setPaintProperty(layerIds[1], 'line-opacity', opacity);
-      }
-      if (map.getLayer(layerIds[2])) {
-        map.setPaintProperty(layerIds[2], 'line-color', color);
-        map.setPaintProperty(layerIds[2], 'line-opacity', opacity);
-      }
-      if (map.getLayer(layerIds[3])) {
-        map.setPaintProperty(layerIds[3], 'circle-color', color);
-        map.setPaintProperty(layerIds[3], 'circle-opacity', opacity);
-      }
-      if (map.getLayer(layerIds[4])) {
-        map.setPaintProperty(layerIds[4], 'text-opacity', opacity);
-      }
+      const { color, opacity } = record;
+      if (map.getLayer(layerIds[0])) { map.setPaintProperty(layerIds[0], 'fill-color', color); map.setPaintProperty(layerIds[0], 'fill-opacity', Math.max(0.05, opacity * 0.35)); }
+      if (map.getLayer(layerIds[1])) { map.setPaintProperty(layerIds[1], 'line-color', color); map.setPaintProperty(layerIds[1], 'line-opacity', opacity); }
+      if (map.getLayer(layerIds[2])) { map.setPaintProperty(layerIds[2], 'line-color', color); map.setPaintProperty(layerIds[2], 'line-opacity', opacity); }
+      if (map.getLayer(layerIds[3])) { map.setPaintProperty(layerIds[3], 'circle-color', color); map.setPaintProperty(layerIds[3], 'circle-opacity', opacity); }
+      if (map.getLayer(layerIds[4])) { map.setPaintProperty(layerIds[4], 'text-opacity', opacity); }
     }
 
-    // Safe HTML Sanitizer for KML Descriptions (allows tables/formatting without XSS)
     function sanitizeHtmlToFragment(rawHtml) {
       const doc = new DOMParser().parseFromString(String(rawHtml), 'text/html');
       const allowedTags = new Set(['TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'P', 'BR', 'B', 'STRONG', 'I', 'EM', 'UL', 'OL', 'LI', 'SPAN', 'DIV']);
       const fragment = document.createDocumentFragment();
-
       function cleanNode(sourceNode, targetParent) {
         for (const child of Array.from(sourceNode.childNodes)) {
-          if (child.nodeType === Node.TEXT_NODE) {
-            targetParent.appendChild(document.createTextNode(child.textContent));
-          } else if (child.nodeType === Node.ELEMENT_NODE) {
+          if (child.nodeType === Node.TEXT_NODE) targetParent.appendChild(document.createTextNode(child.textContent));
+          else if (child.nodeType === Node.ELEMENT_NODE) {
             if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META'].includes(child.tagName)) continue;
             if (allowedTags.has(child.tagName)) {
               const safeEl = document.createElement(child.tagName.toLowerCase());
               cleanNode(child, safeEl);
               targetParent.appendChild(safeEl);
-            } else {
-              cleanNode(child, targetParent);
-            }
+            } else cleanNode(child, targetParent);
           }
         }
       }
@@ -2547,7 +3996,7 @@
       return fragment;
     }
 
-    function createPopupContent(properties, badgeLabel = '') {
+    function createPopupContent(properties, badgeLabel = '', fullGeometry = null, options = {}) {
       const wrapper = document.createElement('div');
       wrapper.className = 'popup-card';
 
@@ -2563,7 +4012,7 @@
       title.textContent = properties.name || 'عارضهٔ بدون نام';
       wrapper.appendChild(title);
 
-      const hiddenKeys = new Set(['name', 'styleUrl', '_kmlLineColor', '_kmlPolyColor', '_kmlPointColor']);
+      const hiddenKeys = new Set(['name', 'styleUrl', 'color', '_fid', '_drawId', '_kmlLineColor', '_kmlPolyColor', '_kmlPointColor']);
       const entries = Object.entries(properties).filter(([key]) => !hiddenKeys.has(key));
 
       if (!entries.length) {
@@ -2577,20 +4026,68 @@
           row.className = 'popup-row';
           const keyNode = document.createElement('div');
           keyNode.className = 'popup-key';
-          keyNode.textContent = key === '_folder' ? 'پوشه' : key === 'description' ? 'توضیحات' : key;
+          keyNode.textContent = key === '_folder' ? 'پوشه' : key === 'description' ? 'توضیحات' : key === 'createdAt' ? 'زمان ثبت' : key === 'updatedAt' ? 'آخرین ویرایش' : key;
 
           const valueNode = document.createElement('div');
           valueNode.className = 'popup-value';
           const strVal = String(rawValue ?? '');
-          if (/<[a-z][\s\S]*>/i.test(strVal)) {
-            valueNode.appendChild(sanitizeHtmlToFragment(strVal));
-          } else {
-            valueNode.textContent = strVal;
-          }
+          if (/<[a-z][\s\S]*>/i.test(strVal)) valueNode.appendChild(sanitizeHtmlToFragment(strVal));
+          else valueNode.textContent = strVal;
           row.append(keyNode, valueNode);
           wrapper.appendChild(row);
         }
       }
+
+      const footerButtons = [];
+
+      // Edit button for already-drawn features
+      if (options.isDrawn && properties._drawId) {
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-warning btn-block';
+        editBtn.style.minHeight = '28px';
+        editBtn.style.fontSize = '10px';
+        editBtn.textContent = '✎ ویرایش مختصات و مشخصات این عارضه';
+        editBtn.addEventListener('click', () => {
+          if (options.popup) options.popup.remove();
+          startEditingFeature(properties._drawId);
+        });
+        footerButtons.push(editBtn);
+      } else if (options.isKmz && fullGeometry && ['Point', 'LineString', 'Polygon'].includes(fullGeometry.type)) {
+        const importEditBtn = document.createElement('button');
+        importEditBtn.type = 'button';
+        importEditBtn.className = 'btn btn-warning btn-block';
+        importEditBtn.style.minHeight = '28px';
+        importEditBtn.style.fontSize = '10px';
+        importEditBtn.textContent = '✎ انتقال به بخش ویرایش (قابل خروجی KMZ)';
+        importEditBtn.addEventListener('click', () => {
+          if (options.popup) options.popup.remove();
+          importFeatureForEditing(properties, fullGeometry, options.layerColor || '#e11d48');
+        });
+        footerButtons.push(importEditBtn);
+      }
+
+      // Add Elevation Profile button directly inside Popup if geometry is LineString
+      if (fullGeometry && fullGeometry.type === 'LineString' && Array.isArray(fullGeometry.coordinates) && fullGeometry.coordinates.length >= 2) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-success btn-block';
+        btn.style.minHeight = '28px';
+        btn.style.fontSize = '10px';
+        btn.textContent = '📈 محاسبهٔ پروفیل ارتفاعی این مسیر';
+        btn.addEventListener('click', () => openElevationProfileForLine(fullGeometry.coordinates, properties.name || badgeLabel || 'مسیر'));
+        footerButtons.push(btn);
+      }
+
+      if (footerButtons.length) {
+        const footer = document.createElement('div');
+        footer.className = 'popup-footer-actions';
+        footer.style.display = 'grid';
+        footer.style.gap = '5px';
+        footerButtons.forEach(b => footer.appendChild(b));
+        wrapper.appendChild(footer);
+      }
+
       return wrapper;
     }
 
@@ -2601,25 +4098,29 @@
       const clickableLayers = getKmzLayerIds(slotId).slice(0, 4);
       for (const layerId of clickableLayers) {
         map.on('click', layerId, event => {
-          if (measurementActive) return;
+          if (isInteractiveModeActive()) return;
           const feature = event.features?.[0];
           if (!feature) return;
           const record = kmzLayers.get(slotId);
-          new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
-            .setLngLat(event.lngLat)
-            .setDOMContent(createPopupContent(feature.properties || {}, record?.fileName || ''))
-            .addTo(map);
+          // Look up full original unclipped geometry from GeoJSON record for accurate Elevation Profile
+          const originalFeature = record?.geojson.features.find(f => String(f.id) === String(feature.properties?._fid));
+          const fullGeom = originalFeature ? originalFeature.geometry : feature.geometry;
+
+          const kmzPopup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
+            .setLngLat(event.lngLat);
+          kmzPopup.setDOMContent(createPopupContent(
+            originalFeature?.properties || feature.properties || {},
+            record?.fileName || '',
+            fullGeom,
+            { isKmz: true, popup: kmzPopup, layerColor: record?.color }
+          ));
+          kmzPopup.addTo(map);
         });
-        map.on('mouseenter', layerId, () => {
-          if (!measurementActive) map.getCanvas().style.cursor = 'pointer';
-        });
-        map.on('mouseleave', layerId, () => {
-          map.getCanvas().style.cursor = measurementActive ? 'crosshair' : '';
-        });
+        map.on('mouseenter', layerId, () => { if (!isInteractiveModeActive()) map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', layerId, () => { map.getCanvas().style.cursor = isInteractiveModeActive() ? 'crosshair' : ''; });
       }
     }
 
-    // --- Export Layer to GeoJSON & CSV ---
     function downloadBlob(content, filename, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
@@ -2636,53 +4137,44 @@
       const cleanFeatures = record.geojson.features.map(f => {
         const cleanProps = {};
         for (const [k, v] of Object.entries(f.properties || {})) {
-          if (!k.startsWith('_kml')) cleanProps[k] = v;
+          if (!k.startsWith('_kml') && k !== '_fid') cleanProps[k] = v;
         }
         return { type: 'Feature', properties: cleanProps, geometry: f.geometry };
       });
-      const fc = { type: 'FeatureCollection', features: cleanFeatures };
       const baseName = record.fileName.replace(/\.[^.]+$/, '');
-      downloadBlob(JSON.stringify(fc, null, 2), `${baseName}.geojson`, 'application/geo+json;charset=utf-8');
+      downloadBlob(JSON.stringify({ type: 'FeatureCollection', features: cleanFeatures }, null, 2), `${baseName}.geojson`, 'application/geo+json;charset=utf-8');
     }
 
     function exportLayerAsCsv(record) {
       const propKeys = new Set();
       for (const f of record.geojson.features) {
         for (const k of Object.keys(f.properties || {})) {
-          if (!k.startsWith('_kml') && k !== 'styleUrl') propKeys.add(k);
+          if (!k.startsWith('_kml') && k !== 'styleUrl' && k !== '_fid') propKeys.add(k);
         }
       }
       const dynamicHeaders = Array.from(propKeys);
       const headers = ['id', 'geometry_type', 'longitude', 'latitude', 'utm_zone', 'utm_easting', 'utm_northing', ...dynamicHeaders];
-
       const escapeCsv = val => {
         const str = String(val ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
       };
-
       const rows = [headers.join(',')];
       record.geojson.features.forEach((f, idx) => {
         const b = collectBounds({ type: 'FeatureCollection', features: [f] });
         const c = b ? b.getCenter() : { lng: '', lat: '' };
         const utm = typeof c.lat === 'number' ? latLonToUtm(c.lat, c.lng) : null;
         const baseCols = [
-          idx + 1,
-          f.geometry.type,
+          idx + 1, f.geometry.type,
           typeof c.lng === 'number' ? c.lng.toFixed(6) : '',
           typeof c.lat === 'number' ? c.lat.toFixed(6) : '',
-          utm ? `${utm.zone}${utm.band}` : '',
-          utm ? utm.easting : '',
-          utm ? utm.northing : ''
+          utm ? `${utm.zone}${utm.band}` : '', utm ? utm.easting : '', utm ? utm.northing : ''
         ];
-        const propCols = dynamicHeaders.map(k => escapeCsv(f.properties?.[k]));
-        rows.push([...baseCols, ...propCols].join(','));
+        rows.push([...baseCols, ...dynamicHeaders.map(k => escapeCsv(f.properties?.[k]))].join(','));
       });
-
       const baseName = record.fileName.replace(/\.[^.]+$/, '');
       downloadBlob('\uFEFF' + rows.join('\r\n'), `${baseName}.csv`, 'text/csv;charset=utf-8');
     }
 
-    // --- File Loading Pipeline ---
     async function loadSpatialFile(file, slotId) {
       const extension = file.name.split('.').pop()?.toLowerCase();
       if (!['kmz', 'kml', 'geojson', 'json'].includes(extension)) {
@@ -2696,40 +4188,26 @@
       let fileTypeLabel = extension.toUpperCase();
 
       if (extension === 'kmz') {
-        if (!window.JSZip) {
-          throw new Error('کتابخانهٔ JSZip بارگذاری نشده است. اتصال اینترنت را بررسی کنید.');
-        }
+        if (!window.JSZip) throw new Error('کتابخانهٔ JSZip بارگذاری نشده است.');
         const archive = await window.JSZip.loadAsync(file, { checkCRC32: false, createFolders: false });
         const entries = Object.values(archive.files).filter(entry => !entry.dir);
-        if (!entries.length || entries.length > 2000) {
-          throw new Error(`تعداد فایل‌های داخل آرشیو «${file.name}» نامعتبر است.`);
-        }
+        if (!entries.length || entries.length > 2000) throw new Error(`تعداد فایل‌های داخل آرشیو «${file.name}» نامعتبر است.`);
 
         let declaredUncompressedSize = 0;
         for (const entry of entries) {
           const size = Number(entry?._data?.uncompressedSize);
           if (Number.isFinite(size) && size > 0) declaredUncompressedSize += size;
-          if (declaredUncompressedSize > MAX_UNCOMPRESSED_BYTES) {
-            throw new Error(`حجم بازشدهٔ آرشیو «${file.name}» از سقف ایمنی ۳۰۰ مگابایت بیشتر است.`);
-          }
+          if (declaredUncompressedSize > MAX_UNCOMPRESSED_BYTES) throw new Error(`حجم بازشدهٔ آرشیو «${file.name}» از سقف ایمنی بیشتر است.`);
         }
 
         const kmlEntries = entries.filter(entry => /\.kml$/i.test(entry.name));
         if (!kmlEntries.length) throw new Error(`هیچ فایل KML در آرشیو «${file.name}» پیدا نشد.`);
-        kmlEntries.sort((a, b) => {
-          const aDoc = /(^|\/)doc\.kml$/i.test(a.name) ? 0 : 1;
-          const bDoc = /(^|\/)doc\.kml$/i.test(b.name) ? 0 : 1;
-          return aDoc - bDoc || a.name.localeCompare(b.name);
-        });
-
-        const kmlText = await kmlEntries[0].async('string');
-        result = parseKmlDocument(kmlText);
+        kmlEntries.sort((a, b) => (/(^|\/)doc\.kml$/i.test(a.name) ? 0 : 1) - (/(^|\/)doc\.kml$/i.test(b.name) ? 0 : 1) || a.name.localeCompare(b.name));
+        result = parseKmlDocument(await kmlEntries[0].async('string'));
       } else if (extension === 'kml') {
-        const kmlText = await file.text();
-        result = parseKmlDocument(kmlText);
+        result = parseKmlDocument(await file.text());
       } else {
-        const jsonText = await file.text();
-        result = parseGeoJsonDocument(jsonText);
+        result = parseGeoJsonDocument(await file.text());
         fileTypeLabel = 'JSON';
       }
 
@@ -2739,18 +4217,9 @@
 
       const defaultColor = DEFAULT_SLOT_COLORS[(slotId - 1) % DEFAULT_SLOT_COLORS.length];
       const fileRecord = {
-        slotId,
-        fileName: file.name,
-        fileTypeLabel,
-        fileSize: file.size,
-        featureCount: result.geojson.features.length,
-        counts: result.counts,
-        geojson: result.geojson,
-        bounds,
-        visible: true,
-        color: defaultColor,
-        customColor: false,
-        opacity: 0.95
+        slotId, fileName: file.name, fileTypeLabel, fileSize: file.size,
+        featureCount: result.geojson.features.length, counts: result.counts,
+        geojson: result.geojson, bounds, visible: true, color: defaultColor, customColor: false, opacity: 0.95
       };
 
       kmzLayers.set(slotId, fileRecord);
@@ -2764,11 +4233,7 @@
     async function handleKmzFiles(fileList) {
       const selectedFiles = Array.from(fileList || []);
       if (!selectedFiles.length) return;
-      if (kmzUploadInProgress) {
-        setStatus('پردازش فایل‌های قبلی هنوز تمام نشده است؛ لطفاً صبر کنید.', 'warning');
-        return;
-      }
-
+      if (kmzUploadInProgress) { setStatus('پردازش فایل‌های قبلی هنوز تمام نشده است.', 'warning'); return; }
       if (kmzLayers.size >= MAX_SLOTS) {
         setStatus(`حداکثر ${toPersianDigits(MAX_SLOTS)} لایه هم‌زمان قابل بارگذاری است. ابتدا یکی را حذف کنید.`, 'warning');
         elements.fileInput.value = '';
@@ -2779,31 +4244,23 @@
       setBusy(true);
       const reservedSlots = new Set();
       const failures = [];
-      let loadedCount = 0;
-      let skippedCount = 0;
+      let loadedCount = 0, skippedCount = 0;
       setStatus('در حال پردازش و استخراج عوارض مکانی…', 'info');
 
       try {
         for (const file of selectedFiles) {
           let slotId = null;
           for (let id = 1; id <= MAX_SLOTS; id++) {
-            if (!kmzLayers.has(id) && !reservedSlots.has(id)) {
-              slotId = id;
-              break;
-            }
+            if (!kmzLayers.has(id) && !reservedSlots.has(id)) { slotId = id; break; }
           }
-          if (!slotId) {
-            skippedCount++;
-            continue;
-          }
-
+          if (!slotId) { skippedCount++; continue; }
           reservedSlots.add(slotId);
           try {
             await loadSpatialFile(file, slotId);
             loadedCount++;
           } catch (error) {
             reservedSlots.delete(slotId);
-            console.error(`File processing error (${file?.name || 'unknown'}):`, error);
+            console.error(`File error (${file?.name}):`, error);
             failures.push(error instanceof Error ? error.message : `پردازش فایل «${file.name}» ناموفق بود.`);
           }
         }
@@ -2817,7 +4274,7 @@
         setStatus(`${toPersianDigits(loadedCount)} فایل با موفقیت بارگذاری و روی نقشه ترسیم شد.`, 'success');
       } else if (loadedCount > 0) {
         const messages = failures.slice(0, 2).join(' | ');
-        const skippedMessage = skippedCount ? ` (${toPersianDigits(skippedCount)} فایل به‌دلیل تکمیل ظرفیت ۵ لایه نادیده گرفته شد)` : '';
+        const skippedMessage = skippedCount ? ` (${toPersianDigits(skippedCount)} فایل به‌دلیل تکمیل ظرفیت نادیده گرفته شد)` : '';
         setStatus(`${toPersianDigits(loadedCount)} فایل بارگذاری شد.${messages ? ` خطا: ${messages}` : ''}${skippedMessage}`, 'warning');
       } else if (failures.length > 0) {
         setStatus(failures.slice(0, 2).join(' | '), 'error');
@@ -2830,7 +4287,6 @@
 
       const top = document.createElement('div');
       top.className = 'kmz-card-top';
-
       const badge = document.createElement('div');
       badge.className = 'file-badge';
       badge.textContent = record.fileTypeLabel;
@@ -2854,7 +4310,6 @@
       const visibility = document.createElement('input');
       visibility.type = 'checkbox';
       visibility.checked = record.visible;
-      visibility.setAttribute('aria-label', `نمایش لایهٔ ${record.fileName}`);
       const state = document.createElement('span');
       state.textContent = record.visible ? 'فعال' : 'مخفی';
       visibility.addEventListener('change', () => {
@@ -2868,17 +4323,14 @@
       visibilityLabel.append(visibility, state);
       top.append(badge, meta, visibilityLabel);
 
-      // Style controls (Color & Opacity)
       const styleRow = document.createElement('div');
       styleRow.className = 'layer-style-controls';
-
       const colorWrap = document.createElement('label');
       colorWrap.className = 'color-picker-wrap';
       colorWrap.textContent = 'رنگ:';
       const colorInput = document.createElement('input');
       colorInput.type = 'color';
       colorInput.value = record.color;
-      colorInput.title = 'تغییر رنگ این لایه';
       colorInput.addEventListener('input', () => {
         record.color = colorInput.value;
         record.customColor = true;
@@ -2902,55 +4354,37 @@
       opacityWrap.appendChild(opacityInput);
       styleRow.append(colorWrap, opacityWrap);
 
-      // Stats Grid
       const stats = document.createElement('div');
       stats.className = 'stats-grid';
-      const statItems = [
-        ['points', 'نقطه'],
-        ['lines', 'خط'],
-        ['polygons', 'پلیگون']
-      ];
-      for (const [key, label] of statItems) {
+      for (const [key, label] of [['points', 'نقطه'], ['lines', 'خط'], ['polygons', 'پلیگون']]) {
         const box = document.createElement('div');
         box.className = 'stat-box';
-        const value = document.createElement('span');
-        value.className = 'stat-value';
-        value.textContent = toPersianDigits(record.counts[key]);
-        const caption = document.createElement('span');
-        caption.className = 'stat-label';
-        caption.textContent = label;
-        box.append(value, caption);
+        const val = document.createElement('span');
+        val.className = 'stat-value';
+        val.textContent = toPersianDigits(record.counts[key]);
+        const cap = document.createElement('span');
+        cap.className = 'stat-label';
+        cap.textContent = label;
+        box.append(val, cap);
         stats.appendChild(box);
       }
 
-      // Action Buttons
       const actions = document.createElement('div');
       actions.className = 'file-actions';
-
       const fitButton = document.createElement('button');
-      fitButton.type = 'button';
-      fitButton.className = 'btn btn-primary';
-      fitButton.textContent = '⌖ بزرگ‌نمایی';
+      fitButton.type = 'button'; fitButton.className = 'btn btn-primary'; fitButton.textContent = '⌖ بزرگ‌نمایی';
       fitButton.addEventListener('click', () => fitKmzBounds(record.slotId));
 
       const geojsonBtn = document.createElement('button');
-      geojsonBtn.type = 'button';
-      geojsonBtn.className = 'btn btn-light';
-      geojsonBtn.textContent = 'GeoJSON';
-      geojsonBtn.title = 'دانلود خروجی GeoJSON';
+      geojsonBtn.type = 'button'; geojsonBtn.className = 'btn btn-light'; geojsonBtn.textContent = 'GeoJSON';
       geojsonBtn.addEventListener('click', () => exportLayerAsGeoJson(record));
 
       const csvBtn = document.createElement('button');
-      csvBtn.type = 'button';
-      csvBtn.className = 'btn btn-light';
-      csvBtn.textContent = 'CSV';
-      csvBtn.title = 'دانلود جدول اکسل (CSV)';
+      csvBtn.type = 'button'; csvBtn.className = 'btn btn-light'; csvBtn.textContent = 'CSV';
       csvBtn.addEventListener('click', () => exportLayerAsCsv(record));
 
       const removeButton = document.createElement('button');
-      removeButton.type = 'button';
-      removeButton.className = 'btn btn-danger';
-      removeButton.textContent = 'حذف';
+      removeButton.type = 'button'; removeButton.className = 'btn btn-danger'; removeButton.textContent = 'حذف';
       removeButton.addEventListener('click', () => clearKmzLayer(record.slotId));
 
       actions.append(fitButton, geojsonBtn, csvBtn, removeButton);
@@ -2967,7 +4401,7 @@
       }
       if (kmzLayers.size === 0) {
         const empty = document.createElement('div');
-        empty.className = 'kmz-empty-state';
+        empty.className = 'empty-state';
         empty.textContent = 'هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.';
         elements.kmzFilesContainer.appendChild(empty);
       }
@@ -2977,8 +4411,7 @@
 
     function fitBounds(bounds) {
       if (!bounds || !mapReady) return;
-      const sw = bounds.getSouthWest();
-      const ne = bounds.getNorthEast();
+      const sw = bounds.getSouthWest(), ne = bounds.getNorthEast();
       if (Math.abs(sw.lng - ne.lng) < 1e-10 && Math.abs(sw.lat - ne.lat) < 1e-10) {
         map.flyTo({ center: [sw.lng, sw.lat], zoom: 16, duration: 900 });
       } else {
@@ -2986,18 +4419,16 @@
       }
     }
 
-    function fitKmzBounds(slotId) {
-      fitBounds(kmzLayers.get(slotId)?.bounds || null);
-    }
+    function fitKmzBounds(slotId) { fitBounds(kmzLayers.get(slotId)?.bounds || null); }
 
     function fitAllKmzBounds() {
       if (kmzLayers.size === 0 || !mapReady) return;
-      const combinedBounds = new maplibregl.LngLatBounds();
+      const combined = new maplibregl.LngLatBounds();
       for (const record of kmzLayers.values()) {
-        combinedBounds.extend(record.bounds.getSouthWest());
-        combinedBounds.extend(record.bounds.getNorthEast());
+        combined.extend(record.bounds.getSouthWest());
+        combined.extend(record.bounds.getNorthEast());
       }
-      fitBounds(combinedBounds);
+      fitBounds(combined);
     }
 
     function clearKmzLayer(slotId) {
@@ -3011,24 +4442,16 @@
     }
 
     function clearAllKmzLayers() {
-      for (const slotId of Array.from(kmzLayers.keys())) {
-        removeKmzFromMap(slotId);
-      }
+      for (const slotId of Array.from(kmzLayers.keys())) removeKmzFromMap(slotId);
       kmzLayers.clear();
       renderKmzFileCards();
       refreshFeatureSearchList();
       setStatus('تمامی لایه‌های بارگذاری‌شده از نقشه حذف شدند.', 'info');
     }
 
-    // --- Event Listeners ---
     elements.fileInput.addEventListener('change', event => handleKmzFiles(event.target.files));
-    elements.dropZone.addEventListener('dragover', event => {
-      event.preventDefault();
-      elements.dropZone.classList.add('drag-over');
-    });
-    elements.dropZone.addEventListener('dragleave', event => {
-      if (!elements.dropZone.contains(event.relatedTarget)) elements.dropZone.classList.remove('drag-over');
-    });
+    elements.dropZone.addEventListener('dragover', event => { event.preventDefault(); elements.dropZone.classList.add('drag-over'); });
+    elements.dropZone.addEventListener('dragleave', event => { if (!elements.dropZone.contains(event.relatedTarget)) elements.dropZone.classList.remove('drag-over'); });
     elements.dropZone.addEventListener('drop', event => {
       event.preventDefault();
       elements.dropZone.classList.remove('drag-over');
@@ -3052,13 +4475,12 @@
         link.remove();
       } catch (err) {
         console.error('Snapshot export error:', err);
-        setStatus('ذخیره تصویر به‌دلیل محدودیت دسترسی امنیتی مرورگر به کاشی‌های نقشه امکان‌پذیر نشد.', 'warning');
+        setStatus('ذخیره تصویر به‌دلیل محدودیت امنیتی مرورگر روی کاشی‌های نقشه امکان‌پذیر نشد.', 'warning');
       }
     });
 
     if ('ResizeObserver' in window) {
-      const resizeObserver = new ResizeObserver(() => map.resize());
-      resizeObserver.observe(document.querySelector('.map-wrap'));
+      new ResizeObserver(() => map.resize()).observe(elements.mapWrap);
     } else {
       window.addEventListener('resize', () => map.resize());
     }
