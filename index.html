@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v2 - قابلیت ویرایش عوارض)</title>
+  <title>سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v3 - قابلیت ویرایش عوارض)</title>
 
   <!-- MapLibre GL JS stylesheet -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.css">
@@ -1027,7 +1027,10 @@
                 <div class="legend-item"><span class="legend-dot" style="background:#B54EB2"></span>برق ۳۱۰–۵۵۰ kV</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#C73030"></span>برق ۲۲۰–۳۱۰ kV</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#B55D00"></span>برق ۱۳۲–۲۲۰ kV</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#B59F10"></span>برق ۵۲–۱۳۲ kV</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#55B555"></span>برق ۲۵–۵۲ kV</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#6E97B8"></span>برق ۱۰–۲۵ kV</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#7A7A85"></span>برق &lt; ۱۰ kV / بدون داده</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#d47831"></span>خط لوله گاز/عمومی</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#686868"></span>خط لوله نفت خام</div>
                 <div class="legend-item"><span class="legend-dot" style="background:#3988cf"></span>خط انتقال آب</div>
@@ -1203,8 +1206,6 @@
   <script type="module">
     import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.mjs';
 
-    'use strict';
-
     const MAX_FILE_BYTES = 80 * 1024 * 1024;
     const MAX_UNCOMPRESSED_BYTES = 300 * 1024 * 1024;
     const MAX_KML_CHARS = 50 * 1024 * 1024;
@@ -1216,17 +1217,18 @@
     const OIM_ATTRIBUTION = '© <a href="https://openinframap.org/copyright" target="_blank" rel="noopener noreferrer">OpenInfraMap</a>';
 
     const groupLayerIds = {
-      power: ['oim-power-lines', 'oim-power-plant-fill', 'oim-power-plant-outline', 'oim-power-substations', 'oim-power-towers'],
+      power: ['oim-power-lines', 'oim-power-plant-fill', 'oim-power-plant-outline', 'oim-power-plant-points', 'oim-power-substations', 'oim-power-substation-points', 'oim-power-towers'],
       petroleum: ['oim-petroleum-lines', 'oim-petroleum-sites', 'oim-petroleum-wells'],
-      telecoms: ['oim-telecom-lines', 'oim-telecom-datacenters', 'oim-telecom-masts'],
+      telecoms: ['oim-telecom-lines', 'oim-telecom-datacenters', 'oim-telecom-datacenter-points', 'oim-telecom-masts'],
       water: ['oim-water-lines', 'oim-water-pressure-lines', 'oim-water-reservoirs', 'oim-water-wells'],
       otherPipeline: ['oim-other-pipelines']
     };
 
     const ALL_OIM_CLICKABLE_LAYERS = [
       'oim-power-lines', 'oim-power-plant-fill', 'oim-power-substations', 'oim-power-towers',
+      'oim-power-plant-points', 'oim-power-substation-points',
       'oim-petroleum-lines', 'oim-petroleum-sites', 'oim-petroleum-wells',
-      'oim-telecom-lines', 'oim-telecom-datacenters', 'oim-telecom-masts',
+      'oim-telecom-lines', 'oim-telecom-datacenters', 'oim-telecom-datacenter-points', 'oim-telecom-masts',
       'oim-water-lines', 'oim-water-pressure-lines', 'oim-water-reservoirs', 'oim-water-wells',
       'oim-other-pipelines'
     ];
@@ -1365,6 +1367,12 @@
       setTimeout(() => map.resize(), 260);
     });
 
+    // اصلاح: فعال‌سازی برنامه‌ای تب‌ها از طریق data-tab (به‌جای کد قبلی که به elements.sidebar تعریف‌نشده اشاره می‌کرد)
+    function activateTabByName(tabName) {
+      const btn = document.querySelector(`[data-tab="${tabName}"]`);
+      if (btn) btn.click();
+    }
+
     function setStatus(message, type = 'info') {
       elements.statusBox.textContent = message;
       elements.statusBox.className = `status-box show ${type}`;
@@ -1430,6 +1438,15 @@
 
     function isInteractiveModeActive() {
       return measurementActive || drawingActive || Boolean(editingFeatureId);
+    }
+
+    // اصلاح: کلیکِ دومِ دابل‌کلیک در حالت‌های ترسیم/ویرایش/اندازه‌گیری نادیده گرفته می‌شود تا رأس تکراری ثبت نشود
+    let lastInteractiveClickAt = 0;
+    function isDoubleBurstClick() {
+      const now = Date.now();
+      if (now - lastInteractiveClickAt < 350) return true;
+      lastInteractiveClickAt = now;
+      return false;
     }
 
     function updateMapCursorMode() {
@@ -1645,8 +1662,16 @@
             paint: { 'line-color': '#60452b', 'line-width': 1.2 }
           },
           {
+            id: 'oim-power-plant-points', type: 'circle', source: 'oimPower', 'source-layer': 'power_plant_point', minzoom: 10,
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2, 18, 5.5], 'circle-color': '#a97945', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.9 }
+          },
+          {
             id: 'oim-power-substations', type: 'fill', source: 'oimPower', 'source-layer': 'power_substation', minzoom: 12,
             paint: { 'fill-color': '#dc8d32', 'fill-opacity': 0.32, 'fill-outline-color': '#87541d' }
+          },
+          {
+            id: 'oim-power-substation-points', type: 'circle', source: 'oimPower', 'source-layer': 'power_substation_point', minzoom: 11,
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.5, 18, 5.5], 'circle-color': '#dc8d32', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.9 }
           },
           {
             id: 'oim-power-towers', type: 'circle', source: 'oimPower', 'source-layer': 'power_tower', minzoom: 13,
@@ -1678,6 +1703,10 @@
           {
             id: 'oim-telecom-datacenters', type: 'fill', source: 'oimTelecoms', 'source-layer': 'telecoms_data_center', minzoom: 10,
             paint: { 'fill-color': '#8061b4', 'fill-opacity': 0.30, 'fill-outline-color': '#4f3c73' }
+          },
+          {
+            id: 'oim-telecom-datacenter-points', type: 'circle', source: 'oimTelecoms', 'source-layer': 'telecoms_data_center_point', minzoom: 10,
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.2, 17, 5.2], 'circle-color': '#8061b4', 'circle-stroke-color': '#fff', 'circle-stroke-width': 0.9 }
           },
           {
             id: 'oim-telecom-masts', type: 'circle', source: 'oimTelecoms', 'source-layer': 'telecoms_mast', minzoom: 10,
@@ -1880,10 +1909,12 @@
     function refreshDrawingDraftSource() {
       const src = map.getSource(DRAWING_DRAFT_SOURCE_ID);
       if (!src) return;
+      // اصلاح: پیش‌نمایش ترسیم با رنگ انتخابی کاربر نمایش داده می‌شود (قبلاً همیشه رنگ پیش‌فرض بود)
+      const draftColor = elements.drawFeatureColor.value || '#0284c7';
       const features = [];
       if (drawingDraftCoords.length >= 2) {
         features.push({
-          type: 'Feature', properties: {},
+          type: 'Feature', properties: { color: draftColor },
           geometry: { type: 'LineString', coordinates: drawingDraftCoords.map(p => [...p]) }
         });
       }
@@ -1891,12 +1922,12 @@
         const ring = drawingDraftCoords.map(p => [...p]);
         ring.push([...drawingDraftCoords[0]]);
         features.push({
-          type: 'Feature', properties: {},
+          type: 'Feature', properties: { color: draftColor },
           geometry: { type: 'Polygon', coordinates: [ring] }
         });
       }
       drawingDraftCoords.forEach(c => {
-        features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [...c] } });
+        features.push({ type: 'Feature', properties: { color: draftColor }, geometry: { type: 'Point', coordinates: [...c] } });
       });
       src.setData({ type: 'FeatureCollection', features });
     }
@@ -2140,11 +2171,8 @@
     }
 
     function openDrawTabAndSidebar() {
-      const drawTabBtn = document.querySelector('[data-tab="tab-draw"]');
-      if (drawTabBtn) drawTabBtn.click();
-      if (window.innerWidth <= 900 && elements.sidebar && !elements.sidebar.classList.contains('open')) {
-        elements.sidebar.classList.add('open');
-      }
+      // اصلاح: نسخهٔ قبلی به elements.sidebar تعریف‌نشده (undefined) و کلاس open بی‌اثزار ارجاع می‌داد
+      activateTabByName('tab-draw');
     }
 
     function startEditingFeature(featureId) {
@@ -2209,6 +2237,7 @@
 
     function handleEditingMapClick(event) {
       if (!editingFeatureId || !event?.lngLat) return;
+      if (isDoubleBurstClick()) return; // اصلاح: جلوگیری از ثبت رأس تکراری در دابل‌کلیک
       const coord = [Number(event.lngLat.lng), Number(event.lngLat.lat)];
       if (!Number.isFinite(coord[0]) || !Number.isFinite(coord[1])) return;
       pushEditUndo();
@@ -2234,7 +2263,7 @@
 
     function saveEditingFeature() {
       if (!editingFeatureId) return;
-      const idx = drawnFeatures.findIndex(f => String(f.id) === editingFeatureId);
+      const idx = drawnFeatures.findIndex(f => String(f.id) === String(editingFeatureId));
       if (idx === -1) return cancelEditingFeature();
 
       const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
@@ -2358,6 +2387,7 @@
 
     function handleDrawingMapClick(event) {
       if (!drawingActive || !event?.lngLat) return;
+      if (isDoubleBurstClick()) return; // اصلاح: جلوگیری از ثبت رأس تکراری در دابل‌کلیک
       const coord = [Number(event.lngLat.lng), Number(event.lngLat.lat)];
       if (drawingMode === 'Point') {
         drawingDraftCoords = [coord];
@@ -2664,6 +2694,7 @@
     });
     elements.drawFeatureColor.addEventListener('input', () => {
       if (editingFeatureId) refreshEditPreviewOnMap();
+      else refreshDrawingDraftSource(); // اصلاح: تغییر رنگ هنگام ترسیم جدید هم بلافاصله اعمال شود
     });
     elements.exportDrawnKmzBtn.addEventListener('click', exportDrawnAsKmz);
     elements.exportDrawnKmlBtn.addEventListener('click', exportDrawnAsKml);
@@ -2741,13 +2772,24 @@
       return samples;
     }
 
+    // اصلاح: مهلت زمانی برای درخواست‌های DEM تا نمودار در حالت انتظار بی‌پایان گیر نکند
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchElevationsForSamples(samples) {
       const lats = samples.map(s => s.lat.toFixed(6)).join(',');
       const lons = samples.map(s => s.lon.toFixed(6)).join(',');
 
       // Primary: Open-Meteo Elevation API (90m/30m Copernicus DEM, fast, CORS-enabled)
       try {
-        const resp = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`);
+        const resp = await fetchWithTimeout(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`);
         if (resp.ok) {
           const data = await resp.json();
           if (Array.isArray(data?.elevation) && data.elevation.length === samples.length) {
@@ -2759,7 +2801,7 @@
       }
 
       // Fallback: Open-Elevation API
-      const resp2 = await fetch('https://api.open-elevation.com/api/v1/lookup', {
+      const resp2 = await fetchWithTimeout('https://api.open-elevation.com/api/v1/lookup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locations: samples.map(s => ({ latitude: s.lat, longitude: s.lon })) })
@@ -2977,7 +3019,7 @@
       'name:ar': 'نام عربی',
       'name:fa': 'نام فارسی',
       operator: 'بهره‌بردار / شرکت',
-      voltage: 'ولتاژ (ولت)',
+      voltage: 'ولتاژ (kV)',
       cables: 'تعداد کابل',
       circuits: 'تعداد مدار',
       frequency: 'فرکانس (Hz)',
@@ -2995,13 +3037,16 @@
     const OIM_LAYER_TITLES = {
       'oim-power-lines': 'خط انتقال نیرو',
       'oim-power-plant-fill': 'نیروگاه برق',
+      'oim-power-plant-points': 'نیروگاه برق (نقطه‌ای)',
       'oim-power-substations': 'پست برق',
+      'oim-power-substation-points': 'پست برق',
       'oim-power-towers': 'دکل برق فشار قوی',
       'oim-petroleum-lines': 'خط لوله نفت / گاز',
       'oim-petroleum-sites': 'تأسیسات نفتی / پالایشگاه',
       'oim-petroleum-wells': 'چاه نفت / گاز',
       'oim-telecom-lines': 'خط ارتباطی / فیبر نوری',
       'oim-telecom-datacenters': 'مرکز داده (Data Center)',
+      'oim-telecom-datacenter-points': 'مرکز داده (Data Center)',
       'oim-telecom-masts': 'دکل مخابراتی',
       'oim-water-lines': 'خط لوله انتقال آب',
       'oim-water-pressure-lines': 'خط انتقال آب تحت فشار',
@@ -3033,8 +3078,9 @@
           for (const [k, v] of Object.entries(props)) {
             if (v === null || v === undefined || v === '') continue;
             const label = OIM_KEY_TRANSLATIONS[k] || k;
+            // اصلاح: دادهٔ voltage در تایل‌های OpenInfraMap از قبل بر حسب کیلوولت است (تقسیم بر ۱۰۰۰ لازم نیست)
             translated[label] = k === 'voltage' && !isNaN(Number(v))
-              ? `${(Number(v) / 1000).toLocaleString('fa-IR')} کیلوولت (${Number(v).toLocaleString('fa-IR')} V)`
+              ? `${Number(v).toLocaleString('fa-IR')} کیلوولت`
               : v;
           }
 
@@ -3537,6 +3583,7 @@
 
     function handleMeasurementMapClick(event) {
       if (!measurementActive || !event?.lngLat) return;
+      if (isDoubleBurstClick()) return; // اصلاح: جلوگیری از ثبت نقطهٔ تکراری در دابل‌کلیک
       if (measurementCoordinates.length >= MAX_MEASUREMENT_POINTS) return;
       const lon = Number(event.lngLat.lng), lat = Number(event.lngLat.lat);
       if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) return;
@@ -3967,12 +4014,18 @@
     function updateKmzLayerStyling(record) {
       if (!mapReady) return;
       const layerIds = getKmzLayerIds(record.slotId);
-      const { color, opacity } = record;
-      if (map.getLayer(layerIds[0])) { map.setPaintProperty(layerIds[0], 'fill-color', color); map.setPaintProperty(layerIds[0], 'fill-opacity', Math.max(0.05, opacity * 0.35)); }
-      if (map.getLayer(layerIds[1])) { map.setPaintProperty(layerIds[1], 'line-color', color); map.setPaintProperty(layerIds[1], 'line-opacity', opacity); }
-      if (map.getLayer(layerIds[2])) { map.setPaintProperty(layerIds[2], 'line-color', color); map.setPaintProperty(layerIds[2], 'line-opacity', opacity); }
-      if (map.getLayer(layerIds[3])) { map.setPaintProperty(layerIds[3], 'circle-color', color); map.setPaintProperty(layerIds[3], 'circle-opacity', opacity); }
-      if (map.getLayer(layerIds[4])) { map.setPaintProperty(layerIds[4], 'text-opacity', opacity); }
+      const { color, opacity, customColor } = record;
+      // اصلاح: تا وقتی کاربر رنگ سفارشی انتخاب نکرده، رنگ‌های خود فایل KML حفظ می‌شوند
+      // (قبلاً تغییر شفافیت، همهٔ رنگ‌ها را با رنگ یکنواخت جایگزین می‌کرد)
+      const fillColor = customColor ? color : ['coalesce', ['get', '_kmlPolyColor'], color];
+      const polyLineColor = customColor ? color : ['coalesce', ['get', '_kmlLineColor'], ['get', '_kmlPolyColor'], color];
+      const lineColor = customColor ? color : ['coalesce', ['get', '_kmlLineColor'], color];
+      const pointColor = customColor ? color : ['coalesce', ['get', '_kmlPointColor'], color];
+      if (map.getLayer(layerIds[0])) { map.setPaintProperty(layerIds[0], 'fill-color', fillColor); map.setPaintProperty(layerIds[0], 'fill-opacity', Math.max(0.05, opacity * 0.35)); }
+      if (map.getLayer(layerIds[1])) { map.setPaintProperty(layerIds[1], 'line-color', polyLineColor); map.setPaintProperty(layerIds[1], 'line-opacity', opacity); }
+      if (map.getLayer(layerIds[2])) { map.setPaintProperty(layerIds[2], 'line-color', lineColor); map.setPaintProperty(layerIds[2], 'line-opacity', opacity); }
+      if (map.getLayer(layerIds[3])) { map.setPaintProperty(layerIds[3], 'circle-color', pointColor); map.setPaintProperty(layerIds[3], 'circle-opacity', opacity); }
+      if (map.getLayer(layerIds[4])) map.setPaintProperty(layerIds[4], 'text-opacity', opacity);
     }
 
     function sanitizeHtmlToFragment(rawHtml) {
@@ -4406,7 +4459,7 @@
         elements.kmzFilesContainer.appendChild(empty);
       }
       elements.kmzGlobalActions.hidden = kmzLayers.size < 1;
-      elements.fitAllKmzButton.disabled = kmzLayers.size < 2;
+      elements.fitAllKmzButton.disabled = kmzLayers.size < 1; // اصلاح: با یک لایه هم دکمهٔ نمایش محدوده کار می‌کند
     }
 
     function fitBounds(bounds) {
@@ -4458,76 +4511,89 @@
       handleKmzFiles(event.dataTransfer?.files);
     });
 
+    // اصلاح: رهاکردن فایل خارج از ناحیهٔ تعریف‌شده، باعث می‌شد مرورگر فایل را باز کند و کل برنامه از دست برود.
+    // اکنون کل پنجره مقصد رهاسازی فایل است و فایل‌های مکی به‌صورت خودکار به بارگذار لایه‌ها منتقل می‌شوند.
+    window.addEventListener('dragover', event => event.preventDefault());
+    window.addEventListener('drop', event => {
+      event.preventDefault();
+      if (elements.dropZone.contains(event.target)) return;
+      const files = event.dataTransfer?.files;
+      if (files && files.length) {
+        activateTabByName('tab-layers');
+        handleKmzFiles(files);
+      }
+    });
+
     elements.fitAllKmzButton.addEventListener('click', fitAllKmzBounds);
     elements.clearAllKmzButton.addEventListener('click', clearAllKmzLayers);
     elements.worldButton.addEventListener('click', () => map.flyTo({ center: [0, 20], zoom: 2, duration: 700 }));
     elements.homeButton.addEventListener('click', () => map.flyTo({ center: [47.78, 30.50], zoom: 6, bearing: 0, pitch: 0, duration: 700 }));
 
-elements.exportPngButton.addEventListener('click', () => {
-  if (!mapReady) return;
+    elements.exportPngButton.addEventListener('click', () => {
+      if (!mapReady) return;
 
-  map.once('render', () => {
-    try {
-      const mapCanvas = map.getCanvas();
-      const outCanvas = document.createElement('canvas');
-      outCanvas.width = mapCanvas.width;
-      outCanvas.height = mapCanvas.height;
+      map.once('render', () => {
+        try {
+          const mapCanvas = map.getCanvas();
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = mapCanvas.width;
+          outCanvas.height = mapCanvas.height;
 
-      const ctx = outCanvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+          const ctx = outCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
 
-      // کپی بوم WebGL نقشه (تصویر ماهواره‌ای + لایه‌های زیرساخت و KMZ)
-      ctx.drawImage(mapCanvas, 0, 0);
+          // کپی بوم WebGL نقشه (تصویر ماهواره‌ای + لایه‌های زیرساخت و KMZ)
+          ctx.drawImage(mapCanvas, 0, 0);
 
-      // رسم کادر مختصات در گوشه پایین با درنظرگرفتن مقیاس صفحه (DPR)
-      const dpr = window.devicePixelRatio || 1;
-      const center = map.getCenter();
-      const utm = latLonToUtm(center.lat, center.lng);
-      const coordText = utm
-        ? `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | UTM: ${utm.zone}${utm.band} ${utm.easting}E ${utm.northing}N | Z: ${map.getZoom().toFixed(1)}`
-        : `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | Z: ${map.getZoom().toFixed(1)}`;
+          // رسم کادر مختصات در گوشه پایین با درنظرگرفتن مقیاس صفحه (DPR)
+          const dpr = window.devicePixelRatio || 1;
+          const center = map.getCenter();
+          const utm = latLonToUtm(center.lat, center.lng);
+          const coordText = utm
+            ? `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | UTM: ${utm.zone}${utm.band} ${utm.easting}E ${utm.northing}N | Z: ${map.getZoom().toFixed(1)}`
+            : `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | Z: ${map.getZoom().toFixed(1)}`;
 
-      ctx.save();
-      ctx.font = `bold ${13 * dpr}px Tahoma, Arial, sans-serif`;
-      const padX = 12 * dpr;
-      const textWidth = ctx.measureText(coordText).width;
-      const boxW = textWidth + padX * 2;
-      const boxH = 28 * dpr;
-      const boxX = outCanvas.width - boxW - 14 * dpr;
-      const boxY = outCanvas.height - boxH - 14 * dpr;
+          ctx.save();
+          ctx.font = `bold ${13 * dpr}px Tahoma, Arial, sans-serif`;
+          const padX = 12 * dpr;
+          const textWidth = ctx.measureText(coordText).width;
+          const boxW = textWidth + padX * 2;
+          const boxH = 28 * dpr;
+          const boxX = outCanvas.width - boxW - 14 * dpr;
+          const boxY = outCanvas.height - boxH - 14 * dpr;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fillRect(boxX, boxY, boxW, boxH);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1 * dpr;
-      ctx.strokeRect(boxX, boxY, boxW, boxH);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.fillRect(boxX, boxY, boxW, boxH);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1 * dpr;
+          ctx.strokeRect(boxX, boxY, boxW, boxH);
 
-      ctx.fillStyle = '#0f172a';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(coordText, boxX + padX, boxY + boxH / 2);
-      ctx.restore();
+          ctx.fillStyle = '#0f172a';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(coordText, boxX + padX, boxY + boxH / 2);
+          ctx.restore();
 
-      // استفاده از toBlob به‌جای toDataURL برای جلوگیری از خطای حجم بالا در تصاویر ماهواره‌ای
-      outCanvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `map-export-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }, 'image/png');
-    } catch (err) {
-      console.error('PNG Export Error:', err);
-      alert('خطا در تولید تصویر PNG: ' + err.message);
-    }
-  });
+          // استفاده از toBlob به‌جای toDataURL برای جلوگیری از خطای حجم بالا در تصاویر ماهواره‌ای
+          outCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `map-export-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }, 'image/png');
+        } catch (err) {
+          console.error('PNG Export Error:', err);
+          alert('خطا در تولید تصویر PNG: ' + err.message);
+        }
+      });
 
-  map.triggerRepaint();
-});
+      map.triggerRepaint();
+    });
 
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => map.resize()).observe(elements.mapWrap);
