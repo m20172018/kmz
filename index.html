@@ -4463,21 +4463,71 @@
     elements.worldButton.addEventListener('click', () => map.flyTo({ center: [0, 20], zoom: 2, duration: 700 }));
     elements.homeButton.addEventListener('click', () => map.flyTo({ center: [47.78, 30.50], zoom: 6, bearing: 0, pitch: 0, duration: 700 }));
 
-    elements.exportPngButton.addEventListener('click', () => {
-      if (!mapReady) return;
-      try {
-        const dataUrl = map.getCanvas().toDataURL('image/png');
+elements.exportPngButton.addEventListener('click', () => {
+  if (!mapReady) return;
+
+  map.once('render', () => {
+    try {
+      const mapCanvas = map.getCanvas();
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = mapCanvas.width;
+      outCanvas.height = mapCanvas.height;
+
+      const ctx = outCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+      // کپی بوم WebGL نقشه (تصویر ماهواره‌ای + لایه‌های زیرساخت و KMZ)
+      ctx.drawImage(mapCanvas, 0, 0);
+
+      // رسم کادر مختصات در گوشه پایین با درنظرگرفتن مقیاس صفحه (DPR)
+      const dpr = window.devicePixelRatio || 1;
+      const center = map.getCenter();
+      const utm = latLonToUtm(center.lat, center.lng);
+      const coordText = utm
+        ? `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | UTM: ${utm.zone}${utm.band} ${utm.easting}E ${utm.northing}N | Z: ${map.getZoom().toFixed(1)}`
+        : `WGS84: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} | Z: ${map.getZoom().toFixed(1)}`;
+
+      ctx.save();
+      ctx.font = `bold ${13 * dpr}px Tahoma, Arial, sans-serif`;
+      const padX = 12 * dpr;
+      const textWidth = ctx.measureText(coordText).width;
+      const boxW = textWidth + padX * 2;
+      const boxH = 28 * dpr;
+      const boxX = outCanvas.width - boxW - 14 * dpr;
+      const boxY = outCanvas.height - boxH - 14 * dpr;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1 * dpr;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(coordText, boxX + padX, boxY + boxH / 2);
+      ctx.restore();
+
+      // استفاده از toBlob به‌جای toDataURL برای جلوگیری از خطای حجم بالا در تصاویر ماهواره‌ای
+      outCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = `InfraMap-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;
+        link.href = url;
+        link.download = `map-export-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;
         document.body.appendChild(link);
         link.click();
         link.remove();
-      } catch (err) {
-        console.error('Snapshot export error:', err);
-        setStatus('ذخیره تصویر به‌دلیل محدودیت امنیتی مرورگر روی کاشی‌های نقشه امکان‌پذیر نشد.', 'warning');
-      }
-    });
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    } catch (err) {
+      console.error('PNG Export Error:', err);
+      alert('خطا در تولید تصویر PNG: ' + err.message);
+    }
+  });
+
+  map.triggerRepaint();
+});
 
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => map.resize()).observe(elements.mapWrap);
