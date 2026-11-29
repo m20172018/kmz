@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v4 - فهرست عوارض، حریم مسیر، جدول ایستاژ و خروجی DXF)</title>
+  <title>سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v4.1 - سه‌زبانه: فارسی / العربية / English)</title>
   <!--
     v4 تغییرات نسبت به نسخهٔ ۳:
     - فهرست عوارض (Feature Tree) هر لایهٔ KMZ با بزرگ‌نمایی، مخفی‌سازی تک‌عارضه و پنجرهٔ مشخصات
@@ -18,6 +18,8 @@
     - نقشه‌های زمینه جدید: OpenStreetMap و Esri Light Gray
     - برچسب‌گذاری مسیرهای خطی هر لایه + شمار طول/مساحت کل لایه + کپی کل لایه برای ویرایش
     - پروفیل ارتفاعی دقیق‌تر (۱۵۰ نمونه، درخواست‌های تکه‌ای) و رفع کشیدگی نمودار
+    v4.1: رابط کاربری سه‌زبانه (فارسی/العربية/English) با سوئیچر زبان، چیدمان RTL/LTR،
+    ارقام و واحدهای بومی و ترجمهٔ کامل پیام‌ها، پاپ‌آپ‌ها و خروجی‌ها
   -->
 
 
@@ -69,7 +71,6 @@
 
     .app-shell {
       display: flex;
-      direction: rtl;
       width: 100%;
       height: 100%;
       min-height: 0;
@@ -86,20 +87,20 @@
       flex-direction: column;
       min-height: 0;
       background: var(--surface);
-      border-left: 1px solid var(--line);
+      border-inline-end: 1px solid var(--line);
       box-shadow: var(--shadow);
       z-index: 12;
-      transition: margin-right 0.25s ease, transform 0.25s ease;
+      transition: margin-inline-start 0.25s ease, transform 0.25s ease;
     }
 
     .app-shell.sidebar-collapsed .sidebar {
-      margin-right: calc(-1 * var(--sidebar-width));
+      margin-inline-start: calc(-1 * var(--sidebar-width));
     }
 
     .sidebar-toggle {
       position: absolute;
       top: 14px;
-      right: calc(var(--sidebar-width) + 10px);
+      inset-inline-start: calc(var(--sidebar-width) + 10px);
       z-index: 13;
       width: 34px;
       height: 34px;
@@ -112,11 +113,11 @@
       place-items: center;
       font-size: 14px;
       font-weight: 800;
-      transition: right 0.25s ease, background 0.15s ease;
+      transition: inset-inline-start 0.25s ease, background 0.15s ease;
     }
     .sidebar-toggle:hover { background: #fff; color: var(--primary); }
     .app-shell.sidebar-collapsed .sidebar-toggle {
-      right: 12px;
+      inset-inline-start: 12px;
     }
 
     .sidebar-header {
@@ -139,6 +140,24 @@
     }
     .brand-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.45; }
     .brand-subtitle { margin: 2px 0 0; color: rgba(255,255,255,0.82); font-size: 10px; }
+
+    /* v4.1: Language switcher */
+    .locale-switcher { display: flex; gap: 5px; margin-top: 10px; }
+    .locale-btn {
+      flex: 1 1 0;
+      min-height: 25px;
+      padding: 2px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #dbe7f5;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .locale-btn:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
+    .locale-btn.active { background: #ffffff; border-color: #ffffff; color: #0c2340; }
 
     /* Navigation Tabs (5 tabs) */
     .sidebar-tabs {
@@ -639,7 +658,7 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #fff;
-      text-align: right;
+      text-align: start;
       transition: 0.12s ease;
     }
     .search-item:hover { border-color: var(--primary); background: var(--primary-soft); }
@@ -715,7 +734,6 @@
       color: #475569;
       font-size: 10px;
       line-height: 1.65;
-      direction: rtl;
       pointer-events: none;
     }
 
@@ -826,7 +844,6 @@
       line-height: 1.65;
       pointer-events: none;
       display: none;
-      direction: rtl;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
     .elevation-tooltip.show { display: block; }
@@ -841,7 +858,7 @@
     .maplibregl-ctrl-attrib { direction: ltr; text-align: left; }
 
     /* Popups */
-    .popup-card { min-width: 215px; max-width: 325px; direction: rtl; color: #1e293b; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+    .popup-card { min-width: 215px; max-width: 325px; color: #1e293b; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
     .popup-badge {
       display: inline-block;
       margin-bottom: 5px;
@@ -858,7 +875,7 @@
     .popup-key { color: #64748b; font-weight: 700; }
     .popup-value { color: #1e293b; overflow-wrap: anywhere; max-height: 145px; overflow: auto; }
     .popup-value table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 3px; }
-    .popup-value td, .popup-value th { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: right; }
+    .popup-value td, .popup-value th { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: start; }
     .popup-value th { background: #f1f5f9; }
     .popup-empty { color: #94a3b8; font-size: 10px; }
     .popup-footer-actions { margin-top: 8px; padding-top: 7px; border-top: 1px solid #e2e8f0; display: flex; gap: 6px; }
@@ -959,9 +976,9 @@
         flex: 0 0 auto;
         width: 100%;
         height: 46vh;
-        border-left: 0;
+        border-inline-end: 0;
         border-top: 1px solid var(--line);
-        margin-right: 0 !important;
+        margin-inline-start: 0 !important;
       }
       .sidebar-toggle { display: none; }
       .sidebar-header { padding: 9px 13px; }
@@ -990,6 +1007,11 @@
             <h1 class="brand-title">سامانهٔ مهندسی نقشه KMZ و زیرساخت</h1>
             <p class="brand-subtitle">تیم مهندسی کارگاه بصره · تحلیل مسیر، حریم، ایستاژ و پروفیل ارتفاعی (v4)</p>
           </div>
+        </div>
+        <div class="locale-switcher" id="localeSwitcher" role="group" aria-label="Language / زبان / اللغة">
+          <button type="button" class="locale-btn active" data-locale="fa" aria-pressed="true">فارسی</button>
+          <button type="button" class="locale-btn" data-locale="ar" aria-pressed="false">العربية</button>
+          <button type="button" class="locale-btn" data-locale="en" aria-pressed="false">English</button>
         </div>
       </header>
 
@@ -1029,8 +1051,8 @@
           </section>
 
           <div class="info-note">
-            <strong>نکتهٔ کاربردی:</strong> با کلیک روی هر <strong>مسیر خطی (LineString)</strong> داخل فایل‌های KMZ/KML، می‌توانید مستقیماً از داخل پنجرهٔ مشخصات، <strong>پروفیل ارتفاعی</strong> آن مسیر را محاسبه کنید.
-            <br><strong>جدید در نسخهٔ ۴:</strong> با دکمهٔ «فهرست عوارض» هر لایه، عوارض فایل KMZ را مرور و تک‌تک مخفی/نمایش کنید؛ در پنجرهٔ مشخصات هر مسیر، <strong>جدول ایستاژ (CSV)</strong> و <strong>ایجاد حریم (Buffer)</strong> نیز در دسترس است و برای CAD خروجی <strong>DXF</strong> بگیرید.
+            <strong>نکتهٔ کاربردی:</strong> با کلیک روی هر مسیر خطی (LineString) داخل فایل‌های KMZ/KML، می‌توانید مستقیماً از داخل پنجرهٔ مشخصات، پروفیل ارتفاعی آن مسیر را محاسبه کنید.
+            <br><strong>جدید در نسخهٔ ۴:</strong> با دکمهٔ «فهرست عوارض» هر لایه، عوارض فایل KMZ را مرور و تک‌تک مخفی/نمایش کنید؛ در پنجرهٔ مشخصات هر مسیر، جدول ایستاژ (CSV) و ایجاد حریم (Buffer) نیز در دسترس است و برای CAD خروجی DXF بگیرید.
           </div>
         </div>
 
@@ -1336,6 +1358,505 @@
   <script type="module">
     import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.18.0/dist/maplibre-gl.mjs';
 
+const I18N_STRINGS = {
+  "<span>#</span><span>عرض (Lat)</span><span>طول (Lon)</span><span></span>": { ar: "<span>#</span><span>العرض (Lat)</span><span>الطول (Lon)</span><span></span>", en: "<span>#</span><span>Lat</span><span>Lon</span><span></span>" },
+  "آخرین ویرایش": { ar: "آخر تعديل", en: "Last edited" },
+  "آزیموت سر تا ته": { ar: "السمت من البداية إلى النهاية", en: "Overall azimuth" },
+  "ارتفاع": { ar: "الارتفاع", en: "Elevation" },
+  "ارتفاع نقطه": { ar: "ارتفاع النقطة", en: "Point elevation" },
+  "اطلاعات تکمیلی برای این عارضه ثبت نشده است.": { ar: "لا توجد بيانات إضافية مسجلة لهذا العنصر.", en: "No additional details recorded for this feature." },
+  "افزودن نقطهٔ جدید در وسط این ضلع": { ar: "إضافة نقطة جديدة في منتصف هذا الضلع", en: "Add a new vertex at the middle of this segment" },
+  "انتقال همهٔ عوارض این فایل به بخش ترسیم برای ویرایش و خروجی": { ar: "نقل جميع عناصر هذا الملف إلى قسم الرسم للتحرير والتصدير", en: "Copy all features of this file to the drawing tab for editing and export" },
+  "ایجاد حریم (Buffer) دور مسیر": { ar: "إنشاء حريم (Buffer) حول المسار", en: "Create buffer around route" },
+  "ایجاد دایرهٔ حریم دور نقطه": { ar: "إنشاء دائرة حريم حول النقطة", en: "Create protection circle around point" },
+  "این مرورگر از مکان‌یابی جغرافیایی پشتیبانی نمی‌کند.": { ar: "هذا المتصفح لا يدعم تحديد الموقع الجغرافي.", en: "This browser does not support geolocation." },
+  "این نوع هندسه برای ویرایش مستقیم پشتیبانی نمی‌شود.": { ar: "هذا النوع من الأشكال غير مدعوم للتحرير المباشر.", en: "This geometry type is not supported for direct editing." },
+  "بازرسی نقطه (DEM)": { ar: "فحص النقطة (DEM)", en: "Point inspection (DEM)" },
+  "برای تنظیم دقیق، این نقطه را بکشید | راست‌کلیک برای حذف": { ar: "اسحب هذه النقطة للضبط الدقيق | زر الفأرة الأيمن للحذف", en: "Drag this vertex to fine-tune | right-click to delete" },
+  "برای جابه‌جایی بکشید | راست‌کلیک برای حذف این رأس": { ar: "اسحب للتحريك | زر الفأرة الأيمن لحذف هذا الرأس", en: "Drag to move | right-click to delete this vertex" },
+  "برای جابه‌جایی نقطه روی نقشه بکشید": { ar: "اسحب النقطة لتحريكها على الخريطة", en: "Drag the point to move it on the map" },
+  "برای محاسبهٔ فاصله، آزیموت و پروفیل ارتفاعی، نقطهٔ دوم را ثبت کنید.": { ar: "سجّل النقطة الثانية لحساب المسافة والسمت والقطاع الارتفاعي.", en: "Click a second point to compute distance, azimuth and elevation profile." },
+  "برای محاسبهٔ مساحت، حداقل سه رأس لازم است.": { ar: "يلزم ثلاثة رؤوس على الأقل لحساب المساحة.", en: "At least three vertices are required to compute area." },
+  "برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.": { ar: "انقر على عناصر الخريطة لعرض المواصفات الفنية أو حساب القطاع الارتفاعي.", en: "Click map features to view technical details or compute an elevation profile." },
+  "برای مشاهدهٔ مشخصات فنی، ویرایش یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.": { ar: "انقر على عناصر الخريطة لعرض المواصفات الفنية أو تحريرها أو حساب القطاع الارتفاعي.", en: "Click map features to view details, edit them or compute an elevation profile." },
+  "بزرگ‌نمایی روی این عارضه": { ar: "تكبير على هذا العنصر", en: "Zoom to this feature" },
+  "بهره‌بردار / شرکت": { ar: "المشغّل / الشركة", en: "Operator / company" },
+  "تأسیسات نفتی / پالایشگاه": { ar: "منشآت نفطية / مصفاة", en: "Oil facility / refinery" },
+  "ترسیم لغو شد.": { ar: "تم إلغاء الرسم.", en: "Drawing cancelled." },
+  "ترسیم‌شده": { ar: "مرسوم", en: "Drawn" },
+  "تصویر ماهواره‌ای جهانی Esri فعال است. مناسب برای بررسی عوارض میدانی و تطبیق مسیرها.": { ar: "صور الأقمار الصناعية العالمية من Esri مفعّلة. مناسبة لفحص العناصر الميدانية ومطابقة المسارات.", en: "Esri World Imagery is active. Suitable for field feature review and route matching." },
+  "تعداد رأس": { ar: "عدد الرؤوس", en: "Vertex count" },
+  "تعداد مدار": { ar: "عدد الدوائر", en: "Circuit count" },
+  "تعداد کابل": { ar: "عدد الكابلات", en: "Cable count" },
+  "تمامی لایه‌های بارگذاری‌شده از نقشه حذف شدند.": { ar: "تمت إزالة جميع الطبقات المحمّلة من الخريطة.", en: "All loaded layers were removed from the map." },
+  "توضیحات": { ar: "الوصف", en: "Description" },
+  "حالت بازرسی نقطه فعال است: روی هر نقطه از نقشه کلیک کنید تا مختصات WGS84/UTM/DMS و ارتفاع آن نمایش داده شود.": { ar: "وضع فحص النقطة مفعّل: انقر على أي نقطة في الخريطة لعرض إحداثياتها WGS84/UTM/DMS وارتفاعها.", en: "Point inspection mode is active: click any point on the map to show its WGS84/UTM/DMS coordinates and elevation." },
+  "حذف": { ar: "حذف", en: "Delete" },
+  "حذف این نقطه": { ar: "حذف هذه النقطة", en: "Delete this vertex" },
+  "خارج محدوده UTM": { ar: "خارج نطاق UTM", en: "Outside UTM range" },
+  "خروجی AutoCAD با مختصات UTM (متر)": { ar: "تصدير AutoCAD بإحداثيات UTM (بالمتر)", en: "AutoCAD export with UTM coordinates (meters)" },
+  "خط": { ar: "خط", en: "Line" },
+  "خط ارتباطی / فیبر نوری": { ar: "خط اتصال / ألياف بصرية", en: "Communication line / fiber optic" },
+  "خط انتقال آب تحت فشار": { ar: "خط نقل مياه مضغوط", en: "Pressurized water pipeline" },
+  "خط انتقال نیرو": { ar: "خط نقل الكهرباء", en: "Power transmission line" },
+  "خط لوله انتقال آب": { ar: "خط أنابيب نقل المياه", en: "Water pipeline" },
+  "خط لوله صنعتی": { ar: "خط أنابيب صناعي", en: "Industrial pipeline" },
+  "خط لوله نفت / گاز": { ar: "خط أنابيب نفط / غاز", en: "Oil / gas pipeline" },
+  "خطا در ارتباط با سرویس ارتفاعی (DEM). اتصال اینترنت را بررسی کنید.": { ar: "خطأ في الاتصال بخدمة الارتفاعات (DEM). تحقق من اتصال الإنترنت.", en: "Error contacting the elevation service (DEM). Check your internet connection." },
+  "خطا در بارگذاری نقشهٔ انتخابی.": { ar: "خطأ في تحميل الخريطة المختارة.", en: "Failed to load the selected basemap." },
+  "خطا در تولید تصویر PNG:": { ar: "خطأ في إنشاء صورة PNG:", en: "PNG export error:" },
+  "خطا در تولید جدول ایستاژ. اتصال اینترنت را بررسی کنید.": { ar: "خطأ في إنشاء جدول المحطات. تحقق من اتصال الإنترنت.", en: "Error generating the station table. Check your internet connection." },
+  "در حال ترسیم محدوده": { ar: "جارٍ رسم المضلع", en: "Drawing polygon" },
+  "در حال دریافت موقعیت فعلی از GPS مرورگر…": { ar: "جارٍ استلام الموقع الحالي من GPS المتصفح…", en: "Getting current position from browser GPS…" },
+  "در حال دریافت یا خطا…": { ar: "جارٍ الاستلام أو خطأ…", en: "Fetching or error…" },
+  "در حال نمونه‌برداری و دریافت داده‌های ارتفاعی (DEM)...": { ar: "جارٍ أخذ العينات واستلام بيانات الارتفاع (DEM)...", en: "Sampling and fetching elevation data (DEM)..." },
+  "در حال پردازش و استخراج عوارض مکانی…": { ar: "جارٍ المعالجة واستخراج العناصر المكانية…", en: "Processing and extracting spatial features…" },
+  "درجه-دقیقه-ثانیه": { ar: "درجة-دقيقة-ثانية", en: "Degrees-minutes-seconds" },
+  "دریافت موقعیت با خطا مواجه شد.": { ar: "فشل استلام الموقع.", en: "Failed to get position." },
+  "دسترسی به موقعیت رد شد. در تنظیمات مرورگر (Permissions → Location) اجازه دسترسی را فعال کنید.": { ar: "تم رفض الوصول إلى الموقع. فعّل الإذن في إعدادات المتصفح (Permissions → Location).", en: "Location access was denied. Enable permission in browser settings (Permissions → Location)." },
+  "دکل برق فشار قوی": { ar: "برج كهرباء عالي الجهد", en: "High-voltage pylon" },
+  "دکل مخابراتی": { ar: "برج اتصالات", en: "Telecom tower" },
+  "رئوس شماره‌دار را بکشید، با کلیک روی «+» یا نقشه رأس جدید اضافه کنید و با راست‌کلیک یا دکمه «✕» رأس را حذف نمایید.": { ar: "اسحب الرؤوس المرقّمة، وأضف رأسًا جديدًا بالنقر على «+» أو على الخريطة، واحذف الرأس بزر الفأرة الأيمن أو زر «✕».", en: "Drag the numbered vertices, add a vertex by clicking “+” or the map, and delete a vertex with right-click or the “✕” button." },
+  "رنگ:": { ar: "اللون:", en: "Color:" },
+  "زمان ثبت": { ar: "وقت التسجيل", en: "Recorded at" },
+  "زمان دریافت موقعیت به پایان رسید. دوباره تلاش کنید.": { ar: "انتهت مهلة استلام الموقع. حاول مجددًا.", en: "Timed out getting position. Please try again." },
+  "زمینهٔ روشن و کم‌جزئیات فعال شد؛ مناسب وقتی لایه‌های KMZ شلوغ هستند.": { ar: "تم تفعيل الخلفية الفاتحة قليلة التفاصيل؛ مناسبة عند ازدحام طبقات KMZ.", en: "Light low-detail basemap is active; useful when KMZ layers are busy." },
+  "زیرساخت OpenInfraMap": { ar: "بنية OpenInfraMap التحتية", en: "OpenInfraMap infrastructure" },
+  "سازه مهندسی": { ar: "منشأ هندسي", en: "Engineering structure" },
+  "شعاع دایره را به متر وارد کنید (مثلاً شعاع حریم دکل، مخزن یا محوطهٔ تأسیسات). نتیجه به‌صورت محدودهٔ قابل ویرایش و خروجی KMZ/DXF ثبت می‌شود.": { ar: "أدخل نصف قطر الدائرة بالأمتار (مثل حريم البرج أو الخزان أو ساحة المنشآت). تُسجَّل النتيجة كمضلع قابل للتحرير والتصدير بصيغة KMZ/DXF.", en: "Enter the circle radius in meters (e.g. tower or tank protection radius). The result is stored as an editable polygon exportable as KMZ/DXF." },
+  "شفافیت:": { ar: "الشفافية:", en: "Opacity:" },
+  "طول جغرافیایی (Longitude)": { ar: "خط الطول (Longitude)", en: "Longitude" },
+  "طول کل مسیر": { ar: "الطول الكلي للمسار", en: "Total route length" },
+  "ظرفیت": { ar: "السعة", en: "Capacity" },
+  "عارضه": { ar: "عنصر", en: "Feature" },
+  "عارضه بدون نام": { ar: "عنصر بدون اسم", en: "Unnamed feature" },
+  "عارضه ترسیم‌شده": { ar: "عنصر مرسوم", en: "Drawn feature" },
+  "عارضه زیرساختی": { ar: "عنصر بنية تحتية", en: "Infrastructure feature" },
+  "عارضهٔ بدون نام": { ar: "عنصر بدون اسم", en: "Unnamed feature" },
+  "عارضهٔ ترسیم‌شده": { ar: "عنصر مرسوم", en: "Drawn feature" },
+  "عرض جغرافیایی (Latitude)": { ar: "دائرة العرض (Latitude)", en: "Latitude" },
+  "عوارض فایل‌های KMZ/KML و عوارض ترسیم‌شده اینجا قابل جستجو هستند.": { ar: "يمكن البحث هنا عن عناصر ملفات KMZ/KML والعناصر المرسومة.", en: "Features from KMZ/KML files and drawn features are searchable here." },
+  "فاصلهٔ حریم از محور مسیر را به متر وارد کنید؛ حریم در هر دو طرف مسیر با همین عرض ساخته می‌شود (مثل حریم خط لوله یا خط انتقال).": { ar: "أدخل مسافة الحريم من محور المسار بالأمتار؛ يُبنى الحريم على جانبي المسار بنفس العرض (مثل حريم خط الأنابيب أو خط النقل).", en: "Enter the setback distance from the route centerline in meters; the buffer is built on both sides of the route at that width (e.g. pipeline or transmission-line right-of-way)." },
+  "فاصلهٔ نهایی": { ar: "المسافة النهائية", en: "Final distance" },
+  "فاصلهٔ کل تا این نقطه": { ar: "المسافة الكلية حتى هذه النقطة", en: "Total distance to this point" },
+  "فرمت مختصات نامعتبر است. مثال صحیح: 30.5085, 47.7804": { ar: "صيغة الإحداثيات غير صالحة. المثال الصحيح: 30.5085, 47.7804", en: "Invalid coordinate format. Correct example: 30.5085, 47.7804" },
+  "فرکانس (Hz)": { ar: "التردد (Hz)", en: "Frequency (Hz)" },
+  "فعال": { ar: "مفعّل", en: "Active" },
+  "قطر لوله": { ar: "قطر الأنبوب", en: "Pipe diameter" },
+  "لطفاً مقادیر Zone، Easting و Northing را به‌درستی وارد کنید.": { ar: "يرجى إدخال قيم Zone وEasting وNorthing بشكل صحيح.", en: "Please enter the Zone, Easting and Northing values correctly." },
+  "ماده / سیال": { ar: "المادة / المائع", en: "Substance / fluid" },
+  "مجوز مکان‌یابی صادر نشده است. برای دریافت موقعیت روی دکمه بالا کلیک کنید.": { ar: "لم يُمنح إذن تحديد الموقع. انقر على الزر أعلاه للحصول على الموقع.", en: "Location permission not granted yet. Click the button above to get your position." },
+  "محدوده": { ar: "مضلع", en: "Polygon" },
+  "محدوده / پلیگون (حداقل ۳ رأس کلیک کنید و «ثبت عارضه» را بزنید)": { ar: "مضلع (انقر على ٣ رؤوس على الأقل ثم اضغط «تسجيل العنصر»)", en: "Polygon (click at least 3 vertices, then press “Register feature”)" },
+  "محیط": { ar: "المحيط", en: "Perimeter" },
+  "مختصات UTM": { ar: "إحداثيات UTM", en: "UTM coordinates" },
+  "مختصات WGS84": { ar: "إحداثيات WGS84", en: "WGS84 coordinates" },
+  "مختصات خارج از محدودهٔ استاندارد UTM است؛ خروجی DXF تولید نشد.": { ar: "الإحداثيات خارج نطاق UTM القياسي؛ لم يُنشَأ ملف DXF.", en: "Coordinates fall outside the standard UTM range; DXF export was not generated." },
+  "مخزن آب": { ar: "خزان مياه", en: "Water tank" },
+  "مخفی": { ar: "مخفي", en: "Hidden" },
+  "مخفی‌کردن این عارضه": { ar: "إخفاء هذا العنصر", en: "Hide this feature" },
+  "مرورگر یا کارت گرافیک، WebGL موردنیاز نقشه را در دسترس قرار نداده است.": { ar: "المتصفح أو كرت الرسوميات لا يتيح WebGL المطلوب للخريطة.", en: "The browser or graphics card does not provide the WebGL required by the map." },
+  "مرکز داده (Data Center)": { ar: "مركز بيانات (Data Center)", en: "Data center" },
+  "مساحت": { ar: "المساحة", en: "Area" },
+  "مساحت تقریبی محدوده": { ar: "المساحة التقريبية للمضلع", en: "Approximate polygon area" },
+  "مساحت نهایی": { ar: "المساحة النهائية", en: "Final area" },
+  "مسیر": { ar: "مسار", en: "Route" },
+  "مسیر انتخابی": { ar: "المسار المختار", en: "Selected route" },
+  "مسیر اندازه‌گیری‌شده": { ar: "المسار المقيس", en: "Measured route" },
+  "مسیر خطی (حداقل ۲ نقطه کلیک کنید و «ثبت عارضه» را بزنید)": { ar: "مسار خطي (انقر نقطتين على الأقل ثم اضغط «تسجيل العنصر»)", en: "Line route (click at least 2 points, then press “Register feature”)" },
+  "مشخصات و عملیات مهندسی": { ar: "المواصفات والعمليات الهندسية", en: "Details & engineering actions" },
+  "مقادیر UTM واردشده خارج از محدوده معتبر است.": { ar: "قيم UTM المُدخلة خارج النطاق الصالح.", en: "The entered UTM values are out of the valid range." },
+  "مقدار نامعتبر است؛ یک عدد مثبت به متر وارد کنید.": { ar: "قيمة غير صالحة؛ أدخل عددًا موجبًا بالأمتار.", en: "Invalid value; enter a positive number in meters." },
+  "منبع ارتفاع": { ar: "مصدر الارتفاع", en: "Elevation source" },
+  "منبع داده": { ar: "مصدر البيانات", en: "Data source" },
+  "موقعیت فعلاً قابل تشخیص نیست. سرویس GPS دستگاه را بررسی کنید.": { ar: "لا يمكن تحديد الموقع حاليًا. تحقق من خدمة GPS في الجهاز.", en: "Position cannot be determined right now. Check the device GPS service." },
+  "موقعیت نصب": { ar: "موقع التركيب", en: "Installation site" },
+  "مکان‌یابی فقط در بستر امن (HTTPS یا localhost) فعال است.": { ar: "تحديد الموقع يعمل فقط في سياق آمن (HTTPS أو localhost).", en: "Geolocation works only in a secure context (HTTPS or localhost)." },
+  "نام": { ar: "الاسم", en: "Name" },
+  "نام انگلیسی": { ar: "الاسم الإنجليزي", en: "English name" },
+  "نام عربی": { ar: "الاسم العربي", en: "Arabic name" },
+  "نام فارسی": { ar: "الاسم الفارسي", en: "Persian name" },
+  "نتیجهٔ اندازه‌گیری": { ar: "نتيجة القياس", en: "Measurement result" },
+  "نشانگر نارنجی را روی نقشه بکشید، روی مکان جدید کلیک کنید یا مختصات عددی را تغییر دهید، سپس «ذخیره تغییرات» را بزنید.": { ar: "اسحب العلامة البرتقالية على الخريطة، أو انقر على الموقع الجديد، أو عدّل الإحداثيات الرقمية، ثم اضغط «حفظ التغييرات».", en: "Drag the orange marker on the map, click a new location or edit the numeric coordinates, then press “Save changes”." },
+  "نقشهٔ توپوگرافی و عوارض طبیعی Esri فعال شد.": { ar: "تم تفعيل خريطة Esri الطبوغرافية والعناصر الطبيعية.", en: "Esri topographic basemap is active." },
+  "نقشهٔ خیابانی OpenStreetMap فعال شد؛ مناسب دید شهری و نام‌گذاری معابر.": { ar: "تم تفعيل خريطة شوارع OpenStreetMap؛ مناسبة للمشهد الحضري وأسماء الطرق.", en: "OpenStreetMap street map is active; good for urban context and road names." },
+  "نقشهٔ خیابانی و راه‌های ارتباطی Esri فعال شد.": { ar: "تم تفعيل خريطة الشوارع والطرق من Esri.", en: "Esri street and road map is active." },
+  "نقطه": { ar: "نقطة", en: "Point" },
+  "نقطه (با یک کلیک ثبت می‌شود)": { ar: "نقطة (تُسجَّل بنقرة واحدة)", en: "Point (registered with a single click)" },
+  "نقطهٔ شروع ثبت شد": { ar: "تم تسجيل نقطة البداية", en: "Start point registered" },
+  "نمایش این عارضه": { ar: "إظهار هذا العنصر", en: "Show this feature" },
+  "نمایش نام مسیرهای خطی روی نقشه": { ar: "إظهار أسماء المسارات الخطية على الخريطة", en: "Show names of line routes on the map" },
+  "نوع تأسیسات برق": { ar: "نوع المنشآت الكهربائية", en: "Power facility type" },
+  "نیروگاه برق": { ar: "محطة كهرباء", en: "Power plant" },
+  "نیروگاه برق (نقطه‌ای)": { ar: "محطة كهرباء (نقطية)", en: "Power plant (point)" },
+  "هندسهٔ این عارضه برای ایجاد حریم مناسب نیست.": { ar: "شكل هذا العنصر غير مناسب لإنشاء الحريم.", en: "This feature’s geometry is not suitable for buffering." },
+  "هنوز عارضه‌ای ترسیم نشده است.": { ar: "لم يُرسم أي عنصر بعد.", en: "No feature drawn yet." },
+  "هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.": { ar: "لم يُحمَّل أي ملف KMZ أو KML أو GeoJSON بعد.", en: "No KMZ, KML or GeoJSON file loaded yet." },
+  "هیچ عارضهٔ قابل انتقالی (نقطه/خط/محدوده) در این فایل نیست.": { ar: "لا توجد عناصر قابلة للنقل (نقطة/خط/مضلع) في هذا الملف.", en: "No transferable features (point/line/polygon) in this file." },
+  "هیچ عارضه‌ای با عبارت جستجو مطابقت نداشت.": { ar: "لا يوجد عنصر مطابق لعبارة البحث.", en: "No feature matched the search phrase." },
+  "ولتاژ (kV)": { ar: "الجهد (kV)", en: "Voltage (kV)" },
+  "ویرایش لغو شد و عارضه بدون تغییر باقی ماند.": { ar: "تم إلغاء التحرير وبقي العنصر دون تغيير.", en: "Editing cancelled; the feature was left unchanged." },
+  "پردازش فایل‌های قبلی هنوز تمام نشده است.": { ar: "لم تنتهِ معالجة الملفات السابقة بعد.", en: "Previous files are still being processed." },
+  "پست برق": { ar: "محطة كهرباء فرعية", en: "Substation" },
+  "پلیگون": { ar: "مضلع", en: "Polygon" },
+  "پوشه": { ar: "المجلد", en: "Folder" },
+  "پین موقت از روی نقشه حذف شد.": { ar: "تمت إزالة العلامة المؤقتة من الخريطة.", en: "The temporary pin was removed from the map." },
+  "چاه آب": { ar: "بئر مياه", en: "Water well" },
+  "چاه نفت / گاز": { ar: "بئر نفط / غاز", en: "Oil / gas well" },
+  "کتابخانه JSZip در دسترس نیست. می‌توانید از خروجی KML استفاده کنید.": { ar: "مكتبة JSZip غير متاحة. يمكنك استخدام تصدير KML.", en: "The JSZip library is unavailable. You can use KML export instead." },
+  "کد مرجع": { ar: "الرمز المرجعي", en: "Reference code" },
+  "کپی": { ar: "نسخ", en: "Copy" },
+  "کپی مختصات": { ar: "نسخ الإحداثيات", en: "Copy coordinates" },
+  "یکی از ابزارها را انتخاب کنید و نقاط را روی نقشه علامت بزنید.": { ar: "اختر أحد الأدوات وعلّم النقاط على الخريطة.", en: "Pick a tool and mark points on the map." },
+  "⌖ بزرگ‌نمایی": { ar: "⌖ تكبير", en: "⌖ Zoom" },
+  "⌖ نمایش": { ar: "⌖ عرض", en: "⌖ Show" },
+  "⎘ کپی برای ویرایش": { ar: "⎘ نسخ للتحرير", en: "⎘ Copy for editing" },
+  "⏳ در حال محاسبهٔ ایستاژ و ارتفاع…": { ar: "⏳ جارٍ حساب المحطات والارتفاع…", en: "⏳ Computing stations and elevation…" },
+  "✎ انتقال به بخش ویرایش (قابل خروجی KMZ)": { ar: "✎ نقل إلى قسم التحرير (قابل للتصدير KMZ)", en: "✎ Move to editing tab (KMZ-exportable)" },
+  "✎ در حال ویرایش": { ar: "✎ جارٍ التحرير", en: "✎ Editing" },
+  "✎ ویرایش": { ar: "✎ تحرير", en: "✎ Edit" },
+  "✎ ویرایش مختصات و مشخصات این عارضه": { ar: "✎ تحرير إحداثيات هذا العنصر ومواصفاته", en: "✎ Edit this feature’s coordinates and properties" },
+  "✓ ثبت عارضه": { ar: "✓ تسجيل العنصر", en: "✓ Register feature" },
+  "✓ ذخیره تغییرات": { ar: "✓ حفظ التغييرات", en: "✓ Save changes" },
+  "✓ کپی شد": { ar: "✓ تم النسخ", en: "✓ Copied" },
+  "🌳 فهرست عوارض": { ar: "🌳 قائمة العناصر", en: "🌳 Feature list" },
+  "🏷 برچسب خطوط": { ar: "🏷 وسوم الخطوط", en: "🏷 Line labels" },
+  "📈 محاسبهٔ پروفیل ارتفاعی این مسیر": { ar: "📈 حساب القطاع الارتفاعي لهذا المسار", en: "📈 Compute elevation profile for this route" },
+  "📈 پروفیل ارتفاعی": { ar: "📈 القطاع الارتفاعي", en: "📈 Elevation profile" },
+  "🛡 ایجاد حریم (Buffer) دور مسیر": { ar: "🛡 إنشاء حريم (Buffer) حول المسار", en: "🛡 Create buffer around route" },
+  "🛡 ایجاد دایرهٔ حریم دور نقطه": { ar: "🛡 إنشاء دائرة حريم حول النقطة", en: "🛡 Create protection circle around point" },
+  "🧭 خروجی جدول ایستاژ (CSV)": { ar: "🧭 تصدير جدول المحطات (CSV)", en: "🧭 Export station table (CSV)" },
+  "برق < ۱۰ kV / بدون داده": { ar: "كهرباء < ١٠ kV / بلا بيانات", en: "Power < 10 kV / no data" },
+  "KMZ, KML, GeoJSON · حداکثر ۵ لایه هم‌زمان · تا ۸۰ مگابایت": { ar: "KMZ, KML, GeoJSON · حتى ٥ طبقات في آن واحد · حتى ٨٠ ميغابايت", en: "KMZ, KML, GeoJSON · up to 5 layers at once · up to 80 MB" },
+  "OpenInfraMap · کلیک‌پذیر": { ar: "OpenInfraMap · قابلة للنقر", en: "OpenInfraMap · clickable" },
+  "انتخاب هوشمند (خودکار)": { ar: "اختيار ذكي (تلقائي)", en: "Smart (automatic)" },
+  "اندازه‌گیری و پروفیل ارتفاعی": { ar: "القياس والقطاع الارتفاعي", en: "Measurement & elevation profile" },
+  "انصراف": { ar: "إلغاء", en: "Cancel" },
+  "ایجاد حریم (Buffer)": { ar: "إنشاء حريم (Buffer)", en: "Create buffer" },
+  "بارگذاری فایل‌های مکانی": { ar: "تحميل الملفات المكانية", en: "Load spatial files" },
+  "بازگشت نقطه": { ar: "تراجع النقطة", en: "Undo point" },
+  "برای اتمام حالت فعال.": { ar: "لإنهاء الوضع النشط.", en: "to finish the active mode." },
+  "برای حذف آخرین نقطه و": { ar: "لحذف آخر نقطة و", en: "to delete the last point and" },
+  "برق ۱۰–۲۵ kV": { ar: "كهرباء ١٠–٢٥ kV", en: "Power 10–25 kV" },
+  "برق ۲۵–۵۲ kV": { ar: "كهرباء ٢٥–٥٢ kV", en: "Power 25–52 kV" },
+  "برق ۵۲–۱۳۲ kV": { ar: "كهرباء ٥٢–١٣٢ kV", en: "Power 52–132 kV" },
+  "برق ۱۳۲–۲۲۰ kV": { ar: "كهرباء ١٣٢–٢٢٠ kV", en: "Power 132–220 kV" },
+  "برق ۲۲۰–۳۱۰ kV": { ar: "كهرباء ٢٢٠–٣١٠ kV", en: "Power 220–310 kV" },
+  "برق ۳۱۰–۵۵۰ kV": { ar: "كهرباء ٣١٠–٥٥٠ kV", en: "Power 310–550 kV" },
+  "برق ≥ ۵۵۰ kV": { ar: "كهرباء ≥ ٥٥٠ kV", en: "Power ≥ 550 kV" },
+  "ترسیم عارضهٔ جدید روی نقشه": { ar: "رسم عنصر جديد على الخريطة", en: "Draw a new feature on the map" },
+  "ترسیم/KMZ": { ar: "الرسم/KMZ", en: "Draw/KMZ" },
+  "تصویر ماهواره‌ای Esri (World Imagery)": { ar: "صور الأقمار الصناعية Esri (World Imagery)", en: "Esri satellite imagery (World Imagery)" },
+  "تیم مهندسی کارگاه بصره · تحلیل مسیر، حریم، ایستاژ و پروفیل ارتفاعی (v4)": { ar: "فريق هندسة ورشة البصرة · تحليل المسارات والحريم والمحطات والقطاع الارتفاعي (v4)", en: "Basra Workshop Engineering Team · route, right-of-way, stationing & profile analysis (v4)" },
+  "جدول ایستاژ (CSV)": { ar: "جدول المحطات (CSV)", en: "Station table (CSV)" },
+  "جستجو در عوارض نقشه": { ar: "البحث في عناصر الخريطة", en: "Search map features" },
+  "حذف همه": { ar: "حذف الكل", en: "Remove all" },
+  "حذف پین": { ar: "حذف العلامة", en: "Remove pin" },
+  "خط انتقال آب": { ar: "خط نقل المياه", en: "Water transmission line" },
+  "خط لوله نفت خام": { ar: "خط أنابيب النفط الخام", en: "Crude oil pipeline" },
+  "خط لوله گاز/عمومی": { ar: "خط أنابيب غاز/عام", en: "Gas/general pipeline" },
+  "خطوط انتقال و تأسیسات آب": { ar: "خطوط النقل ومنشآت المياه", en: "Water lines & facilities" },
+  "خطوط فیبر نوری و دکل مخابرات": { ar: "خطوط الألياف البصرية وأبراج الاتصالات", en: "Fiber optic lines & telecom towers" },
+  "داده‌ها:": { ar: "البيانات:", en: "Data:" },
+  "در حال بررسی مجوز موقعیت مکانی...": { ar: "جارٍ التحقق من إذن تحديد الموقع...", en: "Checking location permission..." },
+  "در حال دریافت داده‌های ارتفاعی از مدل رقومی ارتفاع (DEM)...": { ar: "جارٍ استلام بيانات الارتفاع من النموذج الرقمي للارتفاعات (DEM)...", en: "Fetching elevation data from the digital elevation model (DEM)..." },
+  "در حال ویرایش عارضه": { ar: "جارٍ تحرير عنصر", en: "Editing feature" },
+  "درجه اعشاری / DMS": { ar: "درجات عشرية / DMS", en: "Decimal degrees / DMS" },
+  "راهنمای رنگ‌بندی خطوط انتقال ولتاژ و نفت/گاز": { ar: "دليل ألوان خطوط نقل الجهد والنفط/الغاز", en: "Color legend for voltage and oil/gas lines" },
+  "رفتن به مختصات (WGS84 / UTM)": { ar: "الانتقال إلى إحداثيات (WGS84 / UTM)", en: "Go to coordinates (WGS84 / UTM)" },
+  "زمینهٔ روشن کم‌جزئیات (Esri Light Gray)": { ar: "خلفية فاتحة قليلة التفاصيل (Esri Light Gray)", en: "Light low-detail basemap (Esri Light Gray)" },
+  "زیرساخت": { ar: "البنية التحتية", en: "Infrastructure" },
+  "سامانهٔ جامع مهندسی KMZ، ترسیم، پروفیل ارتفاعی و زیرساخت | OpenInfraMap (v4.1 - سه‌زبانه: فارسی / العربية / English)": { ar: "نظام هندسي شامل لملفات KMZ والرسم والقطاع الارتفاعي والبنية التحتية | OpenInfraMap (v4.1 - ثلاثي اللغة: فارسی / العربية / English)", en: "Comprehensive KMZ engineering, drawing, elevation profile & infrastructure suite | OpenInfraMap (v4.1 - trilingual: فارسی / العربية / English)" },
+  "سامانهٔ مهندسی نقشه KMZ و زیرساخت": { ar: "نظام هندسي لخرائط KMZ والبنية التحتية", en: "KMZ map & infrastructure engineering suite" },
+  "سایر خطوط لوله صنعتی": { ar: "خطوط أنابيب صناعية أخرى", en: "Other industrial pipelines" },
+  "سرویس جهانی Esri": { ar: "خدمة Esri العالمية", en: "Esri world service" },
+  "شبکه برق، دکل‌ها و پست‌ها": { ar: "شبكة الكهرباء والأبراج والمحطات الفرعية", en: "Power grid, towers & substations" },
+  "عوارض ترسیم‌شده و خروجی": { ar: "العناصر المرسومة والتصدير", en: "Drawn features & export" },
+  "فاصلهٔ حریم را به متر وارد کنید.": { ar: "أدخل مسافة الحريم بالأمتار.", en: "Enter the buffer distance in meters." },
+  "فایل‌ها را اینجا رها کنید یا انتخاب نمایید": { ar: "أفلِت الملفات هنا أو اخترها", en: "Drop files here or browse" },
+  "قابل تبدیل به KMZ/KML": { ar: "قابل للتحويل إلى KMZ/KML", en: "Convertible to KMZ/KML" },
+  "لایه‌ها": { ar: "الطبقات", en: "Layers" },
+  "لایه‌های زیرساختی": { ar: "الطبقات التحتية", en: "Infrastructure layers" },
+  "لغو": { ar: "إلغاء", en: "Cancel" },
+  "متر / مترمربع": { ar: "متر / متر مربع", en: "m / m²" },
+  "مختصات": { ar: "الإحداثيات", en: "Coordinates" },
+  "مختصات را وارد کنید تا نقطه روی نقشه علامت‌گذاری شود. (منطقه بصره در زون 38R / 39R است)": { ar: "أدخل الإحداثيات لوضع علامة على الخريطة. (منطقة البصرة ضمن النطاقين 38R / 39R)", en: "Enter coordinates to pin a point on the map. (The Basra region is in zones 38R / 39R)" },
+  "مسیر خطی (LineString)": { ar: "مسار خطي (LineString)", en: "Linear route (LineString)" },
+  "مهندسی": { ar: "الهندسة", en: "Engineering" },
+  "موقعیت فعلی کاربر (GPS)": { ar: "الموقع الحالي للمستخدم (GPS)", en: "Current user position (GPS)" },
+  "مکان‌یابی مرورگر": { ar: "تحديد موقع المتصفح", en: "Browser geolocation" },
+  "میانبرها: کلید": { ar: "الاختصارات: مفتاح", en: "Shortcuts: key" },
+  "نفت، گاز، پالایشگاه و چاه‌ها": { ar: "النفط والغاز والمصفاة والآبار", en: "Oil, gas, refineries & wells" },
+  "نقاط را بکشید یا مختصات را ویرایش کنید": { ar: "اسحب النقاط أو حرّر الإحداثيات", en: "Drag the vertices or edit the coordinates" },
+  "نقشهٔ توپوگرافی و عوارض (Esri Topographic)": { ar: "خريطة طبوغرافية بالعناصر (Esri Topographic)", en: "Topographic map (Esri Topographic)" },
+  "نقشهٔ خیابانی OpenStreetMap": { ar: "خريطة شوارع OpenStreetMap", en: "OpenStreetMap street map" },
+  "نقشهٔ خیابانی و راه‌ها (Esri Street Map)": { ar: "خريطة الشوارع والطرق (Esri Street Map)", en: "Street & road map (Esri Street Map)" },
+  "نقشهٔ زمینه (Base Map)": { ar: "خريطة الأساس (Base Map)", en: "Base map" },
+  "نمای بصره": { ar: "عرض البصرة", en: "Basra view" },
+  "نمای نقشه و خروجی تصویر": { ar: "عرض الخريطة وتصدير الصور", en: "Map view & image export" },
+  "نمای کل جهان": { ar: "عرض العالم كله", en: "Whole-world view" },
+  "نوع عارضه را انتخاب کنید، سپس روی نقشه کلیک کنید. برای مسیر حداقل ۲ نقطه و برای محدوده حداقل ۳ رأس ثبت کرده و «ثبت عارضه» را بزنید.": { ar: "اختر نوع العنصر ثم انقر على الخريطة. سجّل نقطتين على الأقل للمسار وثلاثة رؤوس للمضلع ثم اضغط «تسجيل العنصر».", en: "Pick a feature type, then click the map. Register at least 2 points for a route or 3 vertices for a polygon, then press “Register feature”." },
+  "نکتهٔ کاربردی:": { ar: "نصيحة عملية:", en: "Useful tip:" },
+  "جدید در نسخهٔ ۴:": { ar: "الجديد في الإصدار ٤:", en: "New in version 4:" },
+  "نیم‌کره جنوبی (S)": { ar: "النصف الجنوبي (S)", en: "Southern hemisphere (S)" },
+  "نیم‌کره شمالی (N)": { ar: "النصف الشمالي (N)", en: "Northern hemisphere (N)" },
+  "و": { ar: "و", en: "and" },
+  "واحد نمایش:": { ar: "وحدة العرض:", en: "Display unit:" },
+  "پاک‌کردن": { ar: "مسح", en: "Clear" },
+  "پاک‌کردن همه": { ar: "مسح الكل", en: "Clear all" },
+  "پایان": { ar: "إنهاء", en: "Finish" },
+  "پردازش محلی در مرورگر": { ar: "معالجة محلية في المتصفح", en: "Processed locally in your browser" },
+  "پروفیل ارتفاعی": { ar: "القطاع الارتفاعي", en: "Elevation profile" },
+  "پروفیل ارتفاعی (DEM)": { ar: "القطاع الارتفاعي (DEM)", en: "Elevation profile (DEM)" },
+  "پین موقت": { ar: "علامة مؤقتة", en: "Temporary pin" },
+  "ژئودتیک (WGS84)": { ar: "جيوديسي (WGS84)", en: "Geodetic (WGS84)" },
+  "کیلومتر / هکتار": { ar: "كيلومتر / هكتار", en: "km / ha" },
+  "۰ عارضه": { ar: "٠ عنصر", en: "0 features" },
+  "۱۰۰ متر": { ar: "١٠٠ متر", en: "100 m" },
+  "۱۵ متر": { ar: "١٥ متر", en: "15 m" },
+  "۲۰۰ متر": { ar: "٢٠٠ متر", en: "200 m" },
+  "۲۵ متر": { ar: "٢٥ متر", en: "25 m" },
+  "۵۰ متر": { ar: "٥٠ متر", en: "50 m" },
+  "↔ اندازه‌گیری فاصله": { ar: "↔ قياس المسافة", en: "↔ Measure distance" },
+  "⌖ حرکت به مختصات": { ar: "⌖ الانتقال إلى إحداثيات", en: "⌖ Go to coordinates" },
+  "⌖ نمایش محدودهٔ همهٔ لایه‌ها": { ar: "⌖ عرض نطاق جميع الطبقات", en: "⌖ Fit all layers" },
+  "▱ اندازه‌گیری مساحت": { ar: "▱ قياس المساحة", en: "▱ Measure area" },
+  "▱ محدوده": { ar: "▱ مضلع", en: "▱ Polygon" },
+  "◎ مکان‌یابی روی نقشه": { ar: "◎ تحديد الموقع على الخريطة", en: "◎ Locate on map" },
+  "⬇ خروجی KML": { ar: "⬇ تصدير KML", en: "⬇ Export KML" },
+  "⬇ خروجی KMZ": { ar: "⬇ تصدير KMZ", en: "⬇ Export KMZ" },
+  "〰 مسیر": { ar: "〰 مسار", en: "〰 Route" },
+  "📍 نقطه": { ar: "📍 نقطة", en: "📍 Point" },
+  "📷 ذخیره تصویر از نمای فعلی نقشه (PNG)": { ar: "📷 حفظ صورة للعرض الحالي للخريطة (PNG)", en: "📷 Save current map view as PNG" },
+  "🛡 ایجاد حریم": { ar: "🛡 إنشاء حريم", en: "🛡 Create buffer" },
+  "🛰 بازرسی ارتفاع نقطه": { ar: "🛰 فحص ارتفاع النقطة", en: "🛰 Point elevation inspector" },
+  "انتخاب فایل‌های مکانی": { ar: "اختيار الملفات المكانية", en: "Select spatial files" },
+  "انتخاب نقشهٔ زمینه": { ar: "اختيار خريطة الأساس", en: "Select base map" },
+  "بخش‌های سامانه": { ar: "أقسام النظام", en: "App sections" },
+  "تغییر وضعیت پنل کناری": { ar: "تبديل حالة اللوحة الجانبية", en: "Toggle sidebar" },
+  "فاصلهٔ حریم به متر": { ar: "مسافة الحريم بالأمتار", en: "Buffer distance in meters" },
+  "نقشه": { ar: "الخريطة", en: "Map" },
+  "نقشه تعاملی زیرساخت و فایل KMZ": { ar: "خريطة تفاعلية للبنية التحتية وملفات KMZ", en: "Interactive infrastructure & KMZ map" },
+  "نمودار پروفیل ارتفاعی": { ar: "مخطط القطاع الارتفاعي", en: "Elevation profile chart" },
+  "نیم‌کره UTM": { ar: "نصف الكرة UTM", en: "UTM hemisphere" },
+  "پنل مدیریت نقشه": { ar: "لوحة إدارة الخريطة", en: "Map control panel" },
+  "Zone (مثلاً 38)": { ar: "Zone (مثل 38)", en: "Zone (e.g. 38)" },
+  "توضیحات فنی یا یادداشت میدانی (اختیاری)...": { ar: "وصف فني أو ملاحظة ميدانية (اختياري)...", en: "Technical description or field note (optional)..." },
+  "جستجوی نام دکل، چاه، مسیر یا توضیحات...": { ar: "البحث عن برج أو بئر أو مسار أو وصف...", en: "Search tower, well, route or description..." },
+  "مثال: 30.5085, 47.7804 یا 30°30'30\"N 47°46'49\"E": { ar: "مثال: 30.5085, 47.7804 أو 30°30'30\"N 47°46'49\"E", en: "Example: 30.5085, 47.7804 or 30°30'30\"N 47°46'49\"E" },
+  "نام عارضه (مثلاً: ایستگاه پمپاژ ۱، خط لوله جدید)": { ar: "اسم العنصر (مثل: محطة ضخ ١، خط أنابيب جديد)", en: "Feature name (e.g. Pump Station 1, new pipeline)" },
+  "برای کپی مختصات کلیک کنید": { ar: "انقر لنسخ الإحداثيات", en: "Click to copy coordinates" },
+  "جمع‌کردن / بازکردن پنل": { ar: "طي / فتح اللوحة", en: "Collapse / expand panel" },
+  "رنگ عارضه": { ar: "لون العنصر", en: "Feature color" },
+  "فایل بارگذاری شد.": { ar: "تم تحميل الملفات.", en: "files loaded." },
+  "خطا": { ar: "خطأ", en: "Error" },
+  "متر": { ar: "متر", en: "m" },
+  "مسافت از مبدأ": { ar: "المسافة من نقطة البداية", en: "Distance from origin" },
+  "شیب مقطعی": { ar: "الميل المقطعي", en: "Cross slope" },
+  "نقطه ثبت شد:": { ar: "تم تسجيل النقطة:", en: "Point registered:" },
+  "٪": { ar: "٪", en: "%" },
+  "با کلیک روی هر مسیر خطی (LineString) داخل فایل‌های KMZ/KML، می‌توانید مستقیماً از داخل پنجرهٔ مشخصات، پروفیل ارتفاعی آن مسیر را محاسبه کنید.": { ar: "بالنقر على أي مسار خطي (LineString) داخل ملفات KMZ/KML، يمكنك مباشرةً من نافذة المواصفات حساب القطاع الارتفاعي لذلك المسار.", en: "By clicking any linear route (LineString) inside KMZ/KML files, you can compute its elevation profile directly from the properties window." },
+  "با دکمهٔ «فهرست عوارض» هر لایه، عوارض فایل KMZ را مرور و تک‌تک مخفی/نمایش کنید؛ در پنجرهٔ مشخصات هر مسیر، جدول ایستاژ (CSV) و ایجاد حریم (Buffer) نیز در دسترس است و برای CAD خروجی DXF بگیرید.": { ar: "بزر «قائمة العناصر» في كل طبقة، استعرض عناصر ملف KMZ وأخفِ/أظهر كل عنصر على حدة؛ وفي نافذة مواصفات كل مسار يتوفر جدول المحطات (CSV) وإنشاء الحريم (Buffer)، ويمكنك أخذ مخرج DXF لأجل CAD.", en: "With each layer’s “Feature list” button, browse the KMZ file’s features and hide/show them one by one; from each route’s properties window, the station table (CSV) and buffer creation are also available, and you can export DXF for CAD." },
+};
+
+const I18N_TEMPLATE_RULES = [
+  { re: /^خروجی DXF با زون UTM ([\s\S]+?) ساخته شد؛ توجه: برخی عوارض خارج از این زون هستند و دقت لبهٔ زون کاهش می‌یابد\.$/, ar: "تم إنشاء ملف DXF بالنطاق UTM $1؛ تنبيه: بعض العناصر خارج هذا النطاق وتقل الدقة عند حافة النطاق.", en: "DXF export built in UTM zone $1; note: some features fall outside this zone and edge accuracy is reduced." },
+  { re: /^فقط ([\s\S]+?) عارضهٔ اول نمایش داده می‌شود؛ برای یافتن بقیه از جستجوی عوارض در تب «مختصات» استفاده کنید\.$/, ar: "يُعرض أول $1 عنصر فقط؛ استخدم البحث في تب «الإحداثيات» لإيجاد البقية.", en: "Only the first $1 features are listed; use feature search in the Coordinates tab to find the rest." },
+  { re: /^عارضهٔ «([\s\S]+?)» با موفقیت ثبت شد\. می‌توانید عارضهٔ بعدی را ترسیم کنید یا خروجی KMZ بگیرید\.$/, ar: "تم تسجيل «$1» بنجاح. ارسم العنصر التالي أو صدّر ملف KMZ.", en: "Feature “$1” was registered successfully. Draw the next feature or export KMZ." },
+  { re: /^حریم «([\s\S]+?)» ساخته شد · مساحت: ([\s\S]+?) — قابل ویرایش و خروجی KMZ\/DXF در تب ترسیم\.$/, ar: "تم إنشاء حريم «$1» · المساحة: $2 — قابل للتحرير والتصدير KMZ/DXF في تب الرسم.", en: "Buffer “$1” created · area: $2 — editable and exportable as KMZ/DXF in the Draw tab." },
+  { re: /^انتقال ([\s\S]+?) عارضه از «([\s\S]+?)» به فهرست ترسیم برای ویرایش و خروجی KMZ\/DXF؟([\s\S]+?)$/, ar: "نقل $1 عنصرًا من «$2» إلى قائمة الرسم للتحرير والتصدير KMZ/DXF؟$3", en: "Transfer $1 features from “$2” to the drawing list for editing and KMZ/DXF export?$3" },
+  { re: /^حداکثر ([\s\S]+?) لایه هم‌زمان قابل بارگذاری است\. ابتدا یکی را حذف کنید\.$/, ar: "يمكن تحميل حتى $1 طبقات في آن واحد. احذف إحداها أولًا.", en: "Up to $1 layers can be loaded at once. Remove one first." },
+  { re: /^خروجی DXF \(مختصات UTM زون ([\s\S]+?)، واحد متر\) دانلود شد\.$/, ar: "تم تنزيل ملف DXF (إحداثيات UTM النطاق $1، بالمتر).", en: "DXF export (UTM zone $1, meters) downloaded." },
+  { re: /^([\s\S]+?) فایل با موفقیت بارگذاری و روی نقشه ترسیم شد\.$/, ar: "تم تحميل $1 ملفًا ورسمه على الخريطة بنجاح.", en: "$1 files loaded and rendered on the map successfully." },
+  { re: /^برای ثبت این نوع عارضه حداقل ([\s\S]+?) نقطه لازم است\.$/, ar: "يلزم $1 نقاط على الأقل لتسجيل هذا النوع من العناصر.", en: "At least $1 points are required for this feature type." },
+  { re: /^جدول ایستاژ با ([\s\S]+?) ایستگاه و طول کل ([\s\S]+?) دانلود شد\.$/, ar: "تم تنزيل جدول المحطات بواقع $1 محطة وطول كلي $2.", en: "Station table with $1 stations and total length $2 was downloaded." },
+  { re: /^حریم خطی با عرض ([\s\S]+?) متر در هر طرف محور \(پایه: ([\s\S]+?)\)$/, ar: "حريم خطي بعرض $1 متر على كل جانب من المحور (الأساس: $2)", en: "Linear buffer $1 m on each side of the centerline (base: $2)" },
+  { re: /^\(([\s\S]+?) فایل به‌دلیل تکمیل ظرفیت نادیده گرفته شد\)$/, ar: "(تم تجاهل $1 ملفًا لاكتمال السعة)", en: "($1 files skipped — layer limit reached)" },
+  { re: /^تغییرات عارضهٔ «([\s\S]+?)» با موفقیت ذخیره شد\.$/, ar: "تم حفظ تغييرات «$1» بنجاح.", en: "Changes to “$1” were saved successfully." },
+  { re: /^([\s\S]+?) عارضه از «([\s\S]+?)» به بخش ترسیم منتقل شد\.$/, ar: "تم نقل $1 عنصرًا من «$2» إلى قسم الرسم.", en: "$1 features copied from “$2” to the drawing tab." },
+  { re: /^دایرهٔ حریم با شعاع ([\s\S]+?) متر \(پایه: ([\s\S]+?)\)$/, ar: "دائرة حريم نصف قطرها $1 متر (الأساس: $2)", en: "Protection circle with radius $1 m (base: $2)" },
+  { re: /^([\s\S]+?) نقطه · آخرین قطعه: ([\s\S]+?) · آزیموت: ([\s\S]+?)°$/, ar: "$1 نقاط · آخر ضلع: $2 · السمت: $3°", en: "$1 points · last segment: $2 · azimuth: $3°" },
+  { re: /^دقت تقریبی: ([\s\S]+?) متر · WGS84: ([\s\S]+?), ([\s\S]+?)([\s\S]+?)$/, ar: "الدقة التقريبية: $1 متر · WGS84: $2, $3$4", en: "Approx. accuracy: $1 m · WGS84: $2, $3$4" },
+  { re: /^پردازش فایل «([\s\S]+?)» ناموفق بود\.$/, ar: "فشلت معالجة «$1».", en: "Failed to process “$1”." },
+  { re: /^ارتفاع از سطح دریا: ([\s\S]+?) متر$/, ar: "الارتفاع عن مستوى سطح البحر: $1 متر", en: "Elevation above sea level: $1 m" },
+  { re: /^👁 نمایش ([\s\S]+?) عارضهٔ مخفی‌شده$/, ar: "👁 إظهار $1 عنصرًا مخفيًا", en: "👁 Show $1 hidden features" },
+  { re: /^فایل «([\s\S]+?)» از نقشه حذف شد\.$/, ar: "تمت إزالة «$1» من الخريطة.", en: "“$1” was removed from the map." },
+  { re: /^در حال ویرایش عارضه · ([\s\S]+?)$/, ar: "جارٍ تحرير عنصر · $1", en: "Editing feature · $1" },
+  { re: /^حالت ترسیم ([\s\S]+?) فعال است\.$/, ar: "وضع رسم $1 مفعّل.", en: "$1 drawing mode is active." },
+  { re: /^حداقل ([\s\S]+?) نقطه لازم است\.$/, ar: "يلزم $1 نقاط على الأقل.", en: "At least $1 points are required." },
+  { re: /^مساحت کل محدوده‌ها: ([\s\S]+?)$/, ar: "المساحة الكلية للمضلعات: $1", en: "Total polygon area: $1" },
+  { re: /^([\s\S]+?) رأس · مساحت جدید: ([\s\S]+?)$/, ar: "$1 رؤوس · المساحة الجديدة: $2", en: "$1 vertices · new area: $2" },
+  { re: /^([\s\S]+?) رأس · طول جدید: ([\s\S]+?)$/, ar: "$1 رؤوس · الطول الجديد: $2", en: "$1 vertices · new length: $2" },
+  { re: /^\(فقط ([\s\S]+?) عارضهٔ اول\)$/, ar: "(أول $1 عنصر فقط)", en: "(first $1 features only)" },
+  { re: /^محدوده · مساحت: ([\s\S]+?)$/, ar: "مضلع · المساحة: $1", en: "Polygon · area: $1" },
+  { re: /^مسیر خطی · طول: ([\s\S]+?)$/, ar: "مسار خطي · الطول: $1", en: "Line route · length: $1" },
+  { re: /^عارضهٔ واردشده ([\s\S]+?)$/, ar: "عنصر مستورد $1", en: "Imported feature $1" },
+  { re: /^مختصات جدید: ([\s\S]+?), ([\s\S]+?)$/, ar: "الإحداثيات الجديدة: $1, $2", en: "New coordinates: $1, $2" },
+  { re: /^حداکثر شیب: ([\s\S]+?)٪$/, ar: "أقصى ميل: $1٪", en: "Max slope: $1%" },
+  { re: /^طول کل خطوط: ([\s\S]+?)$/, ar: "الطول الكلي للخطوط: $1", en: "Total line length: $1" },
+  { re: /^محیط: ([\s\S]+?) · ([\s\S]+?) رأس$/, ar: "المحيط: $1 · $2 رؤوس", en: "Perimeter: $1 · $2 vertices" },
+  { re: /^([\s\S]+?) کیلومترمربع$/, ar: "$1 كيلومتر مربع", en: "$1 km²" },
+  { re: /^حریم ([\s\S]+?) — ([\s\S]+?) متر$/, ar: "حريم $1 — $2 متر", en: "Buffer $1 — $2 m" },
+  { re: /^لایهٔ شماره ([\s\S]+?)$/, ar: "الطبقة رقم $1", en: "Layer #$1" },
+  { re: /^✎ ویرایش: ([\s\S]+?)$/, ar: "✎ تحرير: $1", en: "✎ Edit: $1" },
+  { re: /^([\s\S]+?) · ([\s\S]+?) عارضه$/, ar: "$1 · $2 عنصر", en: "$1 · $2 features" },
+  { re: /^حداکثر: ([\s\S]+?)m$/, ar: "الأقصى: $1 م", en: "Max: $1 m" },
+  { re: /^نقطه · ([\s\S]+?), ([\s\S]+?)$/, ar: "نقطة · $1, $2", en: "Point · $1, $2" },
+  { re: /^([\s\S]+?) کیلوولت$/, ar: "$1 كيلوفولت", en: "$1 kV" },
+  { re: /^([\s\S]+?) کیلومتر$/, ar: "$1 كيلومتر", en: "$1 km" },
+  { re: /^([\s\S]+?) کیلومتر$/, ar: "$1 كيلومتر", en: "$1 km" },
+  { re: /^([\s\S]+?) مترمربع$/, ar: "$1 متر مربع", en: "$1 m²" },
+  { re: /^حداقل: ([\s\S]+?)m$/, ar: "الأدنى: $1 م", en: "Min: $1 m" },
+  { re: /^صعود: \+([\s\S]+?)m$/, ar: "صعود: +$1 م", en: "Ascent: +$1 m" },
+  { re: /^نزول: -([\s\S]+?)m$/, ar: "هبوط: -$1 م", en: "Descent: -$1 m" },
+  { re: /^عارضهٔ ([\s\S]+?)$/, ar: "عنصر $1", en: "Feature $1" },
+  { re: /^مساحت: ([\s\S]+?)$/, ar: "المساحة: $1", en: "Area: $1" },
+  { re: /^([\s\S]+?) هکتار$/, ar: "$1 هكتار", en: "$1 ha" },
+  { re: /^([\s\S]+?) هکتار$/, ar: "$1 هكتار", en: "$1 ha" },
+  { re: /^([\s\S]+?) عارضه$/, ar: "$1 عنصر", en: "$1 features" },
+  { re: /^([\s\S]+?) عارضه$/, ar: "$1 عنصر", en: "$1 features" },
+  { re: /^([\s\S]+?) بایت$/, ar: "$1 بايت", en: "$1 bytes" },
+  { re: /^خطا: ([\s\S]+?)$/, ar: "خطأ: $1", en: "Error: $1" },
+  { re: /^طول: ([\s\S]+?)$/, ar: "الطول: $1", en: "Length: $1" },
+  { re: /^طول: ([\s\S]+?)$/, ar: "الطول: $1", en: "Length: $1" },
+  { re: /^([\s\S]+?) متر$/, ar: "$1 متر", en: "$1 m" },
+  { re: /^([\s\S]+?) متر$/, ar: "$1 متر", en: "$1 m" },
+];
+
+    // =========================================================================
+    // v4.1: MULTILINGUAL UI ENGINE (فارسی / العربية / English)
+    // msgid = the original Persian source string; t() resolves ar/en at render
+    // time; translateNode re-translates the static DOM on locale switch.
+    // =========================================================================
+    const I18N_STORAGE_KEY = 'kmz-tool-locale-v4';
+    const I18N_LOCALE_META = {
+      fa: { dir: 'rtl' },
+      ar: { dir: 'rtl' },
+      en: { dir: 'ltr' }
+    };
+    let currentLocale = (() => {
+      try {
+        const stored = localStorage.getItem(I18N_STORAGE_KEY);
+        return I18N_LOCALE_META[stored] ? stored : 'fa';
+      } catch (err) { return 'fa'; }
+    })();
+
+    // round-trip index: any-locale text -> { fa, ar, en } entry
+    const I18N_LOOKUP = {};
+    for (const [faSource, translations] of Object.entries(I18N_STRINGS)) {
+      const entry = { fa: faSource, ar: translations.ar, en: translations.en };
+      I18N_LOOKUP[faSource] = entry;
+      if (translations.ar && translations.ar !== faSource) I18N_LOOKUP[translations.ar] = entry;
+      if (translations.en && translations.en !== faSource) I18N_LOOKUP[translations.en] = entry;
+    }
+
+    function t(source) {
+      if (typeof source !== 'string' || !source) return source;
+      const lead = (source.match(/^\s+/) || [''])[0];
+      const trail = (source.match(/\s+$/) || [''])[0];
+      const core = source.trim().replace(/\s+/g, ' ');
+      if (!core) return source;
+      const entry = I18N_LOOKUP[core];
+      if (entry) return lead + (entry[currentLocale] || entry.fa) + trail;
+      // template rules: fa is the source language — only ar/en have replacements
+      if (currentLocale !== 'fa') {
+        for (const rule of I18N_TEMPLATE_RULES) {
+          const target = rule[currentLocale];
+          if (target === undefined) continue;
+          if (rule.re.test(core)) return lead + core.replace(rule.re, target) + trail;
+        }
+      }
+      return source;
+    }
+
+    function translateNode(root) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      for (const node of textNodes) {
+        const raw = node.nodeValue;
+        if (!raw) continue;
+        const core = raw.replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const entry = I18N_LOOKUP[core];
+        if (!entry) continue;
+        const target = entry[currentLocale] || entry.fa;
+        if (target === core) continue;
+        const lead = (raw.match(/^\s*/) || [''])[0];
+        const trail = (raw.match(/\s*$/) || [''])[0];
+        node.nodeValue = lead + target + trail;
+      }
+      if (typeof root.querySelectorAll === 'function') {
+        root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
+          for (const attr of ['placeholder', 'title', 'aria-label']) {
+            const raw = el.getAttribute(attr);
+            if (!raw) continue;
+            const core = raw.replace(/\s+/g, ' ').trim();
+            const entry = I18N_LOOKUP[core];
+            if (!entry) continue;
+            const target = entry[currentLocale] || entry.fa;
+            if (target !== core) el.setAttribute(attr, target);
+          }
+        });
+      }
+    }
+
+    function applyLocale(locale) {
+      if (!I18N_LOCALE_META[locale]) locale = 'fa';
+      currentLocale = locale;
+      try { localStorage.setItem(I18N_STORAGE_KEY, locale); } catch (err) { /* storage unavailable */ }
+      document.documentElement.lang = locale;
+      document.documentElement.dir = I18N_LOCALE_META[locale].dir;
+      document.querySelectorAll('#localeSwitcher .locale-btn').forEach(btn => {
+        const active = btn.dataset.locale === locale;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      translateNode(document);
+    }
+
+    function rerenderDynamicWidgets() {
+      // بازسازی اجزای داینامیک پس از تغییر زبان تا رشته‌های پویا هم به‌روز شوند
+      try { refreshDrawingControls(); } catch (err) { /* not ready yet */ }
+      try { renderDrawnFeaturesList(); } catch (err) { /* not ready yet */ }
+      try { renderKmzFileCards(); } catch (err) { /* not ready yet */ }
+      try { refreshFeatureSearchList(); } catch (err) { /* not ready yet */ }
+      try { updateMeasurementReadout(true); } catch (err) { /* not ready yet */ }
+      try { if (currentElevationProfile?.stats) renderElevationStats(currentElevationProfile.stats); } catch (err) { /* not ready yet */ }
+      try { updateMapCursorMode(); } catch (err) { /* not ready yet */ }
+    }
+
+    function initI18n() {
+      const switcher = document.getElementById('localeSwitcher');
+      if (switcher) {
+        switcher.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-locale]');
+          if (!btn || btn.dataset.locale === currentLocale) return;
+          applyLocale(btn.dataset.locale);
+          rerenderDynamicWidgets();
+        });
+      }
+      applyLocale(currentLocale);
+    }
+
+    function i18nLocaleTag() {
+      return currentLocale === 'ar' ? 'ar-IQ' : currentLocale === 'en' ? 'en-GB' : 'fa-IR';
+    }
+
+    // v4.1: locale-aware unit words
+    const I18N_UNITS = {
+      fa: { m: 'متر', km: 'کیلومتر', m2: 'مترمربع', km2: 'کیلومترمربع', ha: 'هکتار', bytes: 'بایت' },
+      ar: { m: 'متر', km: 'كيلومتر', m2: 'متر مربع', km2: 'كيلومتر مربع', ha: 'هكتار', bytes: 'بايت' },
+      en: { m: 'm', km: 'km', m2: 'm²', km2: 'km²', ha: 'ha', bytes: 'bytes' }
+    };
+    function i18nUnitWord() {
+      const table = I18N_UNITS[currentLocale] || I18N_UNITS.fa;
+      return key => table[key] || I18N_UNITS.fa[key] || key;
+    }
+
+
+
     const MAX_FILE_BYTES = 80 * 1024 * 1024;
     const MAX_UNCOMPRESSED_BYTES = 300 * 1024 * 1024;
     const MAX_KML_CHARS = 50 * 1024 * 1024;
@@ -1531,7 +2052,7 @@
 
     function formatBytes(bytes) {
       if (!Number.isFinite(bytes) || bytes < 0) return '—';
-      if (bytes < 1024) return `${bytes} بایت`;
+      if (bytes < 1024) return `${bytes} ${i18nUnitWord()('bytes')}`;
       const units = ['KB', 'MB', 'GB'];
       let value = bytes / 1024;
       let unit = units[0];
@@ -1543,7 +2064,10 @@
     }
 
     function toPersianDigits(value) {
-      return String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+      // v4.1: locale-aware digits (fa: ۰-۹، ar: ٠-٩، en: 0-9)
+      const digitTables = { fa: '۰۱۲۳۴۵۶۷۸۹', ar: '٠١٢٣٤٥٦٧٨٩', en: '0123456789' };
+      const table = digitTables[currentLocale] || digitTables.fa;
+      return String(value).replace(/[0-9]/g, digit => table[Number(digit)]);
     }
 
     function escapeXml(str) {
@@ -1576,7 +2100,7 @@
         area.remove();
       }
       if (feedbackElement) {
-        feedbackElement.textContent = '✓ کپی شد';
+        feedbackElement.textContent = t('✓ کپی شد');
         setTimeout(() => { feedbackElement.textContent = originalText; }, 1600);
       }
     }
@@ -1785,22 +2309,22 @@
           const [lon, lat] = geometry.coordinates;
           if (!Number.isFinite(lon) || !Number.isFinite(lat)) return list;
           const utm = latLonToUtm(lat, lon);
-          list.push({ label: 'مختصات WGS84', value: `${lat.toFixed(6)}, ${lon.toFixed(6)}` });
-          if (utm) list.push({ label: 'مختصات UTM', value: `${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` });
-          list.push({ label: 'درجه-دقیقه-ثانیه', value: `${formatDms(lat, true)} ${formatDms(lon, false)}` });
+          list.push({ label: t('مختصات WGS84'), value: `${lat.toFixed(6)}, ${lon.toFixed(6)}` });
+          if (utm) list.push({ label: t('مختصات UTM'), value: `${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` });
+          list.push({ label: t('درجه-دقیقه-ثانیه'), value: `${formatDms(lat, true)} ${formatDms(lon, false)}` });
         } else if (geometry.type === 'LineString') {
-          list.push({ label: 'طول کل مسیر', value: formatMeasuredDistance(calculatePathLength(geometry.coordinates)) });
-          list.push({ label: 'تعداد رأس', value: toPersianDigits(geometry.coordinates.length) });
+          list.push({ label: t('طول کل مسیر'), value: formatMeasuredDistance(calculatePathLength(geometry.coordinates)) });
+          list.push({ label: t('تعداد رأس'), value: toPersianDigits(geometry.coordinates.length) });
           if (geometry.coordinates.length >= 2) {
             const start = geometry.coordinates[0];
             const end = geometry.coordinates[geometry.coordinates.length - 1];
-            list.push({ label: 'آزیموت سر تا ته', value: `${toPersianDigits(calculateBearing(start, end).toFixed(1))}°` });
+            list.push({ label: t('آزیموت سر تا ته'), value: `${toPersianDigits(calculateBearing(start, end).toFixed(1))}°` });
           }
         } else if (geometry.type === 'Polygon') {
           const ring = geometry.coordinates[0] || [];
           if (ring.length >= 4) {
-            list.push({ label: 'مساحت', value: formatMeasuredArea(calculateSphericalArea(ring.slice(0, -1))) });
-            list.push({ label: 'محیط', value: formatMeasuredDistance(calculatePathLength(ring, true)) });
+            list.push({ label: t('مساحت'), value: formatMeasuredArea(calculateSphericalArea(ring.slice(0, -1))) });
+            list.push({ label: t('محیط'), value: formatMeasuredDistance(calculatePathLength(ring, true)) });
           }
         }
       } catch (err) {
@@ -1974,7 +2498,7 @@
       const utm = latLonToUtm(lat, lng);
       elements.cursorUTM.textContent = utm
         ? `${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N`
-        : 'خارج محدوده UTM';
+        : t('خارج محدوده UTM');
       elements.cursorZoom.textContent = `Z: ${map.getZoom().toFixed(1)}`;
     }
 
@@ -2026,7 +2550,7 @@
     map.on('error', event => {
       const message = event?.error?.message || '';
       if (/WebGL|webgl/i.test(message)) {
-        setStatus('مرورگر یا کارت گرافیک، WebGL موردنیاز نقشه را در دسترس قرار نداده است.', 'error');
+        setStatus(t('مرورگر یا کارت گرافیک، WebGL موردنیاز نقشه را در دسترس قرار نداده است.'), 'error');
       }
     });
 
@@ -2089,7 +2613,7 @@
             const props = stored ? stored.properties : (clicked.properties || {});
             const popup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
               .setLngLat(event.lngLat);
-            popup.setDOMContent(createPopupContent(props, 'عارضهٔ ترسیم‌شده', geom, { isDrawn: true, popup }));
+            popup.setDOMContent(createPopupContent(props, t('عارضهٔ ترسیم‌شده'), geom, { isDrawn: true, popup }));
             popup.addTo(map);
           });
           map.on('mouseenter', layerId, () => { if (!isInteractiveModeActive()) map.getCanvas().style.cursor = 'pointer'; });
@@ -2204,13 +2728,13 @@
     function getEditLiveMetricText() {
       if (editDraftType === 'Point' && editDraftCoords.length === 1) {
         const [lng, lat] = editDraftCoords[0];
-        return `مختصات جدید: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        return t(`مختصات جدید: ${lat.toFixed(6)}, ${lng.toFixed(6)}`);
       }
       if (editDraftType === 'LineString' && editDraftCoords.length >= 2) {
-        return `${toPersianDigits(editDraftCoords.length)} رأس · طول جدید: ${formatMeasuredDistance(calculatePathLength(editDraftCoords))}`;
+        return t(`${toPersianDigits(editDraftCoords.length)} رأس · طول جدید: ${formatMeasuredDistance(calculatePathLength(editDraftCoords))}`);
       }
       if (editDraftType === 'Polygon' && editDraftCoords.length >= 3) {
-        return `${toPersianDigits(editDraftCoords.length)} رأس · مساحت جدید: ${formatMeasuredArea(calculateSphericalArea(editDraftCoords))}`;
+        return t(`${toPersianDigits(editDraftCoords.length)} رأس · مساحت جدید: ${formatMeasuredArea(calculateSphericalArea(editDraftCoords))}`);
       }
       return '';
     }
@@ -2244,7 +2768,7 @@
       src.setData({ type: 'FeatureCollection', features });
       const liveText = getEditLiveMetricText();
       if (liveText) {
-        elements.mapTopNote.textContent = `در حال ویرایش عارضه · ${liveText}`;
+        elements.mapTopNote.textContent = t(`در حال ویرایش عارضه · ${liveText}`);
       }
     }
 
@@ -2258,7 +2782,7 @@
 
       const header = document.createElement('div');
       header.className = 'edit-coords-header';
-      header.innerHTML = '<span>#</span><span>عرض (Lat)</span><span>طول (Lon)</span><span></span>';
+      header.innerHTML = t('<span>#</span><span>عرض (Lat)</span><span>طول (Lon)</span><span></span>');
       editCoordsBox.appendChild(header);
 
       const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
@@ -2275,14 +2799,14 @@
         latInput.type = 'number';
         latInput.step = 'any';
         latInput.className = 'vertex-input';
-        latInput.title = 'عرض جغرافیایی (Latitude)';
+        latInput.title = t('عرض جغرافیایی (Latitude)');
         latInput.value = coord[1].toFixed(6);
 
         const lonInput = document.createElement('input');
         lonInput.type = 'number';
         lonInput.step = 'any';
         lonInput.className = 'vertex-input';
-        lonInput.title = 'طول جغرافیایی (Longitude)';
+        lonInput.title = t('طول جغرافیایی (Longitude)');
         lonInput.value = coord[0].toFixed(6);
 
         const applyNumericChange = () => {
@@ -2302,7 +2826,7 @@
         delBtn.type = 'button';
         delBtn.className = 'vertex-del-btn';
         delBtn.textContent = '✕';
-        delBtn.title = 'حذف این نقطه';
+        delBtn.title = t('حذف این نقطه');
         delBtn.disabled = editDraftCoords.length <= minPts;
         delBtn.addEventListener('click', () => {
           if (editDraftCoords.length <= minPts) return;
@@ -2329,8 +2853,8 @@
         el.className = 'edit-vertex-marker';
         el.textContent = editDraftType === 'Point' ? '⌖' : toPersianDigits(idx + 1);
         el.title = editDraftType === 'Point'
-          ? 'برای جابه‌جایی نقطه روی نقشه بکشید'
-          : 'برای جابه‌جایی بکشید | راست‌کلیک برای حذف این رأس';
+          ? t('برای جابه‌جایی نقطه روی نقشه بکشید')
+          : t('برای جابه‌جایی بکشید | راست‌کلیک برای حذف این رأس');
 
         el.addEventListener('click', e => e.stopPropagation());
         el.addEventListener('contextmenu', e => {
@@ -2377,7 +2901,7 @@
           const midEl = document.createElement('div');
           midEl.className = 'edit-midpoint-marker';
           midEl.textContent = '+';
-          midEl.title = 'افزودن نقطهٔ جدید در وسط این ضلع';
+          midEl.title = t('افزودن نقطهٔ جدید در وسط این ضلع');
           midEl.addEventListener('click', e => {
             e.stopPropagation();
             pushEditUndo();
@@ -2434,12 +2958,12 @@
       elements.drawFeatureColor.value = target.properties?.color || '#e11d48';
 
       editFeatureBanner.classList.add('show');
-      editBannerLabel.textContent = `✎ ویرایش: ${target.properties?.name || 'عارضه'}`;
-      elements.finishDrawBtn.textContent = '✓ ذخیره تغییرات';
+      editBannerLabel.textContent = t(`✎ ویرایش: ${target.properties?.name || t('عارضه')}`);
+      elements.finishDrawBtn.textContent = t('✓ ذخیره تغییرات');
 
       elements.drawStatusHelp.textContent = editDraftType === 'Point'
-        ? 'نشانگر نارنجی را روی نقشه بکشید، روی مکان جدید کلیک کنید یا مختصات عددی را تغییر دهید، سپس «ذخیره تغییرات» را بزنید.'
-        : 'رئوس شماره‌دار را بکشید، با کلیک روی «+» یا نقشه رأس جدید اضافه کنید و با راست‌کلیک یا دکمه «✕» رأس را حذف نمایید.';
+        ? t('نشانگر نارنجی را روی نقشه بکشید، روی مکان جدید کلیک کنید یا مختصات عددی را تغییر دهید، سپس «ذخیره تغییرات» را بزنید.')
+        : t('رئوس شماره‌دار را بکشید، با کلیک روی «+» یا نقشه رأس جدید اضافه کنید و با راست‌کلیک یا دکمه «✕» رأس را حذف نمایید.');
 
       const src = map.getSource(DRAWN_SOURCE_ID);
       if (src) {
@@ -2493,7 +3017,7 @@
 
       const minPts = editDraftType === 'Point' ? 1 : editDraftType === 'LineString' ? 2 : 3;
       if (editDraftCoords.length < minPts) {
-        elements.drawStatusHelp.textContent = `حداقل ${toPersianDigits(minPts)} نقطه لازم است.`;
+        elements.drawStatusHelp.textContent = t(`حداقل ${toPersianDigits(minPts)} نقطه لازم است.`);
         return;
       }
 
@@ -2517,7 +3041,7 @@
         ...prev.properties,
         name: updatedName,
         color: updatedColor,
-        updatedAt: new Date().toLocaleString('fa-IR')
+        updatedAt: new Date().toLocaleString(i18nLocaleTag())
       };
       if (updatedDesc) newProps.description = updatedDesc;
       else delete newProps.description;
@@ -2530,8 +3054,8 @@
 
       cancelEditingFeature(true);
       saveDrawnToStorage();
-      elements.drawStatusHelp.textContent = `تغییرات عارضهٔ «${updatedName}» با موفقیت ذخیره شد.`;
-      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی، ویرایش یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+      elements.drawStatusHelp.textContent = t(`تغییرات عارضهٔ «${updatedName}» با موفقیت ذخیره شد.`);
+      elements.mapTopNote.textContent = t('برای مشاهدهٔ مشخصات فنی، ویرایش یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.');
     }
 
     function cancelEditingFeature(silent = false) {
@@ -2549,7 +3073,7 @@
       editCoordsBox.replaceChildren();
       elements.drawFeatureName.value = '';
       elements.drawFeatureDesc.value = '';
-      elements.finishDrawBtn.textContent = '✓ ثبت عارضه';
+      elements.finishDrawBtn.textContent = t('✓ ثبت عارضه');
 
       refreshDrawnSource();
       renderDrawnFeaturesList();
@@ -2558,14 +3082,14 @@
       updateMapCursorMode();
 
       if (!silent) {
-        elements.drawStatusHelp.textContent = 'ویرایش لغو شد و عارضه بدون تغییر باقی ماند.';
-        elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+        elements.drawStatusHelp.textContent = t('ویرایش لغو شد و عارضه بدون تغییر باقی ماند.');
+        elements.mapTopNote.textContent = t('برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.');
       }
     }
 
     function importFeatureForEditing(properties, geometry, defaultColor = '#e11d48') {
       if (!geometry || !['Point', 'LineString', 'Polygon'].includes(geometry.type)) {
-        setStatus('این نوع هندسه برای ویرایش مستقیم پشتیبانی نمی‌شود.', 'error');
+        setStatus(t('این نوع هندسه برای ویرایش مستقیم پشتیبانی نمی‌شود.'), 'error');
         return;
       }
       const id = drawnIdCounter++;
@@ -2578,9 +3102,9 @@
         properties: {
           ...cleanProps,
           _drawId: String(id),
-          name: cleanProps.name || `عارضهٔ واردشده ${toPersianDigits(id)}`,
+          name: cleanProps.name || t(`عارضهٔ واردشده ${toPersianDigits(id)}`),
           color: /^#[0-9a-f]{6}$/i.test(detectedColor) ? detectedColor : defaultColor,
-          createdAt: cleanProps.createdAt || new Date().toLocaleString('fa-IR')
+          createdAt: cleanProps.createdAt || new Date().toLocaleString(i18nLocaleTag())
         },
         geometry: JSON.parse(JSON.stringify(geometry))
       };
@@ -2604,11 +3128,11 @@
       refreshDrawingControls();
       updateMapCursorMode();
 
-      const modeLabel = mode === 'Point' ? 'نقطه (با یک کلیک ثبت می‌شود)'
-        : mode === 'LineString' ? 'مسیر خطی (حداقل ۲ نقطه کلیک کنید و «ثبت عارضه» را بزنید)'
-        : 'محدوده / پلیگون (حداقل ۳ رأس کلیک کنید و «ثبت عارضه» را بزنید)';
-      elements.drawStatusHelp.textContent = `حالت ترسیم ${modeLabel} فعال است.`;
-      elements.mapTopNote.textContent = `حالت ترسیم ${modeLabel} فعال است.`;
+      const modeLabel = mode === 'Point' ? t('نقطه (با یک کلیک ثبت می‌شود)')
+        : mode === 'LineString' ? t('مسیر خطی (حداقل ۲ نقطه کلیک کنید و «ثبت عارضه» را بزنید)')
+        : t('محدوده / پلیگون (حداقل ۳ رأس کلیک کنید و «ثبت عارضه» را بزنید)');
+      elements.drawStatusHelp.textContent = t(`حالت ترسیم ${modeLabel} فعال است.`);
+      elements.mapTopNote.textContent = t(`حالت ترسیم ${modeLabel} فعال است.`);
     }
 
     function handleDrawingMapClick(event) {
@@ -2629,12 +3153,12 @@
       if (!drawingActive || !drawingMode) return;
       const minPts = drawingMode === 'Point' ? 1 : drawingMode === 'LineString' ? 2 : 3;
       if (drawingDraftCoords.length < minPts) {
-        elements.drawStatusHelp.textContent = `برای ثبت این نوع عارضه حداقل ${toPersianDigits(minPts)} نقطه لازم است.`;
+        elements.drawStatusHelp.textContent = t(`برای ثبت این نوع عارضه حداقل ${toPersianDigits(minPts)} نقطه لازم است.`);
         return;
       }
 
       const id = drawnIdCounter++;
-      const defaultTitles = { Point: 'نقطه', LineString: 'مسیر', Polygon: 'محدوده' };
+      const defaultTitles = { Point: t('نقطه'), LineString: t('مسیر'), Polygon: t('محدوده') };
       const name = elements.drawFeatureName.value.trim() || `${defaultTitles[drawingMode]} ${toPersianDigits(id)}`;
       const description = elements.drawFeatureDesc.value.trim();
       const color = elements.drawFeatureColor.value || '#e11d48';
@@ -2658,7 +3182,7 @@
           name,
           ...(description ? { description } : {}),
           color,
-          createdAt: new Date().toLocaleString('fa-IR')
+          createdAt: new Date().toLocaleString(i18nLocaleTag())
         },
         geometry
       };
@@ -2677,8 +3201,8 @@
       refreshFeatureSearchList();
       refreshDrawingControls();
       updateMapCursorMode();
-      elements.drawStatusHelp.textContent = `عارضهٔ «${name}» با موفقیت ثبت شد. می‌توانید عارضهٔ بعدی را ترسیم کنید یا خروجی KMZ بگیرید.`;
-      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+      elements.drawStatusHelp.textContent = t(`عارضهٔ «${name}» با موفقیت ثبت شد. می‌توانید عارضهٔ بعدی را ترسیم کنید یا خروجی KMZ بگیرید.`);
+      elements.mapTopNote.textContent = t('برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.');
     }
 
     function undoDrawingPoint() {
@@ -2695,8 +3219,8 @@
       refreshDrawingDraftSource();
       refreshDrawingControls();
       updateMapCursorMode();
-      elements.drawStatusHelp.textContent = 'ترسیم لغو شد.';
-      elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+      elements.drawStatusHelp.textContent = t('ترسیم لغو شد.');
+      elements.mapTopNote.textContent = t('برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.');
     }
 
     function refreshDrawingControls() {
@@ -2709,13 +3233,13 @@
 
       if (editingFeatureId) {
         const minEditPts = editDraftType === 'LineString' ? 2 : editDraftType === 'Polygon' ? 3 : 1;
-        elements.finishDrawBtn.textContent = '✓ ذخیره تغییرات';
+        elements.finishDrawBtn.textContent = t('✓ ذخیره تغییرات');
         elements.finishDrawBtn.disabled = editDraftCoords.length < minEditPts;
         elements.undoDrawBtn.disabled = editUndoStack.length === 0;
         elements.cancelDrawBtn.disabled = false;
       } else {
         const minPts = drawingMode === 'LineString' ? 2 : drawingMode === 'Polygon' ? 3 : 1;
-        elements.finishDrawBtn.textContent = '✓ ثبت عارضه';
+        elements.finishDrawBtn.textContent = t('✓ ثبت عارضه');
         elements.finishDrawBtn.disabled = !drawingActive || drawingDraftCoords.length < minPts;
         elements.undoDrawBtn.disabled = !drawingActive || drawingDraftCoords.length === 0;
         elements.cancelDrawBtn.disabled = !drawingActive;
@@ -2728,7 +3252,7 @@
       elements.exportDrawnDxfBtn.disabled = !hasDrawn;
       elements.exportDrawnGpxBtn.disabled = !hasDrawn;
       elements.clearAllDrawnBtn.disabled = !hasDrawn;
-      elements.drawnCountHint.textContent = `${toPersianDigits(drawnFeatures.length)} عارضه`;
+      elements.drawnCountHint.textContent = t(`${toPersianDigits(drawnFeatures.length)} عارضه`);
     }
 
     function renderDrawnFeaturesList() {
@@ -2736,7 +3260,7 @@
       if (!drawnFeatures.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'هنوز عارضه‌ای ترسیم نشده است.';
+        empty.textContent = t('هنوز عارضه‌ای ترسیم نشده است.');
         elements.drawnFeaturesList.appendChild(empty);
         refreshDrawingControls();
         return;
@@ -2760,14 +3284,14 @@
         meta.className = 'drawn-item-meta';
         if (f.geometry.type === 'Point') {
           const [lng, lat] = f.geometry.coordinates;
-          meta.textContent = `نقطه · ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          meta.textContent = t(`نقطه · ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
         } else if (f.geometry.type === 'LineString') {
           const len = calculatePathLength(f.geometry.coordinates);
-          meta.textContent = `مسیر خطی · طول: ${formatMeasuredDistance(len)}`;
+          meta.textContent = t(`مسیر خطی · طول: ${formatMeasuredDistance(len)}`);
         } else {
           const ring = f.geometry.coordinates[0];
           const area = calculateSphericalArea(ring.slice(0, -1));
-          meta.textContent = `محدوده · مساحت: ${formatMeasuredArea(area)}`;
+          meta.textContent = t(`محدوده · مساحت: ${formatMeasuredArea(area)}`);
         }
 
         const actions = document.createElement('div');
@@ -2776,7 +3300,7 @@
         const zoomBtn = document.createElement('button');
         zoomBtn.type = 'button';
         zoomBtn.className = 'btn btn-light';
-        zoomBtn.textContent = '⌖ نمایش';
+        zoomBtn.textContent = t('⌖ نمایش');
         zoomBtn.addEventListener('click', () => {
           const b = collectBounds({ type: 'FeatureCollection', features: [f] });
           if (b) fitBounds(b);
@@ -2786,7 +3310,7 @@
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'btn btn-warning';
-        editBtn.textContent = String(f.id) === String(editingFeatureId) ? '✎ در حال ویرایش' : '✎ ویرایش';
+        editBtn.textContent = String(f.id) === String(editingFeatureId) ? t('✎ در حال ویرایش') : t('✎ ویرایش');
         editBtn.addEventListener('click', () => startEditingFeature(f.id));
         actions.appendChild(editBtn);
 
@@ -2794,7 +3318,7 @@
           const elevBtn = document.createElement('button');
           elevBtn.type = 'button';
           elevBtn.className = 'btn btn-success';
-          elevBtn.textContent = '📈 پروفیل ارتفاعی';
+          elevBtn.textContent = t('📈 پروفیل ارتفاعی');
           elevBtn.addEventListener('click', () => openElevationProfileForLine(f.geometry.coordinates, f.properties.name));
           actions.appendChild(elevBtn);
         }
@@ -2802,7 +3326,7 @@
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn btn-danger';
-        delBtn.textContent = 'حذف';
+        delBtn.textContent = t('حذف');
         delBtn.addEventListener('click', () => {
           if (String(f.id) === String(editingFeatureId)) cancelEditingFeature(true);
           drawnFeatures = drawnFeatures.filter(item => item.id !== f.id);
@@ -2872,7 +3396,7 @@
     async function exportDrawnAsKmz() {
       if (!drawnFeatures.length) return;
       if (!window.JSZip) {
-        alert('کتابخانه JSZip در دسترس نیست. می‌توانید از خروجی KML استفاده کنید.');
+        alert(t('کتابخانه JSZip در دسترس نیست. می‌توانید از خروجی KML استفاده کنید.'));
         return;
       }
       const kmlString = buildKmlFromFeatures(drawnFeatures, 'Traced Features - Basra Engineering');
@@ -2947,9 +3471,9 @@
         if (editingFeatureId) cancelEditingFeature(true);
         if (drawingActive) cancelDrawingMode();
         if (measurementActive) clearMeasurement();
-        elements.mapTopNote.textContent = 'حالت بازرسی نقطه فعال است: روی هر نقطه از نقشه کلیک کنید تا مختصات WGS84/UTM/DMS و ارتفاع آن نمایش داده شود.';
+        elements.mapTopNote.textContent = t('حالت بازرسی نقطه فعال است: روی هر نقطه از نقشه کلیک کنید تا مختصات WGS84/UTM/DMS و ارتفاع آن نمایش داده شود.');
       } else {
-        elements.mapTopNote.textContent = 'برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.';
+        elements.mapTopNote.textContent = t('برای مشاهدهٔ مشخصات فنی یا محاسبهٔ پروفیل ارتفاعی، روی عوارض نقشه کلیک کنید.');
       }
       updateMapCursorMode();
     }
@@ -2962,23 +3486,23 @@
 
       const badge = document.createElement('div');
       badge.className = 'popup-badge';
-      badge.textContent = 'بازرسی نقطه (DEM)';
+      badge.textContent = t('بازرسی نقطه (DEM)');
       wrapper.appendChild(badge);
 
       const title = document.createElement('div');
       title.className = 'popup-title';
       title.textContent = Number.isFinite(elevation)
-        ? `ارتفاع از سطح دریا: ${toPersianDigits(elevation.toFixed(1))} متر`
-        : 'ارتفاع نقطه';
+        ? t(`ارتفاع از سطح دریا: ${toPersianDigits(elevation.toFixed(1))} متر`)
+        : t('ارتفاع نقطه');
       wrapper.appendChild(title);
 
       const box = document.createElement('div');
       box.className = 'popup-metrics';
       const items = [
-        { label: 'مختصات WGS84', value: `${lat.toFixed(6)}, ${lon.toFixed(6)}` },
-        ...(utm ? [{ label: 'مختصات UTM', value: `${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` }] : []),
-        { label: 'درجه-دقیقه-ثانیه', value: dmsText },
-        { label: 'منبع ارتفاع', value: Number.isFinite(elevation) ? 'Copernicus DEM (Open-Meteo)' : 'در حال دریافت یا خطا…' }
+        { label: t('مختصات WGS84'), value: `${lat.toFixed(6)}, ${lon.toFixed(6)}` },
+        ...(utm ? [{ label: t('مختصات UTM'), value: `${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` }] : []),
+        { label: t('درجه-دقیقه-ثانیه'), value: dmsText },
+        { label: t('منبع ارتفاع'), value: Number.isFinite(elevation) ? 'Copernicus DEM (Open-Meteo)' : t('در حال دریافت یا خطا…') }
       ];
       for (const item of items) {
         const b = document.createElement('div');
@@ -3024,12 +3548,12 @@
     // =========================================================================
     function openBufferModal(geometry, featureName) {
       if (!geometry || !['Point', 'LineString'].includes(geometry.type)) return;
-      bufferRequest = { geometry, featureName: featureName || 'عارضه' };
+      bufferRequest = { geometry, featureName: featureName || t('عارضه') };
       const isPoint = geometry.type === 'Point';
-      elements.bufferModalTitle.textContent = isPoint ? 'ایجاد دایرهٔ حریم دور نقطه' : 'ایجاد حریم (Buffer) دور مسیر';
+      elements.bufferModalTitle.textContent = isPoint ? t('ایجاد دایرهٔ حریم دور نقطه') : t('ایجاد حریم (Buffer) دور مسیر');
       elements.bufferModalHelp.textContent = isPoint
-        ? 'شعاع دایره را به متر وارد کنید (مثلاً شعاع حریم دکل، مخزن یا محوطهٔ تأسیسات). نتیجه به‌صورت محدودهٔ قابل ویرایش و خروجی KMZ/DXF ثبت می‌شود.'
-        : 'فاصلهٔ حریم از محور مسیر را به متر وارد کنید؛ حریم در هر دو طرف مسیر با همین عرض ساخته می‌شود (مثل حریم خط لوله یا خط انتقال).';
+        ? t('شعاع دایره را به متر وارد کنید (مثلاً شعاع حریم دکل، مخزن یا محوطهٔ تأسیسات). نتیجه به‌صورت محدودهٔ قابل ویرایش و خروجی KMZ/DXF ثبت می‌شود.')
+        : t('فاصلهٔ حریم از محور مسیر را به متر وارد کنید؛ حریم در هر دو طرف مسیر با همین عرض ساخته می‌شود (مثل حریم خط لوله یا خط انتقال).');
       elements.bufferDistanceInput.value = isPoint ? '100' : '50';
       elements.bufferModal.classList.add('show');
       setTimeout(() => { elements.bufferDistanceInput.focus(); elements.bufferDistanceInput.select(); }, 40);
@@ -3135,12 +3659,12 @@
       if (!bufferRequest) return;
       const dist = Number(elements.bufferDistanceInput.value);
       if (!Number.isFinite(dist) || dist <= 0) {
-        elements.bufferModalHelp.textContent = 'مقدار نامعتبر است؛ یک عدد مثبت به متر وارد کنید.';
+        elements.bufferModalHelp.textContent = t('مقدار نامعتبر است؛ یک عدد مثبت به متر وارد کنید.');
         return;
       }
       const geometry = buildBufferGeometry(bufferRequest.geometry, dist);
       if (!geometry) {
-        elements.bufferModalHelp.textContent = 'هندسهٔ این عارضه برای ایجاد حریم مناسب نیست.';
+        elements.bufferModalHelp.textContent = t('هندسهٔ این عارضه برای ایجاد حریم مناسب نیست.');
         return;
       }
 
@@ -3149,7 +3673,7 @@
       elements.bufferModal.classList.remove('show');
 
       const id = drawnIdCounter++;
-      const name = `حریم ${request.featureName} — ${toPersianDigits(String(dist))} متر`;
+      const name = t(`حریم ${request.featureName} — ${toPersianDigits(String(dist))} متر`);
       const feature = {
         type: 'Feature',
         id: String(id),
@@ -3157,10 +3681,10 @@
           _drawId: String(id),
           name,
           description: request.geometry.type === 'Point'
-            ? `دایرهٔ حریم با شعاع ${dist} متر (پایه: ${request.featureName})`
-            : `حریم خطی با عرض ${dist} متر در هر طرف محور (پایه: ${request.featureName})`,
+            ? t(`دایرهٔ حریم با شعاع ${dist} متر (پایه: ${request.featureName})`)
+            : t(`حریم خطی با عرض ${dist} متر در هر طرف محور (پایه: ${request.featureName})`),
           color: '#f59e0b',
-          createdAt: new Date().toLocaleString('fa-IR')
+          createdAt: new Date().toLocaleString(i18nLocaleTag())
         },
         geometry
       };
@@ -3174,7 +3698,7 @@
       const bounds = collectBounds({ type: 'FeatureCollection', features: [feature] });
       if (bounds) fitBounds(bounds);
       const area = geometryAreaSquareMeters(geometry);
-      elements.mapTopNote.textContent = `حریم «${name}» ساخته شد · مساحت: ${formatMeasuredArea(area)} — قابل ویرایش و خروجی KMZ/DXF در تب ترسیم.`;
+      elements.mapTopNote.textContent = t(`حریم «${name}» ساخته شد · مساحت: ${formatMeasuredArea(area)} — قابل ویرایش و خروجی KMZ/DXF در تب ترسیم.`);
     }
 
     elements.bufferPresets.addEventListener('click', e => {
@@ -3261,7 +3785,7 @@
       if (!firstCoord) return;
       const probe = latLonToUtm(firstCoord[1], firstCoord[0]);
       if (!probe) {
-        alert('مختصات خارج از محدودهٔ استاندارد UTM است؛ خروجی DXF تولید نشد.');
+        alert(t('مختصات خارج از محدودهٔ استاندارد UTM است؛ خروجی DXF تولید نشد.'));
         return;
       }
       const zone = probe.zone;
@@ -3313,8 +3837,8 @@
       const safeBase = String(baseName || 'Export').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80);
       downloadBlob(lines.join('\r\n'), `${safeBase}.dxf`, 'application/dxf');
       elements.mapTopNote.textContent = zoneSpread >= 1
-        ? `خروجی DXF با زون UTM ${toPersianDigits(zone)} ساخته شد؛ توجه: برخی عوارض خارج از این زون هستند و دقت لبهٔ زون کاهش می‌یابد.`
-        : `خروجی DXF (مختصات UTM زون ${toPersianDigits(zone)}، واحد متر) دانلود شد.`;
+        ? t(`خروجی DXF با زون UTM ${toPersianDigits(zone)} ساخته شد؛ توجه: برخی عوارض خارج از این زون هستند و دقت لبهٔ زون کاهش می‌یابد.`)
+        : t(`خروجی DXF (مختصات UTM زون ${toPersianDigits(zone)}، واحد متر) دانلود شد.`);
     }
 
     function exportDrawnAsGpx() {
@@ -3473,7 +3997,7 @@
       return out;
     }
 
-    async function openElevationProfileForLine(coords, title = 'مسیر انتخابی') {
+    async function openElevationProfileForLine(coords, title = t('مسیر انتخابی')) {
       if (!coords || coords.length < 2) return;
 
       elements.elevationPanel.classList.add('show');
@@ -3483,7 +4007,7 @@
       // v4: اصلاح باگ — SVGElement خاصیت reflector «hidden» ندارد؛ باید با toggleAttribute کنترل شود
       elements.elevationSvg.toggleAttribute('hidden', true);
       elements.elevationLoading.hidden = false;
-      elements.elevationLoading.textContent = 'در حال نمونه‌برداری و دریافت داده‌های ارتفاعی (DEM)...';
+      elements.elevationLoading.textContent = t('در حال نمونه‌برداری و دریافت داده‌های ارتفاعی (DEM)...');
       elements.exportElevationCsvBtn.disabled = true;
       currentElevationProfile = null;
       setElevationHoverPoint(null, null);
@@ -3525,19 +4049,19 @@
         elements.exportElevationCsvBtn.disabled = false;
       } catch (err) {
         console.error('Elevation error:', err);
-        elements.elevationLoading.textContent = 'خطا در ارتباط با سرویس ارتفاعی (DEM). اتصال اینترنت را بررسی کنید.';
+        elements.elevationLoading.textContent = t('خطا در ارتباط با سرویس ارتفاعی (DEM). اتصال اینترنت را بررسی کنید.');
       }
     }
 
     function renderElevationStats(stats) {
       elements.elevationStatsStrip.replaceChildren();
       const pills = [
-        `طول: ${formatMeasuredDistance(stats.totalDist)}`,
-        `حداقل: ${toPersianDigits(stats.minElev.toFixed(1))}m`,
-        `حداکثر: ${toPersianDigits(stats.maxElev.toFixed(1))}m`,
-        `صعود: +${toPersianDigits(stats.ascent.toFixed(1))}m`,
-        `نزول: -${toPersianDigits(stats.descent.toFixed(1))}m`,
-        `حداکثر شیب: ${toPersianDigits(stats.maxSlope.toFixed(1))}٪`
+        t(`طول: ${formatMeasuredDistance(stats.totalDist)}`),
+        t(`حداقل: ${toPersianDigits(stats.minElev.toFixed(1))}m`),
+        t(`حداکثر: ${toPersianDigits(stats.maxElev.toFixed(1))}m`),
+        t(`صعود: +${toPersianDigits(stats.ascent.toFixed(1))}m`),
+        t(`نزول: -${toPersianDigits(stats.descent.toFixed(1))}m`),
+        t(`حداکثر شیب: ${toPersianDigits(stats.maxSlope.toFixed(1))}٪`)
       ];
       for (const text of pills) {
         const span = document.createElement('span');
@@ -3630,12 +4154,12 @@
         hoverCircle.setAttribute('cy', cy);
         hoverCircle.setAttribute('visibility', 'visible');
 
-        elements.elevationTooltip.innerHTML = `
-          <div><strong>ارتفاع:</strong> ${toPersianDigits(nearest.elev.toFixed(1))} متر</div>
-          <div><strong>مسافت از مبدأ:</strong> ${formatMeasuredDistance(nearest.dist)}</div>
-          <div><strong>شیب مقطعی:</strong> ${toPersianDigits(nearest.slope.toFixed(1))}٪</div>
+        elements.elevationTooltip.innerHTML = t(`
+          <div><strong>${t('ارتفاع')}:</strong> ${toPersianDigits(nearest.elev.toFixed(1))} ${t('متر')}</div>
+          <div><strong>${t('مسافت از مبدأ')}:</strong> ${formatMeasuredDistance(nearest.dist)}</div>
+          <div><strong>${t('شیب مقطعی')}:</strong> ${toPersianDigits(nearest.slope.toFixed(1))}${t('٪')}</div>
           <div style="font-family:Consolas,monospace; direction:ltr; font-size:9.5px; opacity:.85;">${nearest.lat.toFixed(5)}, ${nearest.lon.toFixed(5)}</div>
-        `;
+        `);
         elements.elevationTooltip.classList.add('show');
         setElevationHoverPoint(nearest.lon, nearest.lat);
       };
@@ -3680,45 +4204,45 @@
     // OPENINFRAMAP FEATURE INSPECTION
     // =========================================================================
     const OIM_KEY_TRANSLATIONS = {
-      name: 'نام',
-      'name:en': 'نام انگلیسی',
-      'name:ar': 'نام عربی',
-      'name:fa': 'نام فارسی',
-      operator: 'بهره‌بردار / شرکت',
-      voltage: 'ولتاژ (kV)',
-      cables: 'تعداد کابل',
-      circuits: 'تعداد مدار',
-      frequency: 'فرکانس (Hz)',
-      substance: 'ماده / سیال',
-      diameter: 'قطر لوله',
-      location: 'موقعیت نصب',
-      power: 'نوع تأسیسات برق',
-      man_made: 'سازه مهندسی',
-      ref: 'کد مرجع',
-      height: 'ارتفاع',
-      capacity: 'ظرفیت',
-      source: 'منبع داده'
+      name: t('نام'),
+      'name:en': t('نام انگلیسی'),
+      'name:ar': t('نام عربی'),
+      'name:fa': t('نام فارسی'),
+      operator: t('بهره‌بردار / شرکت'),
+      voltage: t('ولتاژ (kV)'),
+      cables: t('تعداد کابل'),
+      circuits: t('تعداد مدار'),
+      frequency: t('فرکانس (Hz)'),
+      substance: t('ماده / سیال'),
+      diameter: t('قطر لوله'),
+      location: t('موقعیت نصب'),
+      power: t('نوع تأسیسات برق'),
+      man_made: t('سازه مهندسی'),
+      ref: t('کد مرجع'),
+      height: t('ارتفاع'),
+      capacity: t('ظرفیت'),
+      source: t('منبع داده')
     };
 
     const OIM_LAYER_TITLES = {
-      'oim-power-lines': 'خط انتقال نیرو',
-      'oim-power-plant-fill': 'نیروگاه برق',
-      'oim-power-plant-points': 'نیروگاه برق (نقطه‌ای)',
-      'oim-power-substations': 'پست برق',
-      'oim-power-substation-points': 'پست برق',
-      'oim-power-towers': 'دکل برق فشار قوی',
-      'oim-petroleum-lines': 'خط لوله نفت / گاز',
-      'oim-petroleum-sites': 'تأسیسات نفتی / پالایشگاه',
-      'oim-petroleum-wells': 'چاه نفت / گاز',
-      'oim-telecom-lines': 'خط ارتباطی / فیبر نوری',
-      'oim-telecom-datacenters': 'مرکز داده (Data Center)',
-      'oim-telecom-datacenter-points': 'مرکز داده (Data Center)',
-      'oim-telecom-masts': 'دکل مخابراتی',
-      'oim-water-lines': 'خط لوله انتقال آب',
-      'oim-water-pressure-lines': 'خط انتقال آب تحت فشار',
-      'oim-water-reservoirs': 'مخزن آب',
-      'oim-water-wells': 'چاه آب',
-      'oim-other-pipelines': 'خط لوله صنعتی'
+      'oim-power-lines': t('خط انتقال نیرو'),
+      'oim-power-plant-fill': t('نیروگاه برق'),
+      'oim-power-plant-points': t('نیروگاه برق (نقطه‌ای)'),
+      'oim-power-substations': t('پست برق'),
+      'oim-power-substation-points': t('پست برق'),
+      'oim-power-towers': t('دکل برق فشار قوی'),
+      'oim-petroleum-lines': t('خط لوله نفت / گاز'),
+      'oim-petroleum-sites': t('تأسیسات نفتی / پالایشگاه'),
+      'oim-petroleum-wells': t('چاه نفت / گاز'),
+      'oim-telecom-lines': t('خط ارتباطی / فیبر نوری'),
+      'oim-telecom-datacenters': t('مرکز داده (Data Center)'),
+      'oim-telecom-datacenter-points': t('مرکز داده (Data Center)'),
+      'oim-telecom-masts': t('دکل مخابراتی'),
+      'oim-water-lines': t('خط لوله انتقال آب'),
+      'oim-water-pressure-lines': t('خط انتقال آب تحت فشار'),
+      'oim-water-reservoirs': t('مخزن آب'),
+      'oim-water-wells': t('چاه آب'),
+      'oim-other-pipelines': t('خط لوله صنعتی')
     };
 
     function installInfrastructurePopupHandlers() {
@@ -3743,17 +4267,17 @@
           const translated = {};
           for (const [k, v] of Object.entries(props)) {
             if (v === null || v === undefined || v === '') continue;
-            const label = OIM_KEY_TRANSLATIONS[k] || k;
+            const label = t(OIM_KEY_TRANSLATIONS[k] || k);
             // اصلاح: دادهٔ voltage در تایل‌های OpenInfraMap از قبل بر حسب کیلوولت است (تقسیم بر ۱۰۰۰ لازم نیست)
             translated[label] = k === 'voltage' && !isNaN(Number(v))
-              ? `${Number(v).toLocaleString('fa-IR')} کیلوولت`
+              ? t(`${Number(v).toLocaleString(i18nLocaleTag())} کیلوولت`)
               : v;
           }
 
-          const title = props['name:fa'] || props['name:ar'] || props.name || OIM_LAYER_TITLES[layerId] || 'عارضه زیرساختی';
+          const title = props['name:fa'] || props['name:ar'] || props.name || t(OIM_LAYER_TITLES[layerId] || t('عارضه زیرساختی'));
           new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '320px' })
             .setLngLat(event.lngLat)
-            .setDOMContent(createPopupContent({ name: title, ...translated }, 'زیرساخت OpenInfraMap'))
+            .setDOMContent(createPopupContent({ name: title, ...translated }, t('زیرساخت OpenInfraMap')))
             .addTo(map);
         });
 
@@ -3818,16 +4342,16 @@
 
     function locateCurrentUser(silentOnAuto = false) {
       if (!navigator.geolocation) {
-        elements.locationStatus.textContent = 'این مرورگر از مکان‌یابی جغرافیایی پشتیبانی نمی‌کند.';
+        elements.locationStatus.textContent = t('این مرورگر از مکان‌یابی جغرافیایی پشتیبانی نمی‌کند.');
         return;
       }
       if (!window.isSecureContext) {
-        elements.locationStatus.textContent = 'مکان‌یابی فقط در بستر امن (HTTPS یا localhost) فعال است.';
+        elements.locationStatus.textContent = t('مکان‌یابی فقط در بستر امن (HTTPS یا localhost) فعال است.');
         return;
       }
 
       elements.locateMeButton.disabled = true;
-      elements.locationStatus.textContent = 'در حال دریافت موقعیت فعلی از GPS مرورگر…';
+      elements.locationStatus.textContent = t('در حال دریافت موقعیت فعلی از GPS مرورگر…');
       navigator.geolocation.getCurrentPosition(position => {
         elements.locateMeButton.disabled = false;
         const longitude = position.coords.longitude;
@@ -3852,19 +4376,19 @@
 
         map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 15), duration: 1000 });
         const utmText = utm ? ` | UTM: ${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N` : '';
-        elements.locationStatus.textContent = `دقت تقریبی: ${Math.round(accuracy).toLocaleString('fa-IR')} متر · WGS84: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}${utmText}`;
+        elements.locationStatus.textContent = t(`دقت تقریبی: ${Math.round(accuracy).toLocaleString(i18nLocaleTag())} متر · WGS84: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}${utmText}`);
       }, error => {
         elements.locateMeButton.disabled = false;
         if (silentOnAuto && error.code === 1) {
-          elements.locationStatus.textContent = 'مجوز مکان‌یابی صادر نشده است. برای دریافت موقعیت روی دکمه بالا کلیک کنید.';
+          elements.locationStatus.textContent = t('مجوز مکان‌یابی صادر نشده است. برای دریافت موقعیت روی دکمه بالا کلیک کنید.');
           return;
         }
         const messages = {
-          1: 'دسترسی به موقعیت رد شد. در تنظیمات مرورگر (Permissions → Location) اجازه دسترسی را فعال کنید.',
-          2: 'موقعیت فعلاً قابل تشخیص نیست. سرویس GPS دستگاه را بررسی کنید.',
-          3: 'زمان دریافت موقعیت به پایان رسید. دوباره تلاش کنید.'
+          1: t('دسترسی به موقعیت رد شد. در تنظیمات مرورگر (Permissions → Location) اجازه دسترسی را فعال کنید.'),
+          2: t('موقعیت فعلاً قابل تشخیص نیست. سرویس GPS دستگاه را بررسی کنید.'),
+          3: t('زمان دریافت موقعیت به پایان رسید. دوباره تلاش کنید.')
         };
-        elements.locationStatus.textContent = messages[error.code] || 'دریافت موقعیت با خطا مواجه شد.';
+        elements.locationStatus.textContent = messages[error.code] || t('دریافت موقعیت با خطا مواجه شد.');
       }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
     }
 
@@ -3873,7 +4397,7 @@
       if (!lastUserPosition) return;
       const { latitude, longitude, utm } = lastUserPosition;
       const text = `WGS84: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}${utm ? ` | UTM: ${utm.zone}${utm.band} ${utm.easting}E ${utm.northing}N` : ''}`;
-      copyTextToClipboard(text, elements.copyUserLocationButton, 'کپی مختصات');
+      copyTextToClipboard(text, elements.copyUserLocationButton, t('کپی مختصات'));
     });
 
     // --- Go to Coordinate (DD / DMS / UTM) ---
@@ -3898,7 +4422,7 @@
       if (coordInputMode === 'dd') {
         target = parseFlexibleDDorDMS(elements.ddCoordInput.value);
         if (!target) {
-          elements.coordSearchHelp.textContent = 'فرمت مختصات نامعتبر است. مثال صحیح: 30.5085, 47.7804';
+          elements.coordSearchHelp.textContent = t('فرمت مختصات نامعتبر است. مثال صحیح: 30.5085, 47.7804');
           return;
         }
       } else {
@@ -3907,12 +4431,12 @@
         const easting = Number(elements.utmEastingInput.value);
         const northing = Number(elements.utmNorthingInput.value);
         if (!Number.isFinite(zone) || !Number.isFinite(easting) || !Number.isFinite(northing)) {
-          elements.coordSearchHelp.textContent = 'لطفاً مقادیر Zone، Easting و Northing را به‌درستی وارد کنید.';
+          elements.coordSearchHelp.textContent = t('لطفاً مقادیر Zone، Easting و Northing را به‌درستی وارد کنید.');
           return;
         }
         target = utmToLatLon(zone, hemi, easting, northing);
         if (!target) {
-          elements.coordSearchHelp.textContent = 'مقادیر UTM واردشده خارج از محدوده معتبر است.';
+          elements.coordSearchHelp.textContent = t('مقادیر UTM واردشده خارج از محدوده معتبر است.');
           return;
         }
       }
@@ -3926,7 +4450,7 @@
       }
       elements.clearPinButton.disabled = false;
       const utm = latLonToUtm(target.lat, target.lon);
-      elements.coordSearchHelp.textContent = `نقطه ثبت شد: ${target.lat.toFixed(6)}, ${target.lon.toFixed(6)}${utm ? ` (${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N)` : ''}`;
+      elements.coordSearchHelp.textContent = t(`${t('نقطه ثبت شد:')} ${target.lat.toFixed(6)}, ${target.lon.toFixed(6)}${utm ? ` (${utm.zone}${utm.band} ${Math.round(utm.easting)}E ${Math.round(utm.northing)}N)` : ''}`);
       map.flyTo({ center: [target.lon, target.lat], zoom: Math.max(map.getZoom(), 15), duration: 900 });
     });
 
@@ -3934,7 +4458,7 @@
       const pinSource = map.getSource(SEARCH_PIN_SOURCE_ID);
       if (pinSource) pinSource.setData({ type: 'FeatureCollection', features: [] });
       elements.clearPinButton.disabled = true;
-      elements.coordSearchHelp.textContent = 'پین موقت از روی نقشه حذف شد.';
+      elements.coordSearchHelp.textContent = t('پین موقت از روی نقشه حذف شد.');
     });
 
     // --- Feature Search across Loaded & Drawn Features ---
@@ -3947,7 +4471,7 @@
         for (const feature of record.geojson.features) {
           totalFeatures++;
           const props = feature.properties || {};
-          const name = String(props.name || 'عارضه بدون نام');
+          const name = String(props.name || t('عارضه بدون نام'));
           const folder = String(props._folder || '');
           const desc = String(props.description || '').replace(/<[^>]*>/g, ' ');
           const haystack = `${name} ${folder} ${desc} ${Object.values(props).join(' ')}`.toLowerCase();
@@ -3960,20 +4484,20 @@
       for (const feature of drawnFeatures) {
         totalFeatures++;
         const props = feature.properties || {};
-        const name = String(props.name || 'عارضه ترسیم‌شده');
+        const name = String(props.name || t('عارضه ترسیم‌شده'));
         const haystack = `${name} ${props.description || ''}`.toLowerCase();
         if (!query || haystack.includes(query)) {
-          allMatches.push({ sourceName: 'ترسیم‌شده', feature, name, folder: '' });
+          allMatches.push({ sourceName: t('ترسیم‌شده'), feature, name, folder: '' });
         }
       }
 
-      elements.searchCountHint.textContent = `${toPersianDigits(totalFeatures)} عارضه`;
+      elements.searchCountHint.textContent = t(`${toPersianDigits(totalFeatures)} عارضه`);
       elements.featureSearchResults.replaceChildren();
 
       if (totalFeatures === 0) {
         const msg = document.createElement('div');
         msg.className = 'help-text';
-        msg.textContent = 'عوارض فایل‌های KMZ/KML و عوارض ترسیم‌شده اینجا قابل جستجو هستند.';
+        msg.textContent = t('عوارض فایل‌های KMZ/KML و عوارض ترسیم‌شده اینجا قابل جستجو هستند.');
         elements.featureSearchResults.appendChild(msg);
         return;
       }
@@ -3981,7 +4505,7 @@
       if (allMatches.length === 0) {
         const msg = document.createElement('div');
         msg.className = 'help-text';
-        msg.textContent = 'هیچ عارضه‌ای با عبارت جستجو مطابقت نداشت.';
+        msg.textContent = t('هیچ عارضه‌ای با عبارت جستجو مطابقت نداشت.');
         elements.featureSearchResults.appendChild(msg);
         return;
       }
@@ -3997,8 +4521,8 @@
 
         const meta = document.createElement('div');
         meta.className = 'search-item-meta';
-        const geomTypeFa = item.feature.geometry.type === 'Point' ? 'نقطه' : item.feature.geometry.type === 'LineString' ? 'خط' : 'پلیگون';
-        meta.textContent = `${item.sourceName} · ${geomTypeFa}${item.folder ? ` · پوشه: ${item.folder}` : ''}`;
+        const geomTypeFa = item.feature.geometry.type === 'Point' ? t('نقطه') : item.feature.geometry.type === 'LineString' ? t('خط') : t('پلیگون');
+        meta.textContent = `${item.sourceName} · ${geomTypeFa}${item.folder ? t(` · ${t('پوشه')}: ${item.folder}`) : ''}`;
 
         btn.append(title, meta);
         btn.addEventListener('click', () => {
@@ -4081,7 +4605,7 @@
         const el = document.createElement('div');
         el.className = 'measure-vertex-marker';
         el.textContent = toPersianDigits(idx + 1);
-        el.title = 'برای تنظیم دقیق، این نقطه را بکشید | راست‌کلیک برای حذف';
+        el.title = t('برای تنظیم دقیق، این نقطه را بکشید | راست‌کلیک برای حذف');
         el.addEventListener('click', e => e.stopPropagation());
         el.addEventListener('contextmenu', e => {
           e.preventDefault();
@@ -4164,59 +4688,61 @@
     function formatMeasuredDistance(meters) {
       if (!Number.isFinite(meters)) return '—';
       const unitMode = elements.measureUnitSelect.value;
-      if (unitMode === 'metric-small') return `${toPersianDigits(meters.toFixed(2))} متر`;
-      if (unitMode === 'metric-large') return `${toPersianDigits((meters / 1000).toFixed(4))} کیلومتر`;
-      if (meters < 1000) return `${toPersianDigits(meters.toFixed(1))} متر`;
-      return `${toPersianDigits((meters / 1000).toFixed(3))} کیلومتر`;
+      const u = i18nUnitWord();
+      if (unitMode === 'metric-small') return `${toPersianDigits(meters.toFixed(2))} ${u('m')}`;
+      if (unitMode === 'metric-large') return `${toPersianDigits((meters / 1000).toFixed(4))} ${u('km')}`;
+      if (meters < 1000) return `${toPersianDigits(meters.toFixed(1))} ${u('m')}`;
+      return `${toPersianDigits((meters / 1000).toFixed(3))} ${u('km')}`;
     }
 
     function formatMeasuredArea(squareMeters) {
       if (!Number.isFinite(squareMeters)) return '—';
       const unitMode = elements.measureUnitSelect.value;
-      if (unitMode === 'metric-small') return `${toPersianDigits(squareMeters.toFixed(1))} مترمربع`;
-      if (unitMode === 'metric-large') return `${toPersianDigits((squareMeters / 10000).toFixed(4))} هکتار`;
-      if (squareMeters < 10000) return `${toPersianDigits(squareMeters.toFixed(1))} مترمربع`;
-      if (squareMeters < 1000000) return `${toPersianDigits((squareMeters / 10000).toFixed(3))} هکتار`;
-      return `${toPersianDigits((squareMeters / 1000000).toFixed(4))} کیلومترمربع`;
+      const u = i18nUnitWord();
+      if (unitMode === 'metric-small') return `${toPersianDigits(squareMeters.toFixed(1))} ${u('m2')}`;
+      if (unitMode === 'metric-large') return `${toPersianDigits((squareMeters / 10000).toFixed(4))} ${u('ha')}`;
+      if (squareMeters < 10000) return `${toPersianDigits(squareMeters.toFixed(1))} ${u('m2')}`;
+      if (squareMeters < 1000000) return `${toPersianDigits((squareMeters / 10000).toFixed(3))} ${u('ha')}`;
+      return `${toPersianDigits((squareMeters / 1000000).toFixed(4))} ${u('km2')}`;
     }
 
     function updateMeasurementReadout(isFinal = false) {
       const count = measurementCoordinates.length;
       if (!measurementMode || count === 0) {
-        elements.measureResultTitle.textContent = 'نتیجهٔ اندازه‌گیری';
+        elements.measureResultTitle.textContent = t('نتیجهٔ اندازه‌گیری');
         elements.measureResultValue.textContent = '—';
-        elements.measureResultMeta.textContent = 'یکی از ابزارها را انتخاب کنید و نقاط را روی نقشه علامت بزنید.';
+        elements.measureResultMeta.textContent = t('یکی از ابزارها را انتخاب کنید و نقاط را روی نقشه علامت بزنید.');
         elements.copyMeasureButton.disabled = true;
         return;
       }
 
       if (measurementMode === 'distance') {
         if (count < 2) {
-          elements.measureResultTitle.textContent = 'نقطهٔ شروع ثبت شد';
+          elements.measureResultTitle.textContent = t('نقطهٔ شروع ثبت شد');
           elements.measureResultValue.textContent = '—';
-          elements.measureResultMeta.textContent = 'برای محاسبهٔ فاصله، آزیموت و پروفیل ارتفاعی، نقطهٔ دوم را ثبت کنید.';
+          elements.measureResultMeta.textContent = t('برای محاسبهٔ فاصله، آزیموت و پروفیل ارتفاعی، نقطهٔ دوم را ثبت کنید.');
           elements.copyMeasureButton.disabled = true;
         } else {
           const distance = calculatePathLength(measurementCoordinates);
           const lastSeg = calculateSegmentDistance(measurementCoordinates[count - 2], measurementCoordinates[count - 1]);
           const bearing = calculateBearing(measurementCoordinates[count - 2], measurementCoordinates[count - 1]);
-          elements.measureResultTitle.textContent = isFinal ? 'فاصلهٔ نهایی' : 'فاصلهٔ کل تا این نقطه';
+          elements.measureResultTitle.textContent = isFinal ? t('فاصلهٔ نهایی') : t('فاصلهٔ کل تا این نقطه');
           elements.measureResultValue.textContent = formatMeasuredDistance(distance);
-          elements.measureResultMeta.textContent = `${toPersianDigits(count)} نقطه · آخرین قطعه: ${formatMeasuredDistance(lastSeg)} · آزیموت: ${toPersianDigits(bearing.toFixed(1))}°`;
+          elements.measureResultMeta.textContent = t(`${toPersianDigits(count)} نقطه · آخرین قطعه: ${formatMeasuredDistance(lastSeg)} · آزیموت: ${toPersianDigits(bearing.toFixed(1))}°`);
           elements.copyMeasureButton.disabled = false;
         }
       } else {
         if (count < 3) {
-          elements.measureResultTitle.textContent = 'در حال ترسیم محدوده';
+          elements.measureResultTitle.textContent = t('در حال ترسیم محدوده');
           elements.measureResultValue.textContent = '—';
-          elements.measureResultMeta.textContent = 'برای محاسبهٔ مساحت، حداقل سه رأس لازم است.';
+          elements.measureResultMeta.textContent = t('برای محاسبهٔ مساحت، حداقل سه رأس لازم است.');
           elements.copyMeasureButton.disabled = true;
         } else {
           const area = calculateSphericalArea(measurementCoordinates);
           const perimeter = calculatePathLength(measurementCoordinates, true);
-          elements.measureResultTitle.textContent = isFinal ? 'مساحت نهایی' : 'مساحت تقریبی محدوده';
+          elements.measureResultTitle.textContent = isFinal ? t('مساحت نهایی') : t('مساحت تقریبی محدوده');
           elements.measureResultValue.textContent = formatMeasuredArea(area);
-          elements.measureResultMeta.textContent = `محیط: ${formatMeasuredDistance(perimeter)} · ${toPersianDigits(count)} رأس`;
+          elements.measureResultMeta.textContent = t(`محیط: ${formatMeasuredDistance(perimeter)} · ${toPersianDigits(count)} رأس`);
           elements.copyMeasureButton.disabled = false;
         }
       }
@@ -4298,12 +4824,12 @@
     elements.clearMeasureButton.addEventListener('click', clearMeasurement);
     elements.measureElevationButton.addEventListener('click', () => {
       if (measurementCoordinates.length >= 2) {
-        openElevationProfileForLine(measurementCoordinates, 'مسیر اندازه‌گیری‌شده');
+        openElevationProfileForLine(measurementCoordinates, t('مسیر اندازه‌گیری‌شده'));
       }
     });
     elements.copyMeasureButton.addEventListener('click', () => {
       const text = `${elements.measureResultTitle.textContent}: ${elements.measureResultValue.textContent} (${elements.measureResultMeta.textContent})`;
-      copyTextToClipboard(text, elements.copyMeasureButton, 'کپی');
+      copyTextToClipboard(text, elements.copyMeasureButton, t('کپی'));
     });
 
     // Global keyboard shortcuts
@@ -4350,31 +4876,31 @@
           sourceId: 'esriSatellite', layerId: 'esri-satellite-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
           attrib: ESRI_ATTRIBUTION,
-          help: 'تصویر ماهواره‌ای جهانی Esri فعال است. مناسب برای بررسی عوارض میدانی و تطبیق مسیرها.'
+          help: t('تصویر ماهواره‌ای جهانی Esri فعال است. مناسب برای بررسی عوارض میدانی و تطبیق مسیرها.')
         },
         'esri-street': {
           sourceId: 'esriStreet', layerId: 'esri-street-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
           attrib: '© Esri, HERE, Garmin, OSM contributors',
-          help: 'نقشهٔ خیابانی و راه‌های ارتباطی Esri فعال شد.'
+          help: t('نقشهٔ خیابانی و راه‌های ارتباطی Esri فعال شد.')
         },
         'esri-topo': {
           sourceId: 'esriTopo', layerId: 'esri-topo-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
           attrib: '© Esri, NASA, NGA, USGS',
-          help: 'نقشهٔ توپوگرافی و عوارض طبیعی Esri فعال شد.'
+          help: t('نقشهٔ توپوگرافی و عوارض طبیعی Esri فعال شد.')
         },
         'esri-gray': {
           sourceId: 'esriGray', layerId: 'esri-gray-layer',
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
           attrib: '© Esri, HERE, Garmin, OSM contributors',
-          help: 'زمینهٔ روشن و کم‌جزئیات فعال شد؛ مناسب وقتی لایه‌های KMZ شلوغ هستند.'
+          help: t('زمینهٔ روشن و کم‌جزئیات فعال شد؛ مناسب وقتی لایه‌های KMZ شلوغ هستند.')
         },
         'osm-standard': {
           sourceId: 'osmStandard', layerId: 'osm-standard-layer',
           url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           attrib: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-          help: 'نقشهٔ خیابانی OpenStreetMap فعال شد؛ مناسب دید شهری و نام‌گذاری معابر.'
+          help: t('نقشهٔ خیابانی OpenStreetMap فعال شد؛ مناسب دید شهری و نام‌گذاری معابر.')
         }
       };
 
@@ -4398,7 +4924,7 @@
         elements.baseMapHelp.textContent = selectedMap.help;
       } catch (error) {
         console.error('BaseMap error:', error);
-        setStatus('خطا در بارگذاری نقشهٔ انتخابی.', 'warning');
+        setStatus(t('خطا در بارگذاری نقشهٔ انتخابی.'), 'warning');
       }
     }
 
@@ -4776,7 +5302,7 @@
 
       const title = document.createElement('div');
       title.className = 'popup-title';
-      title.textContent = properties.name || 'عارضهٔ بدون نام';
+      title.textContent = properties.name || t('عارضهٔ بدون نام');
       wrapper.appendChild(title);
 
       const hiddenKeys = new Set(['name', 'styleUrl', 'color', '_fid', '_drawId', '_kmlLineColor', '_kmlPolyColor', '_kmlPointColor']);
@@ -4785,7 +5311,7 @@
       if (!entries.length) {
         const empty = document.createElement('div');
         empty.className = 'popup-empty';
-        empty.textContent = 'اطلاعات تکمیلی برای این عارضه ثبت نشده است.';
+        empty.textContent = t('اطلاعات تکمیلی برای این عارضه ثبت نشده است.');
         wrapper.appendChild(empty);
       } else {
         for (const [key, rawValue] of entries) {
@@ -4793,7 +5319,7 @@
           row.className = 'popup-row';
           const keyNode = document.createElement('div');
           keyNode.className = 'popup-key';
-          keyNode.textContent = key === '_folder' ? 'پوشه' : key === 'description' ? 'توضیحات' : key === 'createdAt' ? 'زمان ثبت' : key === 'updatedAt' ? 'آخرین ویرایش' : key;
+          keyNode.textContent = key === '_folder' ? t('پوشه') : key === 'description' ? t('توضیحات') : key === 'createdAt' ? t('زمان ثبت') : key === 'updatedAt' ? t('آخرین ویرایش') : key;
 
           const valueNode = document.createElement('div');
           valueNode.className = 'popup-value';
@@ -4834,7 +5360,7 @@
         editBtn.className = 'btn btn-warning btn-block';
         editBtn.style.minHeight = '28px';
         editBtn.style.fontSize = '10px';
-        editBtn.textContent = '✎ ویرایش مختصات و مشخصات این عارضه';
+        editBtn.textContent = t('✎ ویرایش مختصات و مشخصات این عارضه');
         editBtn.addEventListener('click', () => {
           if (options.popup) options.popup.remove();
           startEditingFeature(properties._drawId);
@@ -4846,7 +5372,7 @@
         importEditBtn.className = 'btn btn-warning btn-block';
         importEditBtn.style.minHeight = '28px';
         importEditBtn.style.fontSize = '10px';
-        importEditBtn.textContent = '✎ انتقال به بخش ویرایش (قابل خروجی KMZ)';
+        importEditBtn.textContent = t('✎ انتقال به بخش ویرایش (قابل خروجی KMZ)');
         importEditBtn.addEventListener('click', () => {
           if (options.popup) options.popup.remove();
           importFeatureForEditing(properties, fullGeometry, options.layerColor || '#e11d48');
@@ -4861,8 +5387,8 @@
         btn.className = 'btn btn-success btn-block';
         btn.style.minHeight = '28px';
         btn.style.fontSize = '10px';
-        btn.textContent = '📈 محاسبهٔ پروفیل ارتفاعی این مسیر';
-        btn.addEventListener('click', () => openElevationProfileForLine(fullGeometry.coordinates, properties.name || badgeLabel || 'مسیر'));
+        btn.textContent = t('📈 محاسبهٔ پروفیل ارتفاعی این مسیر');
+        btn.addEventListener('click', () => openElevationProfileForLine(fullGeometry.coordinates, properties.name || badgeLabel || t('مسیر')));
         footerButtons.push(btn);
       }
 
@@ -4873,18 +5399,18 @@
         stBtn.className = 'btn btn-light btn-block';
         stBtn.style.minHeight = '28px';
         stBtn.style.fontSize = '10px';
-        stBtn.textContent = '🧭 خروجی جدول ایستاژ (CSV)';
+        stBtn.textContent = t('🧭 خروجی جدول ایستاژ (CSV)');
         stBtn.addEventListener('click', async () => {
           const originalText = stBtn.textContent;
           stBtn.disabled = true;
-          stBtn.textContent = '⏳ در حال محاسبهٔ ایستاژ و ارتفاع…';
+          stBtn.textContent = t('⏳ در حال محاسبهٔ ایستاژ و ارتفاع…');
           try {
             const result = await exportStationTableForLine(fullGeometry.coordinates, properties.name || badgeLabel || 'Route');
             if (options.popup) options.popup.remove();
-            elements.mapTopNote.textContent = `جدول ایستاژ با ${toPersianDigits(result.count)} ایستگاه و طول کل ${formatMeasuredDistance(result.total)} دانلود شد.`;
+            elements.mapTopNote.textContent = t(`جدول ایستاژ با ${toPersianDigits(result.count)} ایستگاه و طول کل ${formatMeasuredDistance(result.total)} دانلود شد.`);
           } catch (err) {
             console.error('Station table error:', err);
-            elements.mapTopNote.textContent = 'خطا در تولید جدول ایستاژ. اتصال اینترنت را بررسی کنید.';
+            elements.mapTopNote.textContent = t('خطا در تولید جدول ایستاژ. اتصال اینترنت را بررسی کنید.');
           } finally {
             stBtn.disabled = false;
             stBtn.textContent = originalText;
@@ -4905,10 +5431,10 @@
           bufBtn.className = 'btn btn-light btn-block';
           bufBtn.style.minHeight = '28px';
           bufBtn.style.fontSize = '10px';
-          bufBtn.textContent = fullGeometry.type === 'Point' ? '🛡 ایجاد دایرهٔ حریم دور نقطه' : '🛡 ایجاد حریم (Buffer) دور مسیر';
+          bufBtn.textContent = fullGeometry.type === 'Point' ? t('🛡 ایجاد دایرهٔ حریم دور نقطه') : t('🛡 ایجاد حریم (Buffer) دور مسیر');
           bufBtn.addEventListener('click', () => {
             if (options.popup) options.popup.remove();
-            openBufferModal(fullGeometry, properties.name || 'عارضه');
+            openBufferModal(fullGeometry, properties.name || t('عارضه'));
           });
           footerButtons.push(bufBtn);
         }
@@ -5071,9 +5597,9 @@
     async function handleKmzFiles(fileList) {
       const selectedFiles = Array.from(fileList || []);
       if (!selectedFiles.length) return;
-      if (kmzUploadInProgress) { setStatus('پردازش فایل‌های قبلی هنوز تمام نشده است.', 'warning'); return; }
+      if (kmzUploadInProgress) { setStatus(t('پردازش فایل‌های قبلی هنوز تمام نشده است.'), 'warning'); return; }
       if (kmzLayers.size >= MAX_SLOTS) {
-        setStatus(`حداکثر ${toPersianDigits(MAX_SLOTS)} لایه هم‌زمان قابل بارگذاری است. ابتدا یکی را حذف کنید.`, 'warning');
+        setStatus(t(`حداکثر ${toPersianDigits(MAX_SLOTS)} لایه هم‌زمان قابل بارگذاری است. ابتدا یکی را حذف کنید.`), 'warning');
         elements.fileInput.value = '';
         return;
       }
@@ -5083,7 +5609,7 @@
       const reservedSlots = new Set();
       const failures = [];
       let loadedCount = 0, skippedCount = 0;
-      setStatus('در حال پردازش و استخراج عوارض مکانی…', 'info');
+      setStatus(t('در حال پردازش و استخراج عوارض مکانی…'), 'info');
 
       try {
         for (const file of selectedFiles) {
@@ -5099,7 +5625,7 @@
           } catch (error) {
             reservedSlots.delete(slotId);
             console.error(`File error (${file?.name}):`, error);
-            failures.push(error instanceof Error ? error.message : `پردازش فایل «${file.name}» ناموفق بود.`);
+            failures.push(error instanceof Error ? error.message : t(`پردازش فایل «${file.name}» ناموفق بود.`));
           }
         }
       } finally {
@@ -5109,11 +5635,11 @@
       }
 
       if (loadedCount > 0 && failures.length === 0 && skippedCount === 0) {
-        setStatus(`${toPersianDigits(loadedCount)} فایل با موفقیت بارگذاری و روی نقشه ترسیم شد.`, 'success');
+        setStatus(t(`${toPersianDigits(loadedCount)} فایل با موفقیت بارگذاری و روی نقشه ترسیم شد.`), 'success');
       } else if (loadedCount > 0) {
         const messages = failures.slice(0, 2).join(' | ');
-        const skippedMessage = skippedCount ? ` (${toPersianDigits(skippedCount)} فایل به‌دلیل تکمیل ظرفیت نادیده گرفته شد)` : '';
-        setStatus(`${toPersianDigits(loadedCount)} فایل بارگذاری شد.${messages ? ` خطا: ${messages}` : ''}${skippedMessage}`, 'warning');
+        const skippedMessage = skippedCount ? t(` (${toPersianDigits(skippedCount)} فایل به‌دلیل تکمیل ظرفیت نادیده گرفته شد)`) : '';
+        setStatus(`${toPersianDigits(loadedCount)} ${t('فایل بارگذاری شد.')}${messages ? t(` ${t('خطا')}: ${messages}`) : ''}${skippedMessage}`, 'warning');
       } else if (failures.length > 0) {
         setStatus(failures.slice(0, 2).join(' | '), 'error');
       }
@@ -5123,9 +5649,9 @@
     // v4: FEATURE TREE BROWSER, LAYER TOTALS & BULK COPY
     // =========================================================================
     const FEATURE_TREE_TYPES = {
-      Point: { icon: '📍', label: 'نقطه' },
-      LineString: { icon: '〰', label: 'خط' },
-      Polygon: { icon: '▱', label: 'محدوده' }
+      Point: { icon: '📍', label: t('نقطه') },
+      LineString: { icon: '〰', label: t('خط') },
+      Polygon: { icon: '▱', label: t('محدوده') }
     };
 
     function computeLayerTotals(featureCollection) {
@@ -5165,7 +5691,7 @@
         showAll.className = 'btn btn-light btn-block';
         showAll.style.minHeight = '26px';
         showAll.style.fontSize = '9.5px';
-        showAll.textContent = `👁 نمایش ${toPersianDigits(hidden.size)} عارضهٔ مخفی‌شده`;
+        showAll.textContent = t(`👁 نمایش ${toPersianDigits(hidden.size)} عارضهٔ مخفی‌شده`);
         showAll.addEventListener('click', () => {
           hidden.clear();
           applyKmzVisibilityFilter(record);
@@ -5177,7 +5703,7 @@
       const frag = document.createDocumentFragment();
       features.slice(0, TREE_LIMIT).forEach((f, idx) => {
         const fid = String(f.properties?._fid ?? f.id ?? idx);
-        const typeMeta = FEATURE_TREE_TYPES[f.geometry?.type] || { icon: '◆', label: f.geometry?.type || 'عارضه' };
+        const typeMeta = FEATURE_TREE_TYPES[f.geometry?.type] || { icon: '◆', label: f.geometry?.type || t('عارضه') };
 
         const row = document.createElement('div');
         row.className = 'feature-tree-row' + (hidden.has(fid) ? ' feature-hidden' : '');
@@ -5190,33 +5716,33 @@
         info.className = 'feature-tree-info';
         const nameEl = document.createElement('div');
         nameEl.className = 'feature-tree-name';
-        nameEl.textContent = f.properties?.name || 'عارضهٔ بدون نام';
+        nameEl.textContent = f.properties?.name || t('عارضهٔ بدون نام');
         const metaEl = document.createElement('div');
         metaEl.className = 'feature-tree-meta';
         const folder = f.properties?._folder ? `${f.properties._folder} · ` : '';
         let metric = '';
         try {
           if (f.geometry.type === 'Point') metric = `${f.geometry.coordinates[1].toFixed(5)}, ${f.geometry.coordinates[0].toFixed(5)}`;
-          else if (f.geometry.type === 'LineString') metric = `طول: ${formatMeasuredDistance(calculatePathLength(f.geometry.coordinates))}`;
-          else if (f.geometry.type === 'Polygon') metric = `مساحت: ${formatMeasuredArea(calculateSphericalArea(f.geometry.coordinates[0].slice(0, -1)))}`;
+          else if (f.geometry.type === 'LineString') metric = t(`طول: ${formatMeasuredDistance(calculatePathLength(f.geometry.coordinates))}`);
+          else if (f.geometry.type === 'Polygon') metric = t(`مساحت: ${formatMeasuredArea(calculateSphericalArea(f.geometry.coordinates[0].slice(0, -1)))}`);
         } catch (err) { /* هندسهٔ ناقص */ }
-        metaEl.textContent = `${folder}${typeMeta.label}${metric ? ` · ${metric}` : ''}`;
+        metaEl.textContent = `${folder}${t(typeMeta.label)}${metric ? ` · ${metric}` : ''}`;
         metaEl.title = metaEl.textContent;
         info.append(nameEl, metaEl);
 
         const acts = document.createElement('div');
         acts.className = 'feature-tree-actions';
-        acts.appendChild(makeFtButton('⌖', 'بزرگ‌نمایی روی این عارضه', () => {
+        acts.appendChild(makeFtButton('⌖', t('بزرگ‌نمایی روی این عارضه'), () => {
           const b = collectBounds({ type: 'FeatureCollection', features: [f] });
           if (b) fitBounds(b);
         }));
-        acts.appendChild(makeFtButton(hidden.has(fid) ? '🚫' : '👁', hidden.has(fid) ? 'نمایش این عارضه' : 'مخفی‌کردن این عارضه', () => {
+        acts.appendChild(makeFtButton(hidden.has(fid) ? '🚫' : '👁', hidden.has(fid) ? t('نمایش این عارضه') : t('مخفی‌کردن این عارضه'), () => {
           if (hidden.has(fid)) hidden.delete(fid);
           else hidden.add(fid);
           applyKmzVisibilityFilter(record);
           renderKmzFeatureTree(record);
         }));
-        acts.appendChild(makeFtButton('ℹ', 'مشخصات و عملیات مهندسی', () => {
+        acts.appendChild(makeFtButton('ℹ', t('مشخصات و عملیات مهندسی'), () => {
           const b = collectBounds({ type: 'FeatureCollection', features: [f] });
           const center = b ? b.getCenter() : map.getCenter();
           const popup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, maxWidth: '330px' })
@@ -5233,7 +5759,7 @@
         const more = document.createElement('div');
         more.className = 'help-text';
         more.style.textAlign = 'center';
-        more.textContent = `فقط ${toPersianDigits(TREE_LIMIT)} عارضهٔ اول نمایش داده می‌شود؛ برای یافتن بقیه از جستجوی عوارض در تب «مختصات» استفاده کنید.`;
+        more.textContent = t(`فقط ${toPersianDigits(TREE_LIMIT)} عارضهٔ اول نمایش داده می‌شود؛ برای یافتن بقیه از جستجوی عوارض در تب «مختصات» استفاده کنید.`);
         container.appendChild(more);
       }
     }
@@ -5242,13 +5768,13 @@
       const features = record?.geojson?.features || [];
       const eligible = features.filter(f => f?.geometry && ['Point', 'LineString', 'Polygon'].includes(f.geometry.type));
       if (!eligible.length) {
-        setStatus('هیچ عارضهٔ قابل انتقالی (نقطه/خط/محدوده) در این فایل نیست.', 'warning');
+        setStatus(t('هیچ عارضهٔ قابل انتقالی (نقطه/خط/محدوده) در این فایل نیست.'), 'warning');
         return;
       }
       const CAP = 500;
       const capped = eligible.slice(0, CAP);
-      const overflowNote = eligible.length > CAP ? ` (فقط ${toPersianDigits(CAP)} عارضهٔ اول)` : '';
-      if (!window.confirm(`انتقال ${toPersianDigits(capped.length)} عارضه از «${record.fileName}» به فهرست ترسیم برای ویرایش و خروجی KMZ/DXF؟${overflowNote}`)) return;
+      const overflowNote = eligible.length > CAP ? t(` (فقط ${toPersianDigits(CAP)} عارضهٔ اول)`) : '';
+      if (!window.confirm(t(`انتقال ${toPersianDigits(capped.length)} عارضه از «${record.fileName}» به فهرست ترسیم برای ویرایش و خروجی KMZ/DXF؟${overflowNote}`))) return;
 
       for (const f of capped) {
         const id = drawnIdCounter++;
@@ -5261,9 +5787,9 @@
           properties: {
             ...cleanProps,
             _drawId: String(id),
-            name: cleanProps.name || `عارضهٔ ${toPersianDigits(id)}`,
+            name: cleanProps.name || t(`عارضهٔ ${toPersianDigits(id)}`),
             color: /^#[0-9a-f]{6}$/i.test(String(detectedColor || '')) ? detectedColor : '#e11d48',
-            createdAt: new Date().toLocaleString('fa-IR')
+            createdAt: new Date().toLocaleString(i18nLocaleTag())
           },
           geometry: JSON.parse(JSON.stringify(f.geometry))
         });
@@ -5273,7 +5799,7 @@
       renderDrawnFeaturesList();
       refreshFeatureSearchList();
       activateTabByName('tab-draw');
-      setStatus(`${toPersianDigits(capped.length)} عارضه از «${record.fileName}» به بخش ترسیم منتقل شد.`, 'success');
+      setStatus(t(`${toPersianDigits(capped.length)} عارضه از «${record.fileName}» به بخش ترسیم منتقل شد.`), 'success');
     }
 
     function createKmzFileCard(record) {
@@ -5291,13 +5817,13 @@
       meta.className = 'file-meta';
       const slotName = document.createElement('div');
       slotName.className = 'kmz-slot-name';
-      slotName.textContent = `لایهٔ شماره ${toPersianDigits(record.slotId)}`;
+      slotName.textContent = t(`لایهٔ شماره ${toPersianDigits(record.slotId)}`);
       const name = document.createElement('div');
       name.className = 'file-name';
       name.textContent = record.fileName;
       const size = document.createElement('div');
       size.className = 'file-size';
-      size.textContent = `${formatBytes(record.fileSize)} · ${toPersianDigits(record.featureCount)} عارضه`;
+      size.textContent = t(`${formatBytes(record.fileSize)} · ${toPersianDigits(record.featureCount)} عارضه`);
       meta.append(slotName, name, size);
 
       const visibilityLabel = document.createElement('label');
@@ -5306,14 +5832,14 @@
       visibility.type = 'checkbox';
       visibility.checked = record.visible;
       const state = document.createElement('span');
-      state.textContent = record.visible ? 'فعال' : 'مخفی';
+      state.textContent = record.visible ? t('فعال') : t('مخفی');
       visibility.addEventListener('change', () => {
         record.visible = visibility.checked;
         const value = visibility.checked ? 'visible' : 'none';
         for (const layerId of getKmzLayerIds(record.slotId)) {
           if (map.getLayer(layerId)) map.setLayoutProperty(layerId, 'visibility', value);
         }
-        state.textContent = visibility.checked ? 'فعال' : 'مخفی';
+        state.textContent = visibility.checked ? t('فعال') : t('مخفی');
       });
       visibilityLabel.append(visibility, state);
       top.append(badge, meta, visibilityLabel);
@@ -5322,7 +5848,7 @@
       styleRow.className = 'layer-style-controls';
       const colorWrap = document.createElement('label');
       colorWrap.className = 'color-picker-wrap';
-      colorWrap.textContent = 'رنگ:';
+      colorWrap.textContent = t('رنگ:');
       const colorInput = document.createElement('input');
       colorInput.type = 'color';
       colorInput.value = record.color;
@@ -5336,7 +5862,7 @@
 
       const opacityWrap = document.createElement('label');
       opacityWrap.className = 'opacity-slider-wrap';
-      opacityWrap.textContent = 'شفافیت:';
+      opacityWrap.textContent = t('شفافیت:');
       const opacityInput = document.createElement('input');
       opacityInput.type = 'range';
       opacityInput.min = '10';
@@ -5351,7 +5877,7 @@
 
       const stats = document.createElement('div');
       stats.className = 'stats-grid';
-      for (const [key, label] of [['points', 'نقطه'], ['lines', 'خط'], ['polygons', 'پلیگون']]) {
+      for (const [key, label] of [['points', t('نقطه')], ['lines', t('خط')], ['polygons', t('پلیگون')]]) {
         const box = document.createElement('div');
         box.className = 'stat-box';
         const val = document.createElement('span');
@@ -5367,7 +5893,7 @@
       const actions = document.createElement('div');
       actions.className = 'file-actions';
       const fitButton = document.createElement('button');
-      fitButton.type = 'button'; fitButton.className = 'btn btn-primary'; fitButton.textContent = '⌖ بزرگ‌نمایی';
+      fitButton.type = 'button'; fitButton.className = 'btn btn-primary'; fitButton.textContent = t('⌖ بزرگ‌نمایی');
       fitButton.addEventListener('click', () => fitKmzBounds(record.slotId));
 
       const geojsonBtn = document.createElement('button');
@@ -5380,11 +5906,11 @@
 
       const dxfBtn = document.createElement('button');
       dxfBtn.type = 'button'; dxfBtn.className = 'btn btn-light'; dxfBtn.textContent = 'DXF (CAD)';
-      dxfBtn.title = 'خروجی AutoCAD با مختصات UTM (متر)';
+      dxfBtn.title = t('خروجی AutoCAD با مختصات UTM (متر)');
       dxfBtn.addEventListener('click', () => exportFeaturesAsDxf(record.geojson.features, record.fileName.replace(/\.[^.]+$/, '')));
 
       const treeBtn = document.createElement('button');
-      treeBtn.type = 'button'; treeBtn.className = 'btn btn-light'; treeBtn.textContent = '🌳 فهرست عوارض';
+      treeBtn.type = 'button'; treeBtn.className = 'btn btn-light'; treeBtn.textContent = t('🌳 فهرست عوارض');
       treeBtn.addEventListener('click', () => {
         record._treeOpen = !record._treeOpen;
         treeWrap.hidden = !record._treeOpen;
@@ -5393,8 +5919,8 @@
       });
 
       const labelsBtn = document.createElement('button');
-      labelsBtn.type = 'button'; labelsBtn.className = 'btn btn-light'; labelsBtn.textContent = '🏷 برچسب خطوط';
-      labelsBtn.title = 'نمایش نام مسیرهای خطی روی نقشه';
+      labelsBtn.type = 'button'; labelsBtn.className = 'btn btn-light'; labelsBtn.textContent = t('🏷 برچسب خطوط');
+      labelsBtn.title = t('نمایش نام مسیرهای خطی روی نقشه');
       labelsBtn.classList.toggle('active', Boolean(record.lineLabels));
       labelsBtn.addEventListener('click', () => {
         record.lineLabels = !record.lineLabels;
@@ -5404,12 +5930,12 @@
       });
 
       const copyBtn = document.createElement('button');
-      copyBtn.type = 'button'; copyBtn.className = 'btn btn-light'; copyBtn.textContent = '⎘ کپی برای ویرایش';
-      copyBtn.title = 'انتقال همهٔ عوارض این فایل به بخش ترسیم برای ویرایش و خروجی';
+      copyBtn.type = 'button'; copyBtn.className = 'btn btn-light'; copyBtn.textContent = t('⎘ کپی برای ویرایش');
+      copyBtn.title = t('انتقال همهٔ عوارض این فایل به بخش ترسیم برای ویرایش و خروجی');
       copyBtn.addEventListener('click', () => importAllLayerToDrawn(record));
 
       const removeButton = document.createElement('button');
-      removeButton.type = 'button'; removeButton.className = 'btn btn-danger'; removeButton.textContent = 'حذف';
+      removeButton.type = 'button'; removeButton.className = 'btn btn-danger'; removeButton.textContent = t('حذف');
       removeButton.addEventListener('click', () => clearKmzLayer(record.slotId));
 
       // v4: فهرست عوارض (Feature Tree) — قابل باز/بسته‌کردن
@@ -5425,8 +5951,8 @@
         totalsRow = document.createElement('div');
         totalsRow.className = 'layer-totals';
         const parts = [];
-        if (record.totals.lineLength > 0) parts.push(`طول کل خطوط: ${formatMeasuredDistance(record.totals.lineLength)}`);
-        if (record.totals.polygonArea > 0) parts.push(`مساحت کل محدوده‌ها: ${formatMeasuredArea(record.totals.polygonArea)}`);
+        if (record.totals.lineLength > 0) parts.push(t(`طول کل خطوط: ${formatMeasuredDistance(record.totals.lineLength)}`));
+        if (record.totals.polygonArea > 0) parts.push(t(`مساحت کل محدوده‌ها: ${formatMeasuredArea(record.totals.polygonArea)}`));
         totalsRow.textContent = parts.join(' · ');
       }
 
@@ -5448,7 +5974,7 @@
       if (kmzLayers.size === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.';
+        empty.textContent = t('هنوز فایل KMZ، KML یا GeoJSON بارگذاری نشده است.');
         elements.kmzFilesContainer.appendChild(empty);
       }
       elements.kmzGlobalActions.hidden = kmzLayers.size < 1;
@@ -5484,7 +6010,7 @@
       kmzLayers.delete(slotId);
       renderKmzFileCards();
       refreshFeatureSearchList();
-      setStatus(`فایل «${record.fileName}» از نقشه حذف شد.`, 'info');
+      setStatus(t(`فایل «${record.fileName}» از نقشه حذف شد.`), 'info');
     }
 
     function clearAllKmzLayers() {
@@ -5492,7 +6018,7 @@
       kmzLayers.clear();
       renderKmzFileCards();
       refreshFeatureSearchList();
-      setStatus('تمامی لایه‌های بارگذاری‌شده از نقشه حذف شدند.', 'info');
+      setStatus(t('تمامی لایه‌های بارگذاری‌شده از نقشه حذف شدند.'), 'info');
     }
 
     elements.fileInput.addEventListener('change', event => handleKmzFiles(event.target.files));
@@ -5581,7 +6107,7 @@
           }, 'image/png');
         } catch (err) {
           console.error('PNG Export Error:', err);
-          alert('خطا در تولید تصویر PNG: ' + err.message);
+          alert(t('خطا در تولید تصویر PNG: ') + err.message);
         }
       });
 
@@ -5593,6 +6119,8 @@
     } else {
       window.addEventListener('resize', () => map.resize());
     }
+
+    initI18n();
   </script>
 </body>
 </html>
